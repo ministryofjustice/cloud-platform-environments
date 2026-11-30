@@ -21,7 +21,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: lao-dlq-redrive
-              image: public.ecr.aws/aws-cli/aws-cli:2.15.15
+              image: public.ecr.aws/aws-cli/aws-cli:2.42.2
               imagePullPolicy: IfNotPresent
               securityContext:
                 runAsUser: 1000
