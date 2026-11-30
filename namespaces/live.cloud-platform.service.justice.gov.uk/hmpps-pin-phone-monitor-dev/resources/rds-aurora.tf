@@ -15,7 +15,6 @@ module "rds_aurora" {
   snapshot_identifier         = "arn:aws:rds:eu-west-2:754256621582:snapshot:hmpps-pin-phone-dev-pre-migration-20210727-1400"
   auto_minor_version_upgrade  = true
   skip_setting_when_migrated  = true
-  prepare_for_major_upgrade   = true
 
   # Tags
   business_unit          = var.business_unit
