@@ -20,6 +20,7 @@ module "hmpps_service_catalogue_strapi5" {
     aws = aws.london
   }
 
+  enable_irsa = true
 }
 
 resource "kubernetes_secret" "hmpps_service_catalogue_strapi5" {
