@@ -48,7 +48,7 @@ locals {
 }
 
 module "ecr_reporting" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-ecr-credentials?ref=8.0.0"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-ecr-credentials?ref=8.0.2"
 
   repo_name = "${var.namespace}-reporting-ecr"
 
@@ -70,7 +70,7 @@ module "ecr_reporting" {
 }
 
 module "ecr_entry" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-ecr-credentials?ref=8.0.0"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-ecr-credentials?ref=8.0.2"
 
   repo_name = "${var.namespace}-entry-ecr"
 
