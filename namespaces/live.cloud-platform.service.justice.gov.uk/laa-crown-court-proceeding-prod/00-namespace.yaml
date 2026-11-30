@@ -7,11 +7,12 @@ metadata:
     cloud-platform.justice.gov.uk/is-production: "true"
     cloud-platform.justice.gov.uk/environment-name: "production"
     pod-security.kubernetes.io/enforce: restricted
+    allow-maat-api-use: "prod"
   annotations:
     cloud-platform.justice.gov.uk/business-unit: "LAA"
     cloud-platform.justice.gov.uk/slack-channel: "laa-crimeapps-modernisation"
     cloud-platform.justice.gov.uk/application: "laa-crown-court-proceeding"
     cloud-platform.justice.gov.uk/owner: "crime-apps: laa-crime-apps@digital.justice.gov.uk"
     cloud-platform.justice.gov.uk/source-code: "https://github.com/ministryofjustice/laa-crown-court-proceeding"
-    cloud-platform.justice.gov.uk/team-name: "crime-apps"
+    cloud-platform.justice.gov.uk/team-name: "laa-crime-apps-team"
     cloud-platform.justice.gov.uk/review-after: ""
