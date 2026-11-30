@@ -5,6 +5,6 @@ module "serviceaccount" {
   kubernetes_cluster = var.kubernetes_cluster
 
   # Creates GitHub Actions secrets containing the ca.crt and token for CI/CD pipelines
-  github_repositories = ["laa-ai-document-parser-api"]
+  github_repositories = ["laa-ai-document-parser-api", "laa-ai-document-parser-ui"]
   github_environments = ["dev"]
 }
