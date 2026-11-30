@@ -174,7 +174,8 @@ resource "aws_iam_policy" "bps_irsa_transactions_audit" {
           "dynamodb:TransactWriteItems",
           "dynamodb:Scan",
           "dynamodb:Query",
-          "dynamodb:UpdateItem"
+          "dynamodb:UpdateItem",
+          "dynamodb:ConditionCheckItem"
         ]
         Resource = aws_dynamodb_table.transactions_audit.arn
       },
