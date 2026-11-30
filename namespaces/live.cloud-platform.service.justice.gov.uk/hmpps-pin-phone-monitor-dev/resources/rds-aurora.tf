@@ -6,7 +6,7 @@ module "rds_aurora" {
 
   # Database configuration
   engine         = "aurora-postgresql"
-  engine_version = "14.20"
+  engine_version = "15.19"
   engine_mode    = "provisioned"
   instance_type  = "db.t4g.medium"
   replica_count  = 1
@@ -15,6 +15,7 @@ module "rds_aurora" {
   snapshot_identifier         = "arn:aws:rds:eu-west-2:754256621582:snapshot:hmpps-pin-phone-dev-pre-migration-20210727-1400"
   auto_minor_version_upgrade  = true
   skip_setting_when_migrated  = true
+  prepare_for_major_upgrade   = true
 
   # Tags
   business_unit          = var.business_unit
