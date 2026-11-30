@@ -8,7 +8,7 @@ module "ecr" {
 
   # OpenID Connect configuration
   oidc_providers      = ["github"]
-  github_repositories = ["laa-ai-document-parser-api"]
+  github_repositories = ["laa-ai-document-parser-api", "laa-ai-document-parser-ui"]
 
   # Tags
   business_unit          = var.business_unit
