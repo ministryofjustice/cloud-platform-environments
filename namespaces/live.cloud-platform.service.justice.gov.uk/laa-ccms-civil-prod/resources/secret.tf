@@ -39,11 +39,6 @@ module "secrets_manager" {
       description             = "Secrets for CAAB Datasource",
       recovery_window_in_days = 7,
       k8s_secret_name         = "${var.environment}-caab-datasource-secrets"
-    },
-    "${var.environment}-pui-mod-alerts-slack-webhook" = {
-      description             = "Slack webhook for Alertmanager alerts to #laa-pui-mod-alerts-prod",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "${var.environment}-pui-mod-alerts-slack-webhook"
     }
   }
 }
