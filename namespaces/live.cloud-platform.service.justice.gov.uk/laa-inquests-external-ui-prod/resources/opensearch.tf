@@ -212,7 +212,7 @@ module "opensearch_alert" {
   )
     trigger_name                   = "laa-inquests-external-ui-prod-errors-detected"
     serverity                      = "1"
-    query_source                   = "ctx.results[0].hits.total.value > 1"
+    query_source                   = "ctx.results[0].hits.total.value > 0"
     action_name                    = "laa-inquests-external-ui-prod-action"
     slack_message_subject          = ":alert: Errors detected in laa-iqnuests-external-ui-prod application :alert:"
     slack_message_template         = "Monitor {{ctx.monitor.name}} just entered alert status. Please investigate the issue.\n- Trigger: {{ctx.trigger.name}}\n- Severity: {{ctx.trigger.severity}}" 
