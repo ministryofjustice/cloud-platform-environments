@@ -1,7 +1,7 @@
 data "aws_iam_policy_document" "athena_assume_role" {
   statement {
     actions   = ["sts:AssumeRole"]
-    resources = ["arn:aws:iam::593291632749:role/alpha_app_coat-cost-api-dev"]
+    resources = ["arn:aws:iam::593291632749:role/alpha_app_coat-cost-api"]
   }
 }
 
