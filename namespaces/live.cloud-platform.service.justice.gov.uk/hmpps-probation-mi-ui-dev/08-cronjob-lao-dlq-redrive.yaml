@@ -4,7 +4,7 @@ metadata:
   name: lao-dlq-redrive
   namespace: hmpps-probation-mi-ui-dev
 spec:
-  schedule: "0 9 * * *"  
+  schedule: "0 9 * * 1-5"  
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 3
