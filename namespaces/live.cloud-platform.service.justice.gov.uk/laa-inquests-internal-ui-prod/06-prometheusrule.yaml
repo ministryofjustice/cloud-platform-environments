@@ -1,0 +1,23 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  namespace: laa-inquests-internal-ui-prod
+  labels:
+    role: alert-rules
+  name: prometheus-custom-rules-laa-inquests-internal-ui-prod
+spec:
+  groups:
+    - name: ingress-alert
+      rules:
+        - alert: ModSecurityBlocking
+          annotations:
+            message: ingress {{ $labels.ingress }} is serving 403 responses. Modsec could be blocking traffic.
+            dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/internaluingressprod/laa-inquests-internal-ui-ingress
+          # 403 responses from the modsec ingress do not contain the namespace and therefore can only be 
+          # located via the host.
+          expr: >-
+            sum(rate(nginx_ingress_controller_requests{host=~"manage-inquest-legal-aid.service.justice.gov.uk", status=~"403"}[5m])) > 0
+          for: 1m
+          labels:
+            severity: laa-inquests-internal-ui-prod
