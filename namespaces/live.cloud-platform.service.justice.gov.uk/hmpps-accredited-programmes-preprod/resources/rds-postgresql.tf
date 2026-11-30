@@ -72,7 +72,7 @@ module "rds" {
   enable_irsa = true
 }
 
-# Read replica used by Datahub (DPR) for ingestion, to protect the primary
+# Read replica used by Datahub (DPR) for ingestion, to protect the primary (APG-2659)
 module "read_replica" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-rds-instance?ref=9.2.0"
 
