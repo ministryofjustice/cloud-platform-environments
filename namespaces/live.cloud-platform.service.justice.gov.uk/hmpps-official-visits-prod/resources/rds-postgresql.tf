@@ -39,7 +39,7 @@ module "rds" {
   namespace              = var.namespace
   team_name              = var.team_name
 
-  prepare_for_major_upgrade    = true
+  prepare_for_major_upgrade    = false
 
   # Enable service account access
   enable_irsa = true
@@ -73,7 +73,7 @@ module "read_replica" {
   skip_final_snapshot        = "true"
   db_backup_retention_period = 0
 
-  prepare_for_major_upgrade    = true
+  prepare_for_major_upgrade    = false
 
   # Add DPR security group.
   vpc_security_group_ids = [data.aws_security_group.mp_dps_sg.id]
