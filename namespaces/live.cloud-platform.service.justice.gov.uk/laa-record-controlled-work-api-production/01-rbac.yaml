@@ -5,7 +5,7 @@ metadata:
   namespace: laa-record-controlled-work-api-production
 subjects:
   - kind: Group
-    name: "github:laa-record-controlled-work"
+    name: "github:laa-means-and-match-production"
     apiGroup: rbac.authorization.k8s.io
   - kind: Group
     name: "github:laa-sre-admins"
@@ -22,7 +22,7 @@ metadata:
   namespace: laa-record-controlled-work-api-production
 subjects:
   - kind: Group
-    name: "github:laa-record-controlled-work"
+    name: "github:laa-means-and-match-production"
     apiGroup: rbac.authorization.k8s.io
   - kind: Group
     name: "github:laa-sre-admins"
