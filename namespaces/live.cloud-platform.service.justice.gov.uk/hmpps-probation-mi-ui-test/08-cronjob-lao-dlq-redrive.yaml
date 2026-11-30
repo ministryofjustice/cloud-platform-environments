@@ -4,7 +4,7 @@ metadata:
   name: lao-dlq-redrive
   namespace: hmpps-probation-mi-ui-test
 spec:
-  schedule: "0 9 * * *"  # 09:00 UTC = 10:00 BST (UK summer time)
+  schedule: "0 9 * * 1-5"  # 09:00 UTC = 10:00 BST (UK summer time)
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 3
