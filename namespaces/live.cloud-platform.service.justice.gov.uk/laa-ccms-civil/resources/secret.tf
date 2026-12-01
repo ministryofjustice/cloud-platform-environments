@@ -44,6 +44,11 @@ module "secrets_manager" {
       description             = "Secrets for CCMS API Gateway",
       recovery_window_in_days = 7,
       k8s_secret_name         = "ccms-api-gateway-secrets"
+    },
+    "pui-mod-alerts-slack-webhook" = {
+      description             = "Slack webhook for Alertmanager alerts to #laa-pui-mod-alerts-non-prod",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "pui-mod-alerts-slack-webhook"
     }
   }
 }
