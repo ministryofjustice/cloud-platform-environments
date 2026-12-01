@@ -19,7 +19,6 @@ module "rds" {
   db_max_allocated_storage     = "500"
 
   # PostgresSQL specifics
-  prepare_for_major_upgrade = true
   db_engine         = "postgres"
   db_engine_version = "18.6"
   rds_family        = "postgres18"
