@@ -17,7 +17,7 @@ spec:
             } > 7200
           for: 5m
           labels:
-            severity: warning
+            severity: laa-info-and-advice-datastore-prod
           annotations:
             message: "Production hourly backup has not succeeded for over two hours."
         - alert: DatastoreDailyBackupOverdue
@@ -28,7 +28,7 @@ spec:
             } > 93600
           for: 5m
           labels:
-            severity: warning
+            severity: laa-info-and-advice-datastore-prod
           annotations:
             message: "Production daily backup has not succeeded for over 26 hours."
         - alert: DatastoreBackupLastSuccessMetricMissing
@@ -44,7 +44,7 @@ spec:
             }
           for: 5m
           labels:
-            severity: warning
+            severity: laa-info-and-advice-datastore-prod
           annotations:
             message: "Production backup CronJob {{ $labels.cronjob }} has no last-success metric."
         - alert: DatastoreHourlyBackupCronJobMissing
@@ -55,7 +55,7 @@ spec:
             })
           for: 5m
           labels:
-            severity: warning
+            severity: laa-info-and-advice-datastore-prod
           annotations:
             message: "Production hourly backup CronJob or its metrics are missing."
         - alert: DatastoreDailyBackupCronJobMissing
@@ -66,6 +66,6 @@ spec:
             })
           for: 5m
           labels:
-            severity: warning
+            severity: laa-info-and-advice-datastore-prod
           annotations:
             message: "Production daily backup CronJob or its metrics are missing."
