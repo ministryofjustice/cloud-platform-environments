@@ -19,9 +19,10 @@ module "rds" {
   db_max_allocated_storage     = "500"
 
   # PostgresSQL specifics
+  prepare_for_major_upgrade = true
   db_engine         = "postgres"
-  db_engine_version = "18.6"
-  rds_family        = "postgres18"
+  db_engine_version =  "18.6"
+  rds_family        =  "postgres18"
   db_instance_class = "db.t4g.micro"
 
   # Tags
@@ -51,11 +52,17 @@ resource "kubernetes_secret" "rds" {
 }
 
 module "read_replica" {
+
   # default off
   count                = 0
   source               = "github.com/ministryofjustice/cloud-platform-terraform-rds-instance?ref=9.2.0"
   db_allocated_storage = 10
   storage_type         = "gp2"
+
+  rds_family                = "postgres18"
+  prepare_for_major_upgrade = true
+  db_engine                 = "postgres"
+  db_engine_version         =  "18.6"
 
   vpc_name               = var.vpc_name
   team_name              = var.team_name
