@@ -171,11 +171,6 @@ resource "postgresql_role" "digital_prison_reporting" {
   }
 }
 
-resource "postgresql_grant_role" "digital_prison_reporting_rds_superuser" {
-  role       = postgresql_role.digital_prison_reporting.name
-  grant_role = "rds_superuser"
-}
-
 resource "postgresql_grant_role" "digital_prison_reporting_rds_replication" {
   role       = postgresql_role.digital_prison_reporting.name
   grant_role = "rds_replication"
@@ -186,4 +181,29 @@ resource "aws_secretsmanager_secret_version" "db" {
   secret_id = local.dpr_secret_pin
 
   secret_string = jsonencode(local.dpr_db_secret)
+}
+
+resource "postgresql_grant" "dpr_schema_usage" {
+  database    = module.rds.database_name
+  role        = postgresql_role.digital_prison_reporting.name
+  schema      = "public"
+  object_type = "schema"
+  privileges  = ["USAGE"]
+}
+
+resource "postgresql_grant" "dpr_table_select" {
+  database    = module.rds.database_name
+  role        = postgresql_role.digital_prison_reporting.name
+  schema      = "public"
+  object_type = "table"
+  privileges  = ["SELECT"]
+}
+
+resource "postgresql_default_privileges" "dpr_future_tables" {
+  database    = module.rds.database_name
+  role        = postgresql_role.digital_prison_reporting.name
+  owner       = module.rds.database_username
+  schema      = "public"
+  object_type = "table"
+  privileges  = ["SELECT"]
 }
