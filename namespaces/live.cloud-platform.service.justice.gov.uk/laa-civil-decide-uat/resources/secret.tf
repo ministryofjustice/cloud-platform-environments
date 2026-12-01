@@ -46,22 +46,10 @@ module "secrets_manager" {
       k8s_secret_name         = "refuse-email-template-id-uat"
     },
 
-    "pa_grant_email_template_id" = {
-      description             = "Prior Authority Grant Decision Template ID for UAT",
+    "pa_email_template_ids" = {
+      description             = "Prior Authority email Template IDs for UAT",
       recovery_window_in_days = 7,
-      k8s_secret_name         = "pa-grant-email-template-id-uat"
-    },
-
-    "pa_refuse_email_template_id" = {
-      description             = "Prior Authority Refuse Decision Template ID for UAT",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "pa-refuse-email-template-id-uat"
-    },
-
-    "pa_disbursement_refuse_email_template_id" = {
-      description             = "Prior Authority Disbursement Refuse Decision Template ID for UAT",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "pa-disbursement-refuse-email-template-id-uat"
+      k8s_secret_name         = "pa-email-template-ids-uat"
     },
   }
 }
