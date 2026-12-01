@@ -23,17 +23,3 @@ resource "kubernetes_secret" "justice-data-quality-platform-prod_sec" {
     nameservers = join("\n", aws_route53_zone.justice-data-quality-platform-prod.name_servers)
   }
 }
-
-# Create the dev hosted zone before applying this delegation.
-data "aws_route53_zone" "dev" {
-  name         = "dev.justice-data-quality-platform.service.justice.gov.uk."
-  private_zone = false
-}
-
-resource "aws_route53_record" "dev_ns_delegation" {
-  zone_id = aws_route53_zone.justice-data-quality-platform-prod.zone_id
-  name    = data.aws_route53_zone.dev.name
-  type    = "NS"
-  ttl     = 300
-  records = data.aws_route53_zone.dev.name_servers
-}
