@@ -45,7 +45,7 @@ module "irsa" {
     local.sns_policies,
     { combined_local_sqs = aws_iam_policy.combined_local_sqs.arn },
     { rds_policy = module.rds.irsa_policy_arn },
-    { rds_replica_policy = module.read_replica[0].irsa_policy_arn }
+    { rds_replica_policy = module.read_replica.irsa_policy_arn }
   )
 
   # Tags
