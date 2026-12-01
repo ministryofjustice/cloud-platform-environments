@@ -8,7 +8,7 @@ metadata:
     pod-security.kubernetes.io/enforce: restricted
   annotations:
     cloud-platform.justice.gov.uk/business-unit: "HQ"
-    cloud-platform.justice.gov.uk/slack-channel: "justice-person-platform"
+    cloud-platform.justice.gov.uk/slack-channel: "justice-data-quality-platform"
     cloud-platform.justice.gov.uk/application: "Justice Data Quality Platform"
     cloud-platform.justice.gov.uk/owner: "Oscar Hardy: Oscar.Hardy@justice.gov.uk"
     cloud-platform.justice.gov.uk/source-code: "https://github.com/ministryofjustice/justice-data-quality-platform"
