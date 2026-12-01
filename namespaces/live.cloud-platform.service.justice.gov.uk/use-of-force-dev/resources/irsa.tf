@@ -12,8 +12,9 @@ module "irsa" {
   # If you're using Cloud Platform provided modules (e.g. SNS, S3), these
   # provide an output called `irsa_policy_arn` that can be used.
   role_policy_arns = {
-    rds   = module.dps_rds.irsa_policy_arn
-    redis = module.uof_elasticache_redis.irsa_policy_arn
+    rds       = module.dps_rds.irsa_policy_arn
+    redis     = module.uof_elasticache_redis.irsa_policy_arn
+    audit_sqs = data.aws_ssm_parameter.hmpps_audit_queue_irsa_policy.value
   }
 
   # Tags
@@ -23,4 +24,9 @@ module "irsa" {
   team_name              = var.team_name
   environment_name       = var.environment-name
   infrastructure_support = var.infrastructure_support
+}
+
+# Lets the front end send page views to the HMPPS Audit queue
+data "aws_ssm_parameter" "hmpps_audit_queue_irsa_policy" {
+  name = "/hmpps-audit-${var.deployment_environment}/sqs/${local.audit_queue_name}/irsa-policy-arn"
 }
