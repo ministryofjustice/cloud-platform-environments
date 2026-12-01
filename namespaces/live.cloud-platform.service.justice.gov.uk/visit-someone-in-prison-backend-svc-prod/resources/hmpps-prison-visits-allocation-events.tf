@@ -12,7 +12,8 @@ resource "aws_sns_topic_subscription" "hmpps_prison_visits_allocation_events_sub
       "prisoner-offender-search.prisoner.received",
       "prison-offender-events.prisoner.merged",
       "prison-visit.booked",
-      "prison-visit.cancelled"
+      "prison-visit.cancelled",
+      "prison-visit.completed"
     ]
   })
 }
