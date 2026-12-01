@@ -68,6 +68,9 @@ resource "aws_sns_topic_subscription" "prisoner_schedules_domain_events_subscrip
   endpoint  = module.prisoner_schedules_domain_events_queue.sqs_arn
   filter_policy = jsonencode({
     eventType = [
+      "book-a-video-link.video-booking.created",
+      "book-a-video-link.video-booking.amended",
+      "book-a-video-link.video-booking.cancelled",
       "prisoner-offender-search.prisoner.released",
       "prisoner-offender-search.prisoner.received",
       "prison-offender-events.prisoner.merged",
