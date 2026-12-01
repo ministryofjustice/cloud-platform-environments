@@ -40,8 +40,8 @@ spec:
             runbook_url: https://github.com/ministryofjustice/cloud-platform-terraform-monitoring/blob/main/resources/prometheusrule-alerts/README.md#nginx-success-rate
             dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/a2ad4e88-e130-46ee-bafa-75cf69a10e72/mcc-ingress-manage-your-civil-legal-advice-cases?orgId=1&from=now-3h&to=now&timezone=browser&var-namespace=laa-manage-your-civil-cases-production&var-ingress=manage-civil-cases-laa-manage-your-civil-cases
           expr:
-            sum(rate(nginx_ingress_controller_requests{status!~"[4-5].*", controller_class=~"k8s.io/ingress-modsec", host=~"main-manage-your-civil-cases-production.cloud-platform.service.justice.gov.uk"}[5m]))/(sum(rate(nginx_ingress_controller_requests{controller_class=~"k8s.io/ingress-modsec", host=~"main-manage-your-civil-cases-production.cloud-platform.service.justice.gov.uk"}[5m]))-
-            sum(rate(nginx_ingress_controller_requests{status=~"404|499|403|406", controller_class=~"k8s.io/ingress-modsec", host=~"main-manage-your-civil-cases-production.cloud-platform.service.justice.gov.uk"}[5m]))) * 100 < 95
+            sum(rate(nginx_ingress_controller_requests{status!~"[4-5].*", controller_class=~"k8s.io/ingress-modsec", host=~"manage-your-civil-legal-advice-cases.service.justice.gov.uk"}[5m]))/(sum(rate(nginx_ingress_controller_requests{controller_class=~"k8s.io/ingress-modsec", host=~"manage-your-civil-legal-advice-cases.service.justice.gov.uk"}[5m]))-
+            sum(rate(nginx_ingress_controller_requests{status=~"404|499|403|406", controller_class=~"k8s.io/ingress-modsec", host=~"manage-your-civil-legal-advice-cases.service.justice.gov.uk"}[5m]))) * 100 < 95
           for: 1m
           labels:
             severity: laa-manage-your-civil-cases-production
@@ -53,7 +53,7 @@ spec:
           # 403/406 responses from the modsec ingress do not contain the namespace and therefore can only be
           # located via the host.
           expr: >-
-            sum(rate(nginx_ingress_controller_requests{host=~"main-manage-your-civil-cases-production.cloud-platform.service.justice.gov.uk", status=~"403|406"}[5m])) > 0
+            sum(rate(nginx_ingress_controller_requests{host=~"manage-your-civil-legal-advice-cases.service.justice.gov.uk", status=~"403|406"}[5m])) > 0
           for: 1m
           labels:
             severity: laa-manage-your-civil-cases-production
