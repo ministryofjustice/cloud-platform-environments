@@ -112,3 +112,19 @@ spec:
         message: RDS Pre-prod database free storage space is less than 1GB
       labels:
         severity: hmpps-accredited-programmes-alerts-preprod
+
+    - alert: RDS-Replica-CPU-exceeds-threshold
+      expr: aws_rds_cpuutilization_average{dbinstance_identifier="hmpps-accredited-programmes-preprod-read-replica"} > 95
+      for: 10m
+      annotations:
+        message: RDS Pre-prod read replica (Datahub) has high CPU (>95%) for more than ten minutes.
+      labels:
+        severity: hmpps-accredited-programmes-alerts-preprod
+
+    - alert: RDS-Replica-Free-storage-space
+      expr: aws_rds_free_storage_space_average{dbinstance_identifier="hmpps-accredited-programmes-preprod-read-replica"} < 1024*1024*1024
+      for: 5m
+      annotations:
+        message: RDS Pre-prod read replica (Datahub) free storage space is less than 1GB
+      labels:
+        severity: hmpps-accredited-programmes-alerts-preprod
