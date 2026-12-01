@@ -26,3 +26,4 @@ spec:
   dnsNames:
   - hmpps-delius-alfresco-dev.apps.live.cloud-platform.service.justice.gov.uk
   - alfresco.dev.hmpps.service.justice.gov.uk
+  - hmpps-delius-alfresco-dev.internal-non-prod.cloud-platform.service.justice.gov.uk
