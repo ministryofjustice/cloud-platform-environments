@@ -145,6 +145,7 @@ resource "aws_iam_policy" "bps_irsa_metadata_dynamodb" {
           "dynamodb:GetItem",
           "dynamodb:PutItem",
           "dynamodb:UpdateItem",
+          "dynamodb:Scan",
           "dynamodb:Query",
           "dynamodb:TransactWriteItems",
           "dynamodb:ConditionCheckItem"
