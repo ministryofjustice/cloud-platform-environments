@@ -146,7 +146,7 @@ provider "postgresql" {
   port             = module.rds.rds_instance_port
   username         = module.rds.database_username
   password         = module.rds.database_password
-  expected_version = "18"
+  expected_version = "17.11"
   sslmode          = "require"
   superuser        = false
 }
