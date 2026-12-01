@@ -12,5 +12,5 @@ metadata:
     cloud-platform.justice.gov.uk/application: "HMPPS Launchpad"
     cloud-platform.justice.gov.uk/owner: "hmpps-launchpad: thehub@digital.justice.gov.uk"
     cloud-platform.justice.gov.uk/source-code: "https://github.com/ministryofjustice/hmpps-launchpad-home-ui,https://github.com/ministryofjustice/hmpps-launchpad-audit"
-    cloud-platform.justice.gov.uk/team-name: "hmpps-launchpad"
+    cloud-platform.justice.gov.uk/team-name: "hmpps-launchpad-devs"
     cloud-platform.justice.gov.uk/review-after: ""
