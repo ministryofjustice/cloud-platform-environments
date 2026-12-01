@@ -177,7 +177,7 @@ resource "postgresql_grant_role" "digital_prison_reporting_rds_replication" {
 }
 
 resource "aws_secretsmanager_secret_version" "db" {
-  provider  = aws.secrets
+  #provider  = aws.secrets
   secret_id = local.dpr_secret_pin
 
   secret_string = jsonencode(local.dpr_db_secret)
