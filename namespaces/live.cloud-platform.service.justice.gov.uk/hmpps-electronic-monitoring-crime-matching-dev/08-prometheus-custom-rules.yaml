@@ -5,6 +5,7 @@ metadata:
   labels:
     role: alert-rules
     namespace: hmpps-electronic-monitoring-crime-matching-dev
+    prometheus: cloud-platform
   name: hmpps-electronic-monitoring-crime-matching-matching-notifications-dlq
 spec:
   groups:
