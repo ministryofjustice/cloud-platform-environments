@@ -1,0 +1,71 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: datastore-backup-alerts
+  namespace: laa-info-and-advice-datastore-staging
+  labels:
+    role: alert-rules
+spec:
+  groups:
+    - name: datastore-backups
+      rules:
+        - alert: DatastoreHourlyBackupOverdue
+          expr: |
+            time() - kube_cronjob_status_last_successful_time{
+              namespace="laa-info-and-advice-datastore-staging",
+              cronjob="laa-info-and-advice-datastore-backup-hourly"
+            } > 7200
+          for: 5m
+          labels:
+            severity: laa-info-and-advice-datastore-staging
+          annotations:
+            message: "Staging hourly backup has not succeeded for over two hours."
+        - alert: DatastoreDailyBackupOverdue
+          expr: |
+            time() - kube_cronjob_status_last_successful_time{
+              namespace="laa-info-and-advice-datastore-staging",
+              cronjob="laa-info-and-advice-datastore-backup-daily"
+            } > 93600
+          for: 5m
+          labels:
+            severity: laa-info-and-advice-datastore-staging
+          annotations:
+            message: "Staging daily backup has not succeeded for over 26 hours."
+        - alert: DatastoreBackupLastSuccessMetricMissing
+          expr: |
+            kube_cronjob_info{
+              namespace="laa-info-and-advice-datastore-staging",
+              cronjob=~"laa-info-and-advice-datastore-backup-(hourly|daily)"
+            }
+            unless on (namespace, cronjob)
+            kube_cronjob_status_last_successful_time{
+              namespace="laa-info-and-advice-datastore-staging",
+              cronjob=~"laa-info-and-advice-datastore-backup-(hourly|daily)"
+            }
+          for: 5m
+          labels:
+            severity: laa-info-and-advice-datastore-staging
+          annotations:
+            message: "Staging backup CronJob {{ $labels.cronjob }} has no last-success metric."
+        - alert: DatastoreHourlyBackupCronJobMissing
+          expr: |
+            absent(kube_cronjob_info{
+              namespace="laa-info-and-advice-datastore-staging",
+              cronjob="laa-info-and-advice-datastore-backup-hourly"
+            })
+          for: 5m
+          labels:
+            severity: laa-info-and-advice-datastore-staging
+          annotations:
+            message: "Staging hourly backup CronJob or its metrics are missing."
+        - alert: DatastoreDailyBackupCronJobMissing
+          expr: |
+            absent(kube_cronjob_info{
+              namespace="laa-info-and-advice-datastore-staging",
+              cronjob="laa-info-and-advice-datastore-backup-daily"
+            })
+          for: 5m
+          labels:
+            severity: laa-info-and-advice-datastore-staging
+          annotations:
+            message: "Staging daily backup CronJob or its metrics are missing."
