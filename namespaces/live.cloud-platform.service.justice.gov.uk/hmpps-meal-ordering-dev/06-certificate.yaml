@@ -1,0 +1,55 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: hmpps-meal-ordering-cert
+  namespace: hmpps-meal-ordering-dev
+spec:
+  secretName: hmpps-meal-ordering-cert
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  dnsNames:
+    - meal-ordering-dev.prison.service.justice.gov.uk
+
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: hmpps-launchpad-common-api-cert
+  namespace: hmpps-meal-ordering-dev
+spec:
+  secretName: hmpps-launchpad-common-api-cert
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  dnsNames:
+    - launchpad-common-api-cert-dev.prison.service.justice.gov.uk
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: hmpps-launchpad-common-ui-cert
+  namespace: hmpps-meal-ordering-dev
+spec:
+  secretName: hmpps-launchpad-common-ui-cert
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  dnsNames:
+    - launchpad-common-ui-cert-dev.prison.service.justice.gov.uk
+
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: hmpps-meal-ordering-ui-cert
+  namespace: hmpps-meal-ordering-dev
+spec:
+  secretName: hmpps-meal-ordering-ui-cert
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  dnsNames:
+    - meal-ordering-ui-dev.hmpps.service.justice.gov.uk
+    - staff-meal-ordering-dev.hmpps.service.justice.gov.uk
