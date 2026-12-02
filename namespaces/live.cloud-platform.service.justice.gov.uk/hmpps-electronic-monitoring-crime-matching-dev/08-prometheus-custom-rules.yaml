@@ -23,3 +23,4 @@ spec:
             businessUnit: hmpps
             environment: dev
             severity: hmpps_alerts_nonprod
+            application: hmpps-electronic-monitoring-crime-matching-algorithm
