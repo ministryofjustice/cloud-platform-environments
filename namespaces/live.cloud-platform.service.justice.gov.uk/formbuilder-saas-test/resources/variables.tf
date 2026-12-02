@@ -19,7 +19,7 @@ variable "team_name" {
 }
 
 variable "is_production" {
-  default = "true"
+  default = "false"
 }
 
 variable "db_backup_retention_period" {
