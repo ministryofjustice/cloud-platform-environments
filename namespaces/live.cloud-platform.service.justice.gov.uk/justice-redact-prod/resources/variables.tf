@@ -81,7 +81,7 @@ variable "github_token" {
 variable "domain" {
   description = "Domain on which the service is hosted"
   type = string
-  default = "justice-redact.service.justice.go.uk"
+  default = "justice-redact.service.justice.gov.uk"
 }
 
 variable "ap_account_id" {
