@@ -1,14 +1,14 @@
 module "ecr" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-ecr-credentials?ref=8.0.0"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-ecr-credentials?ref=8.0.2"
 
   # Repository configuration
-  repo_name = "${var.team_name}/${var.namespace}"
+  repo_name = "${var.namespace}"
 
   # OpenID Connect configuration
   oidc_providers      = ["github"]
   github_repositories = ["justice-redact-frontend", "justice-redact-backend"]
 
-  # Scope ECR secrets and variables to the 'dev' GitHub environment
+  # Scope ECR secrets and variables to the 'prod' GitHub environment
   # This prevents conflicts with staging/prod ECR terraform writing the same repo-level secrets
   github_environments = ["prod"]
 
