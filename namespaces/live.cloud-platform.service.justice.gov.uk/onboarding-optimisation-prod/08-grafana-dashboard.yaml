@@ -9,25 +9,16 @@ data:
   onboarding-optimisation-dashboard.json: |
     {
       "annotations": {
-        "list": [
-
-        ]
+        "list": []
       },
       "editable": false,
       "graphTooltip": 1,
       "panels": [
         {
           "collapsed": false,
-          "gridPos": {
-            "h": 1,
-            "w": 24,
-            "x": 0,
-            "y": 0
-          },
+          "gridPos": {"h": 1, "w": 24, "x": 0, "y": 0},
           "id": 100,
-          "panels": [
-
-          ],
+          "panels": [],
           "title": "1. Service overview",
           "type": "row"
         },
@@ -43,36 +34,21 @@ data:
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
-                  {
-                    "color": "red",
-                    "value": null
-                  },
-                  {
-                    "color": "green",
-                    "value": 1
-                  }
+                  {"color": "red", "value": null},
+                  {"color": "green", "value": 1}
                 ]
               }
             },
-            "overrides": [
-
-            ]
+            "overrides": []
           },
-          "gridPos": {
-            "h": 4,
-            "w": 6,
-            "x": 0,
-            "y": 1
-          },
+          "gridPos": {"h": 4, "w": 6, "x": 0, "y": 1},
           "id": 1,
           "options": {
             "colorMode": "value",
             "graphMode": "area",
             "justifyMode": "center",
             "reduceOptions": {
-              "calcs": [
-                "lastNotNull"
-              ],
+              "calcs": ["lastNotNull"],
               "fields": "",
               "values": false
             },
@@ -93,33 +69,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "short"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"unit": "short"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 4,
-            "w": 6,
-            "x": 6,
-            "y": 1
-          },
+          "gridPos": {"h": 4, "w": 6, "x": 6, "y": 1},
           "id": 2,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -142,29 +103,17 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "decimals": 2,
-              "unit": "reqps"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"decimals": 2, "unit": "reqps"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 4,
-            "w": 6,
-            "x": 12,
-            "y": 1
-          },
+          "gridPos": {"h": 4, "w": 6, "x": 12, "y": 1},
           "id": 3,
           "options": {
             "colorMode": "value",
             "graphMode": "area",
             "justifyMode": "center",
             "reduceOptions": {
-              "calcs": [
-                "lastNotNull"
-              ],
+              "calcs": ["lastNotNull"],
               "fields": "",
               "values": false
             },
@@ -191,40 +140,22 @@ data:
               "thresholds": {
                 "mode": "absolute",
                 "steps": [
-                  {
-                    "color": "green",
-                    "value": null
-                  },
-                  {
-                    "color": "orange",
-                    "value": 0.05
-                  },
-                  {
-                    "color": "red",
-                    "value": 0.2
-                  }
+                  {"color": "green", "value": null},
+                  {"color": "orange", "value": 0.05},
+                  {"color": "red", "value": 0.2}
                 ]
               }
             },
-            "overrides": [
-
-            ]
+            "overrides": []
           },
-          "gridPos": {
-            "h": 4,
-            "w": 6,
-            "x": 18,
-            "y": 1
-          },
+          "gridPos": {"h": 4, "w": 6, "x": 18, "y": 1},
           "id": 4,
           "options": {
             "colorMode": "value",
             "graphMode": "area",
             "justifyMode": "center",
             "reduceOptions": {
-              "calcs": [
-                "lastNotNull"
-              ],
+              "calcs": ["lastNotNull"],
               "fields": "",
               "values": false
             },
@@ -241,16 +172,9 @@ data:
         },
         {
           "collapsed": false,
-          "gridPos": {
-            "h": 1,
-            "w": 24,
-            "x": 0,
-            "y": 5
-          },
+          "gridPos": {"h": 1, "w": 24, "x": 0, "y": 5},
           "id": 101,
-          "panels": [
-
-          ],
+          "panels": [],
           "title": "2. HTTP/API performance",
           "type": "row"
         },
@@ -260,29 +184,17 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "decimals": 2,
-              "unit": "short"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"decimals": 2, "unit": "short"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 4,
-            "w": 6,
-            "x": 0,
-            "y": 6
-          },
+          "gridPos": {"h": 4, "w": 6, "x": 0, "y": 6},
           "id": 14,
           "options": {
             "colorMode": "value",
             "graphMode": "area",
             "justifyMode": "center",
             "reduceOptions": {
-              "calcs": [
-                "lastNotNull"
-              ],
+              "calcs": ["lastNotNull"],
               "fields": "",
               "values": false
             },
@@ -303,33 +215,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "s"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"unit": "s"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 4,
-            "w": 18,
-            "x": 6,
-            "y": 6
-          },
+          "gridPos": {"h": 4, "w": 18, "x": 6, "y": 6},
           "id": 15,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -357,33 +254,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "reqps"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"unit": "reqps"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 0,
-            "y": 10
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 0, "y": 10},
           "id": 5,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -401,33 +283,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "percentunit"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"unit": "percentunit"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 12,
-            "y": 10
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 12, "y": 10},
           "id": 16,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -445,33 +312,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "s"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"unit": "s"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 0,
-            "y": 18
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 0, "y": 18},
           "id": 6,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -499,33 +351,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "short",
-              "decimals": 0,
-              "min": 0
-            },
+            "defaults": {"unit": "short", "decimals": 0, "min": 0},
             "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 12,
-            "y": 18
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 12, "y": 18},
           "id": 1004,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -540,12 +377,7 @@ data:
         },
         {
           "collapsed": false,
-          "gridPos": {
-            "h": 1,
-            "w": 24,
-            "x": 0,
-            "y": 26
-          },
+          "gridPos": {"h": 1, "w": 24, "x": 0, "y": 26},
           "id": 102,
           "panels": [],
           "title": "3. Feature Tracking",
@@ -557,33 +389,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "short",
-              "decimals": 0,
-              "min": 0
-            },
+            "defaults": {"unit": "short", "decimals": 0, "min": 0},
             "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 0,
-            "y": 27
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 0, "y": 27},
           "id": 21,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -602,33 +419,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "short",
-              "decimals": 0,
-              "min": 0
-            },
+            "defaults": {"unit": "short", "decimals": 0, "min": 0},
             "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 12,
-            "y": 27
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 12, "y": 27},
           "id": 22,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -643,16 +445,9 @@ data:
         },
         {
           "collapsed": false,
-          "gridPos": {
-            "h": 1,
-            "w": 24,
-            "x": 0,
-            "y": 35
-          },
+          "gridPos": {"h": 1, "w": 24, "x": 0, "y": 35},
           "id": 103,
-          "panels": [
-
-          ],
+          "panels": [],
           "title": "4. PostgreSQL",
           "type": "row"
         },
@@ -662,33 +457,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "short"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"unit": "short"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 0,
-            "y": 36
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 0, "y": 36},
           "id": 25,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -706,35 +486,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "percentunit",
-              "min": 0,
-              "max": 1
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"unit": "percentunit", "min": 0, "max": 1},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 12,
-            "y": 36
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 12, "y": 36},
           "id": 28,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -748,16 +511,9 @@ data:
         },
         {
           "collapsed": false,
-          "gridPos": {
-            "h": 1,
-            "w": 24,
-            "x": 0,
-            "y": 44
-          },
+          "gridPos": {"h": 1, "w": 24, "x": 0, "y": 44},
           "id": 104,
-          "panels": [
-
-          ],
+          "panels": [],
           "title": "5. External dependencies and authentication",
           "type": "row"
         },
@@ -771,38 +527,72 @@ data:
               "unit": "reqps"
             },
             "overrides": [
-
+              {
+                "matcher": {
+                  "id": "byRegexp",
+                  "options": "/(^success$|.* — success$)/"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "mode": "fixed",
+                      "fixedColor": "green"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byRegexp",
+                  "options": "/(^failure$|.* — failure$)/"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "mode": "fixed",
+                      "fixedColor": "red"
+                    }
+                  }
+                ]
+              }
             ]
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 0,
-            "y": 45
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 0, "y": 45},
           "id": 26,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
-              "expr": "sum by (dependency, operation, outcome) (rate(poirot_dependency_requests_total{namespace=\"$namespace\"}[5m]))",
-              "legendFormat": "{{dependency}} {{operation}} {{outcome}}",
+              "expr": "sum by (outcome) (rate(poirot_dependency_requests_total{namespace=\"$namespace\"}[5m])) and on() (vector(${dependency_view:raw}) == 0)",
+              "legendFormat": "{{outcome}}",
               "refId": "A"
+            },
+            {
+              "expr": "sum by (dependency, operation, outcome) (rate(poirot_dependency_requests_total{namespace=\"$namespace\"}[5m])) and on() (vector(${dependency_view:raw}) == 1)",
+              "legendFormat": "{{dependency}} {{operation}} — {{outcome}}",
+              "refId": "B"
+            },
+            {
+              "expr": "sum by (dependency, operation, outcome) (rate(poirot_dependency_requests_total{namespace=\"$namespace\", outcome=\"success\"}[5m])) and on() (vector(${dependency_view:raw}) == 2)",
+              "legendFormat": "{{dependency}} {{operation}} — {{outcome}}",
+              "refId": "C"
+            },
+            {
+              "expr": "sum by (dependency, operation, outcome) (rate(poirot_dependency_requests_total{namespace=\"$namespace\", outcome=\"failure\"}[5m])) and on() (vector(${dependency_view:raw}) == 3)",
+              "legendFormat": "{{dependency}} {{operation}} — {{outcome}}",
+              "refId": "D"
             }
           ],
-          "title": "Dependency request outcomes",
+          "title": "Dependency request outcomes — ${dependency_view:text}",
+          "description": "Use the Dependency view selector to switch between an overview grouped purely by outcome and detailed breakdowns grouped by dependency, operation and outcome. Detailed breakdowns can show all requests, successful requests only, or failed requests only. Rates are calculated over the preceding five minutes.",
           "type": "timeseries"
         },
         {
@@ -811,33 +601,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "s"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"unit": "s"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 12,
-            "y": 45
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 12, "y": 45},
           "id": 27,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -855,32 +630,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "reqps"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"unit": "reqps"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 0,
-            "y": 53
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 0, "y": 53},
           "id": 10,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -898,32 +659,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "reqps"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"unit": "reqps"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 12,
-            "y": 53
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 12, "y": 53},
           "id": 11,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -941,32 +688,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "short"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"unit": "short"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 0,
-            "y": 61
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 0, "y": 61},
           "id": 12,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -984,32 +717,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "short"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"unit": "short"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 12,
-            "y": 61
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 12, "y": 61},
           "id": 13,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -1023,16 +742,9 @@ data:
         },
         {
           "collapsed": false,
-          "gridPos": {
-            "h": 1,
-            "w": 24,
-            "x": 0,
-            "y": 69
-          },
+          "gridPos": {"h": 1, "w": 24, "x": 0, "y": 69},
           "id": 105,
-          "panels": [
-
-          ],
+          "panels": [],
           "title": "6. Kubernetes resources",
           "type": "row"
         },
@@ -1042,33 +754,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "percentunit"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"unit": "percentunit"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 0,
-            "y": 70
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 0, "y": 70},
           "id": 7,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -1086,33 +783,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "percentunit"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"unit": "percentunit"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 12,
-            "y": 70
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 12, "y": 70},
           "id": 8,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -1130,33 +812,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "short"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"unit": "short"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 0,
-            "y": 78
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 0, "y": 78},
           "id": 9,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -1174,33 +841,18 @@ data:
             "uid": "prometheus"
           },
           "fieldConfig": {
-            "defaults": {
-              "unit": "short"
-            },
-            "overrides": [
-
-            ]
+            "defaults": {"unit": "short"},
+            "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 12,
-            "y": 78
-          },
+          "gridPos": {"h": 8, "w": 12, "x": 12, "y": 78},
           "id": 19,
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "multi",
-              "sort": "desc"
-            }
+            "tooltip": {"mode": "multi", "sort": "desc"}
           },
           "targets": [
             {
@@ -1214,26 +866,14 @@ data:
         },
         {
           "collapsed": false,
-          "gridPos": {
-            "h": 1,
-            "w": 24,
-            "x": 0,
-            "y": 86
-          },
+          "gridPos": {"h": 1, "w": 24, "x": 0, "y": 86},
           "id": 106,
-          "panels": [
-
-          ],
+          "panels": [],
           "title": "7. Diagnostics",
           "type": "row"
         },
         {
-          "gridPos": {
-            "h": 5,
-            "w": 24,
-            "x": 0,
-            "y": 87
-          },
+          "gridPos": {"h": 5, "w": 24, "x": 0, "y": 87},
           "id": 20,
           "options": {
             "content": "Use the dashboard time range and namespace when opening Cloud Platform logs and the AWS/RDS dashboard. Trace links are intentionally omitted because no tracing backend is configured.",
@@ -1244,12 +884,7 @@ data:
         },
         {
           "collapsed": false,
-          "gridPos": {
-            "h": 1,
-            "w": 24,
-            "x": 0,
-            "y": 92
-          },
+          "gridPos": {"h": 1, "w": 24, "x": 0, "y": 92},
           "id": 1007,
           "panels": [],
           "title": "8. Adoption",
@@ -1262,29 +897,17 @@ data:
           },
           "description": "Estimated clicks in the preceding rolling hour, from batched authenticated browser interactions. Anonymous aggregate only; no button text, page URLs, case details or user identifiers. Browser closure, offline sessions and telemetry failures can undercount. Collection starts with the adoption instrumentation deployment.",
           "fieldConfig": {
-            "defaults": {
-              "decimals": 0,
-              "min": 0,
-              "unit": "short"
-            },
+            "defaults": {"decimals": 0, "min": 0, "unit": "short"},
             "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 8,
-            "x": 0,
-            "y": 93
-          },
+          "gridPos": {"h": 8, "w": 8, "x": 0, "y": 93},
           "id": 1001,
           "options": {
             "legend": {
               "displayMode": "list",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "single",
-              "sort": "none"
-            }
+            "tooltip": {"mode": "single", "sort": "none"}
           },
           "targets": [
             {
@@ -1303,29 +926,17 @@ data:
           },
           "description": "Durable completion count across the last 60 complete UTC minutes (up to 90 seconds reporting lag). max across backend replicas avoids double counting the shared database. Backfilled from retained completion events; already purged history cannot be reconstructed.",
           "fieldConfig": {
-            "defaults": {
-              "decimals": 0,
-              "min": 0,
-              "unit": "short"
-            },
+            "defaults": {"decimals": 0, "min": 0, "unit": "short"},
             "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 8,
-            "x": 8,
-            "y": 93
-          },
+          "gridPos": {"h": 8, "w": 8, "x": 8, "y": 93},
           "id": 1002,
           "options": {
             "legend": {
               "displayMode": "list",
               "placement": "bottom"
             },
-            "tooltip": {
-              "mode": "single",
-              "sort": "none"
-            }
+            "tooltip": {"mode": "single", "sort": "none"}
           },
           "targets": [
             {
@@ -1344,27 +955,16 @@ data:
           },
           "description": "Durable aggregate across retained historical completion events at migration and all subsequent completions. Survives case retention and backend restarts. Historical records purged before instrumentation are unavailable. max across replicas avoids double counting the shared database.",
           "fieldConfig": {
-            "defaults": {
-              "decimals": 0,
-              "min": 0,
-              "unit": "short"
-            },
+            "defaults": {"decimals": 0, "min": 0, "unit": "short"},
             "overrides": []
           },
-          "gridPos": {
-            "h": 8,
-            "w": 8,
-            "x": 16,
-            "y": 93
-          },
+          "gridPos": {"h": 8, "w": 8, "x": 16, "y": 93},
           "id": 1003,
           "options": {
             "colorMode": "value",
             "graphMode": "area",
             "reduceOptions": {
-              "calcs": [
-                "lastNotNull"
-              ],
+              "calcs": ["lastNotNull"],
               "fields": "",
               "values": false
             }
@@ -1403,9 +1003,7 @@ data:
             "includeAll": false,
             "label": "Environment namespace",
             "name": "namespace",
-            "options": [
-
-            ],
+            "options": [],
             "query": {
               "query": "label_values(poirot_application_info{namespace=~\"onboarding-optimisation-(dev|prod)\"}, namespace)",
               "refId": "PrometheusVariableQueryEditor-VariableQuery"
@@ -1415,6 +1013,43 @@ data:
             "skipUrlSync": false,
             "sort": 1,
             "type": "query"
+          },
+          {
+            "name": "dependency_view",
+            "label": "Dependency view",
+            "type": "custom",
+            "query": "Overview : 0,Detailed breakdown - All : 1,Detailed breakdown - Success : 2,Detailed breakdown - Failure : 3",
+            "current": {
+              "selected": true,
+              "text": "Overview",
+              "value": "0"
+            },
+            "hide": 0,
+            "includeAll": false,
+            "multi": false,
+            "skipUrlSync": false,
+            "options": [
+              {
+                "selected": true,
+                "text": "Overview",
+                "value": "0"
+              },
+              {
+                "selected": false,
+                "text": "Detailed breakdown - All",
+                "value": "1"
+              },
+              {
+                "selected": false,
+                "text": "Detailed breakdown - Success",
+                "value": "2"
+              },
+              {
+                "selected": false,
+                "text": "Detailed breakdown - Failure",
+                "value": "3"
+              }
+            ]
           }
         ]
       },
@@ -1425,5 +1060,5 @@ data:
       "timezone": "browser",
       "title": "Onboarding Optimisation",
       "uid": "onboarding-optimisation",
-      "version": 3
+      "version": 4
     }
