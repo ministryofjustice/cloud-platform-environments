@@ -3,7 +3,7 @@ module "ui_irsa" {
 
   eks_cluster_name     = var.eks_cluster_name
   namespace            = var.namespace
-  service_account_name = "hmpps-activities-management-ui"
+  service_account_name = "hmpps-activities-management"
   role_policy_arns = {
     audit_queue = data.aws_ssm_parameter.irsa_policy_arns_sqs["Digital-Prison-Services-dev-hmpps_audit_queue"].value
   }
