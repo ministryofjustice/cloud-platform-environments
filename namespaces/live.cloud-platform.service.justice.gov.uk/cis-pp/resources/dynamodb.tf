@@ -85,6 +85,7 @@ resource "kubernetes_secret" "transactions_audit_dynamodb_output" {
 # -----------------------------------------------------------------------------
 # DynamoDB Table for BPS Metadata
 # -----------------------------------------------------------------------------
+/*
 resource "aws_dynamodb_table" "bps_metadata" {
   name         = var.dynamodb_bps_metadata_table_name
   billing_mode = "PAY_PER_REQUEST"
@@ -149,3 +150,4 @@ resource "kubernetes_secret" "bps_metadata_dynamodb_output" {
     table_name = aws_dynamodb_table.bps_metadata.name
   }
 }
+*/
