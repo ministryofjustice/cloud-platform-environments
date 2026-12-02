@@ -5,9 +5,6 @@ metadata:
   namespace: laa-information-exchange-production
 subjects:
   - kind: Group
-    name: "github:laa-aws-infrastructure"
-    apiGroup: rbac.authorization.k8s.io
-  - kind: Group
     name: "github:laa-crime-apps-team"
     apiGroup: rbac.authorization.k8s.io
   - kind: Group
