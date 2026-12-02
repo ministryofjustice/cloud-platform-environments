@@ -5,7 +5,6 @@ module "irsa" {
   namespace            = var.namespace
 
   role_policy_arns = {
-    s3 = module.editor-rds-instance.irsa_policy_arn
     rds = module.editor-rds-instance.irsa_policy_arn
   }
 
