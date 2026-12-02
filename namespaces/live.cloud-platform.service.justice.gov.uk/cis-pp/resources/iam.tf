@@ -91,6 +91,7 @@ resource "aws_iam_policy" "transactions_audit_dynamodb" {
   })
 }
 
+/*
 resource "aws_iam_policy" "bps_metadata_dynamodb" {
   name        = "${var.namespace}-bps-metadata-dynamodb"
   description = "Allow read/write access to the ${var.namespace} BPS metadata DynamoDB table and its indexes"
@@ -158,6 +159,7 @@ resource "aws_iam_policy" "bps_irsa_metadata_dynamodb" {
     ]
   })
 }
+*/
 
 resource "aws_iam_policy" "bps_irsa_transactions_audit" {
   name        = "${var.namespace}-bps-irsa-transactions-audit"
