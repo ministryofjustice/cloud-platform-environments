@@ -1,0 +1,26 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  namespace: hmpps-electronic-monitoring-crime-matching-prod
+  labels:
+    role: alert-rules
+    namespace: hmpps-electronic-monitoring-crime-matching-prod
+    prometheus: cloud-platform
+  name: hmpps-electronic-monitoring-crime-matching-matching-notifications-dlq
+spec:
+  groups:
+    - name: hmpps-electronic-monitoring-crime-matching-prod
+      rules:
+        - alert: SQS-number-of-messages
+          annotations:
+            dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/AWSSQS000/aws-sqs?orgId=1&var-datasource=Cloudwatch&var-region=default&var-queue={{ $labels.queue_name }}&from=now-6h&to=now
+            message: SQS - {{ $labels.queue_name }} - number of messages={{ $value }} (exceeds 0), investigate failed messages.
+            runbook_url: https://github.com/ministryofjustice/hmpps-helm-charts/blob/main/charts/generic-prometheus-alerts/RUNBOOK.md#sqs-number-of-messages
+            summary: SQS number of messages alert.
+          expr: sum(aws_sqs_approximate_number_of_messages_visible_maximum{queue_name="hmpps-em-probation-devs-prod-matching-notifications-dlq"}) by (queue_name) > 0
+          for: 1m
+          labels:
+            businessUnit: hmpps
+            environment: prod
+            severity: hmpps_alerts_prod
+            application: hmpps-electronic-monitoring-crime-matching-algorithm
