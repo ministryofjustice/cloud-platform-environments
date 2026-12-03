@@ -1,0 +1,13 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ai-enablement-wrapped-prod
+  namespace: ai-enablement-wrapped-prod
+spec:
+  secretName: ai-enablement-wrapped-prod-tls
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  dnsNames:
+    - wrapped.engineering.justice.gov.uk
