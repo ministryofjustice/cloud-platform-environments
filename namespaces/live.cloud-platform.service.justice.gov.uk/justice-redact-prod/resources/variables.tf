@@ -78,6 +78,12 @@ variable "github_token" {
   default     = ""
 }
 
+variable "domain" {
+  description = "Domain on which the service is hosted"
+  type = string
+  default = "justice-redact.service.justice.gov.uk"
+}
+
 variable "ap_account_id" {
   description = "AWS account ID of the MoJ Analytical Platform"
   type        = string
