@@ -18,6 +18,8 @@ module "create_and_vary_a_licence_api_rds" {
   db_engine_version           = "17.11"
   rds_family                  = "postgres17"
   db_password_rotated_date    = "14-02-2023"
+  deletion_protection = true
+  performance_insights_enabled = true
 
   providers = {
     aws = aws.london

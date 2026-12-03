@@ -55,6 +55,7 @@ module "ecr_reporting" {
   # enable the oidc implementation for github
   oidc_providers        = ["github"]
   github_repositories   = ["SOCReporting"]
+  deletion_protection   = false
   github_actions_prefix = "TEMP_PROD"
 
   lifecycle_policy = local.ecr_lifecycle_policy
@@ -76,6 +77,7 @@ module "ecr_entry" {
 
   oidc_providers        = ["github"]
   github_repositories   = ["SOCEntry"]
+  deletion_protection   = false
   github_actions_prefix = "TEMP_PROD"
 
   lifecycle_policy = local.ecr_lifecycle_policy

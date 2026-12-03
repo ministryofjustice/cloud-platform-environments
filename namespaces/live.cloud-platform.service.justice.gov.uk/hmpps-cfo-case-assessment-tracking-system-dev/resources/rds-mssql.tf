@@ -14,7 +14,7 @@ module "rds_mssql" {
   rds_name                     = "hmpps-cfo-case-assessment-tracking-system-db-${var.environment}"
   allow_minor_version_upgrade  = true
   allow_major_version_upgrade  = true
-  performance_insights_enabled = false
+  performance_insights_enabled = true
   db_max_allocated_storage     = "500"
   enable_rds_auto_start_stop   = true # Uncomment to turn off your database overnight between 10PM and 6AM UTC / 11PM and 7AM BST.
   # db_password_rotated_date     = "2023-04-17" # Uncomment to rotate your database password.
@@ -24,7 +24,7 @@ module "rds_mssql" {
   db_engine                 = "sqlserver-web"
   db_engine_version         = "16.00.4255.1.v1"
   rds_family                = "sqlserver-web-16.0"
-  db_instance_class         = "db.t3.small"
+  db_instance_class         = "db.t3.medium"
   db_allocated_storage      = 32 # minimum of 20GiB for SQL Server
   option_group_name         = aws_db_option_group.sqlserver_backup_rds_option_group.name
 

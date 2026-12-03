@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: cica-docs-cert
+  namespace: cica-docs-prod
+spec:
+  secretName: cica-docs-cert-secret
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  dnsNames:
+    - cica-docs.service.justice.gov.uk
