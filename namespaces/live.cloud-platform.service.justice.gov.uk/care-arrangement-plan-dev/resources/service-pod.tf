@@ -6,7 +6,9 @@ module "irsa" {
   namespace            = var.namespace
 
   role_policy_arns = {
-    dynamodb = module.cap_dynamodb.irsa_policy_arn
+    dynamodb              = module.cap_dynamodb.irsa_policy_arn
+    dynamodb_arrangements = module.cap_dynamodb_arrangements.irsa_policy_arn
+    dynamodb_plans        = module.cap_dynamodb_plans.irsa_policy_arn
   }
 
   business_unit          = var.business_unit
