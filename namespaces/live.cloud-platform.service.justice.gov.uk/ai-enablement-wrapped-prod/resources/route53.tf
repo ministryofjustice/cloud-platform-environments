@@ -1,5 +1,5 @@
-# The Domains team must delegate this zone from service.justice.gov.uk before
-# a certificate can be issued for it.
+# Delegate this zone from engineering.justice.gov.uk via Modernisation Platform
+# before requesting a certificate.
 resource "aws_route53_zone" "ai_enablement_wrapped_prod_route53_zone" {
   name = var.domain
 
