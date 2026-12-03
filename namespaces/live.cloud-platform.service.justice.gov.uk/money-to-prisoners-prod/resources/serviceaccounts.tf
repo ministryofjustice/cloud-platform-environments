@@ -381,7 +381,8 @@ resource "kubernetes_role_binding" "emails" {
 
 # Service account for the deploy repo's approval-gated "Deploy to prod" GitHub Actions workflow.
 # It promotes app versions in the prod namespace: `manage.py app deploy/promote prod ...` patches
-# the `app-versions` ConfigMap and the app deployments/cronjobs. Its token is exported (via
+# the `app-versions` ConfigMap and the app deployments/cronjobs. It also restarts the tools in
+# prod, which the test namespace's github-actions account used to do. Its token is exported (via
 # `manage.py app ci-settings deploy`) as a KUBE_CONFIG_DATA secret scoped to the protected `prod`
 # GitHub Environment, so prod-write access is only available to approved prod-deploy runs.
 module "service-account-github-actions-deploy" {
@@ -414,68 +415,17 @@ module "service-account-github-actions-deploy" {
       resources  = ["cronjobs"]
       verbs      = ["get", "patch"]
     },
+    {
+      # restarting the tools (the `default` and `deploy` deployments) waits on their
+      # jobs and pods; this used to go through the test namespace's github-actions account
+      api_groups = ["batch"]
+      resources  = ["jobs"]
+      verbs      = ["get", "list"]
+    },
+    {
+      api_groups = [""]
+      resources  = ["pods"]
+      verbs      = ["get", "list"]
+    },
   ]
-}
-
-resource "kubernetes_role" "github-actions" {
-  metadata {
-    namespace = var.namespace
-    name      = "github-actions"
-  }
-
-  rule {
-    api_groups = [""]
-    resources  = ["configmaps"]
-    verbs      = ["get"]
-  }
-
-  rule {
-    api_groups = ["extensions", "apps"]
-    resources  = ["deployments"]
-    verbs      = ["get"]
-  }
-
-  rule {
-    api_groups     = ["extensions", "apps"]
-    resources      = ["deployments"]
-    resource_names = ["default", "deploy"]
-    verbs          = ["patch"]
-  }
-
-  rule {
-    api_groups = ["batch"]
-    resources  = ["cronjobs"]
-    verbs      = ["get"]
-  }
-
-  rule {
-    api_groups = ["batch"]
-    resources  = ["jobs"]
-    verbs      = ["get", "list"]
-  }
-
-  rule {
-    api_groups = [""]
-    resources  = ["pods"]
-    verbs      = ["get", "list"]
-  }
-}
-
-resource "kubernetes_role_binding" "github-actions" {
-  metadata {
-    namespace = var.namespace
-    name      = "github-actions"
-  }
-
-  role_ref {
-    api_group = "rbac.authorization.k8s.io"
-    kind      = "Role"
-    name      = "github-actions"
-  }
-
-  subject {
-    kind      = "ServiceAccount"
-    namespace = "money-to-prisoners-test"
-    name      = "github-actions"
-  }
 }
