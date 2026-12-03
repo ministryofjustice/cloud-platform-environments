@@ -5,7 +5,7 @@ module "irsa" {
   namespace            = var.namespace
 
   role_policy_arns = {
-    rds              = module.editor-rds-instance.irsa_policy_arn
+    editor_rds       = module.editor-rds-instance.irsa_policy_arn
     metadata_api_rds = module.metadata-api-rds-instance.irsa_policy_arn
   }
 
