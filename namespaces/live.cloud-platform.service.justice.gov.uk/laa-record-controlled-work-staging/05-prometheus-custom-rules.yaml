@@ -10,16 +10,23 @@ spec:
   groups:
   - name: application-rules
     rules:
+    # Fires when the RCW service's `up` metric is 0, or missing entirely.
+    # Example: RCW service is down, or Prometheus cannot scrape it.
     - alert: NamespaceDown
-      expr: absent(up{namespace="laa-record-controlled-work-staging"}) == 1
-      for: 1m
+      expr: >-
+        max by (namespace, service) (up{namespace="laa-record-controlled-work-staging", service="laa-record-controlled-work-rcw"}) == 0
+        or
+        absent(up{namespace="laa-record-controlled-work-staging", service="laa-record-controlled-work-rcw"})
+      for: 5m
       labels:
         severity: laa-record-controlled-work-staging
       annotations:
-        message: Namespace {{ $labels.namespace }} is down.
+        message: <!subteam^S0AQFUU1Q3G> RCW service is down, or Prometheus cannot scrape it.
         runbook_url: https://dsdmoj.atlassian.net/wiki/spaces/mem/pages/6343590142/Incident+runbooks
         dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/b1d0fb88-ff1e-4286-b5d2-1bd23d151863/laa-record-controlled-work-pods?orgId=1&from=now-24h&to=now&timezone=browser&var-namespace=laa-record-controlled-work-staging
 
+    # Fires when the ingress's 5xx count rose in the last 2 minutes.
+    # Example: Namespace laa-record-controlled-work-staging encountered one or more HTTP 5xx errors
     - alert: Nginx5xxError
       expr: |-
         # Any 500|502|503|504 statuses in previous 2 minutes
@@ -58,6 +65,110 @@ spec:
       labels:
         severity: laa-record-controlled-work-staging
       annotations:
-        message: Namespace laa-record-controlled-work-staging encountered one or more HTTP 5xx errors
+        message: <!subteam^S0AQFUU1Q3G> Namespace laa-record-controlled-work-staging encountered one or more HTTP 5xx errors
         runbook_url: https://dsdmoj.atlassian.net/wiki/spaces/mem/pages/6343590142/Incident+runbooks
         dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/442e072e-b9ee-465a-a6a3-6b805709f610/laa-record-controlled-work-ingress?orgId=1&from=now-3h&to=now&timezone=browser&var-namespace=laa-record-controlled-work-staging&var-ingress=laa-record-controlled-work
+
+    # Fires when the RCW deployment has 0 available replicas, or its metric is missing.
+    # Example: RCW has no available pods, or the deployment is missing.
+    - alert: RcwDeploymentDown
+      expr: >-
+        max by (job, namespace, deployment) (kube_deployment_status_replicas_available{job="kube-state-metrics", namespace="laa-record-controlled-work-staging", deployment="laa-record-controlled-work-rcw"}) == 0
+        or
+        absent(kube_deployment_status_replicas_available{job="kube-state-metrics", namespace="laa-record-controlled-work-staging", deployment="laa-record-controlled-work-rcw"})
+      for: 2m
+      labels:
+        severity: laa-record-controlled-work-staging
+      annotations:
+        message: <!subteam^S0AQFUU1Q3G> RCW has no available pods, or the deployment is missing.
+        runbook_url: https://dsdmoj.atlassian.net/wiki/spaces/mem/pages/6343590142/Incident+runbooks
+        dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/b1d0fb88-ff1e-4286-b5d2-1bd23d151863/laa-record-controlled-work-pods?orgId=1&from=now-24h&to=now&timezone=browser&var-namespace=laa-record-controlled-work-staging
+
+    # Fires when the CCQ deployment has 0 available replicas, or its metric is missing.
+    # Example: CCQ has no available pods, or the deployment is missing.
+    - alert: CcqDeploymentDown
+      expr: >-
+        max by (job, namespace, deployment) (kube_deployment_status_replicas_available{job="kube-state-metrics", namespace="laa-record-controlled-work-staging", deployment="laa-record-controlled-work-ccq"}) == 0
+        or
+        absent(kube_deployment_status_replicas_available{job="kube-state-metrics", namespace="laa-record-controlled-work-staging", deployment="laa-record-controlled-work-ccq"})
+      for: 2m
+      labels:
+        severity: laa-record-controlled-work-staging
+      annotations:
+        message: <!subteam^S0AQFUU1Q3G> CCQ has no available pods, or the deployment is missing.
+        runbook_url: https://dsdmoj.atlassian.net/wiki/spaces/mem/pages/6343590142/Incident+runbooks
+        dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/b1d0fb88-ff1e-4286-b5d2-1bd23d151863/laa-record-controlled-work-pods?orgId=1&from=now-24h&to=now&timezone=browser&var-namespace=laa-record-controlled-work-staging
+
+    # Fires when the NGINX deployment has 0 available replicas, or its metric is missing.
+    # Example: NGINX has no available pods, or the deployment is missing.
+    - alert: NginxDeploymentDown
+      expr: >-
+        max by (job, namespace, deployment) (kube_deployment_status_replicas_available{job="kube-state-metrics", namespace="laa-record-controlled-work-staging", deployment="laa-record-controlled-work-nginx"}) == 0
+        or
+        absent(kube_deployment_status_replicas_available{job="kube-state-metrics", namespace="laa-record-controlled-work-staging", deployment="laa-record-controlled-work-nginx"})
+      for: 2m
+      labels:
+        severity: laa-record-controlled-work-staging
+      annotations:
+        message: <!subteam^S0AQFUU1Q3G> NGINX has no available pods, or the deployment is missing.
+        runbook_url: https://dsdmoj.atlassian.net/wiki/spaces/mem/pages/6343590142/Incident+runbooks
+        dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/b1d0fb88-ff1e-4286-b5d2-1bd23d151863/laa-record-controlled-work-pods?orgId=1&from=now-24h&to=now&timezone=browser&var-namespace=laa-record-controlled-work-staging
+
+    # Fires when some, but not all, desired replicas are available. $value is the available count.
+    # Example: RCW is degraded. Only 1 pod is available, below the desired replica count.
+    - alert: RcwDeploymentDegraded
+      expr: >-
+        (max by (namespace, deployment) (kube_deployment_status_replicas_available{job="kube-state-metrics", namespace="laa-record-controlled-work-staging", deployment="laa-record-controlled-work-rcw"}) > 0)
+        <
+        max by (namespace, deployment) (kube_deployment_spec_replicas{job="kube-state-metrics", namespace="laa-record-controlled-work-staging", deployment="laa-record-controlled-work-rcw"})
+      for: 5m
+      labels:
+        severity: laa-record-controlled-work-staging
+      annotations:
+        message: <!subteam^S0AQFUU1Q3G> RCW is degraded. Only {{ printf "%.0f" $value }} {{ if eq $value 1.0 }}pod is{{ else }}pods are{{ end }} available, below the desired replica count.
+        runbook_url: https://dsdmoj.atlassian.net/wiki/spaces/mem/pages/6343590142/Incident+runbooks
+        dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/b1d0fb88-ff1e-4286-b5d2-1bd23d151863/laa-record-controlled-work-pods?orgId=1&from=now-24h&to=now&timezone=browser&var-namespace=laa-record-controlled-work-staging
+
+    # Fires when some, but not all, desired replicas are available. $value is the available count.
+    # Example: CCQ is degraded. Only 1 pod is available, below the desired replica count.
+    - alert: CcqDeploymentDegraded
+      expr: >-
+        (max by (namespace, deployment) (kube_deployment_status_replicas_available{job="kube-state-metrics", namespace="laa-record-controlled-work-staging", deployment="laa-record-controlled-work-ccq"}) > 0)
+        <
+        max by (namespace, deployment) (kube_deployment_spec_replicas{job="kube-state-metrics", namespace="laa-record-controlled-work-staging", deployment="laa-record-controlled-work-ccq"})
+      for: 5m
+      labels:
+        severity: laa-record-controlled-work-staging
+      annotations:
+        message: <!subteam^S0AQFUU1Q3G> CCQ is degraded. Only {{ printf "%.0f" $value }} {{ if eq $value 1.0 }}pod is{{ else }}pods are{{ end }} available, below the desired replica count.
+        runbook_url: https://dsdmoj.atlassian.net/wiki/spaces/mem/pages/6343590142/Incident+runbooks
+        dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/b1d0fb88-ff1e-4286-b5d2-1bd23d151863/laa-record-controlled-work-pods?orgId=1&from=now-24h&to=now&timezone=browser&var-namespace=laa-record-controlled-work-staging
+
+    # Fires when a container is in CrashLoopBackOff, or restarted more than twice in 15 minutes.
+    # Example: Pod laa-record-controlled-work-staging/laa-record-controlled-work-rcw-7d9f8b-abcde (rcw) is crash looping or restarting repeatedly.
+    - alert: KubePodCrashLooping
+      expr: >-
+        max by (namespace, pod, container) (max_over_time(kube_pod_container_status_waiting_reason{job="kube-state-metrics", namespace="laa-record-controlled-work-staging", reason="CrashLoopBackOff"}[2m])) == 1
+        or
+        max by (namespace, pod, container) (round(increase(kube_pod_container_status_restarts_total{job="kube-state-metrics", namespace="laa-record-controlled-work-staging"}[15m]))) > 2
+      for: 5m
+      labels:
+        severity: laa-record-controlled-work-staging
+      annotations:
+        message: <!subteam^S0AQFUU1Q3G> Pod {{ $labels.namespace }}/{{ $labels.pod }} ({{ $labels.container }}) is crash looping or restarting repeatedly.
+        runbook_url: https://dsdmoj.atlassian.net/wiki/spaces/mem/pages/6343590142/Incident+runbooks
+        dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/b1d0fb88-ff1e-4286-b5d2-1bd23d151863/laa-record-controlled-work-pods?orgId=1&from=now-24h&to=now&timezone=browser&var-namespace=laa-record-controlled-work-staging
+
+    # Fires when a container's last termination was OOMKilled and it restarted in the last 5 minutes.
+    # Example: Container rcw in pod laa-record-controlled-work-staging/laa-record-controlled-work-rcw-7d9f8b-abcde was OOMKilled.
+    - alert: KubeContainerOOMKilled
+      expr: >-
+        (max by (namespace, pod, container) (kube_pod_container_status_last_terminated_reason{job="kube-state-metrics", namespace="laa-record-controlled-work-staging", reason="OOMKilled"}) == 1)
+        and
+        (max by (namespace, pod, container) (increase(kube_pod_container_status_restarts_total{job="kube-state-metrics", namespace="laa-record-controlled-work-staging"}[5m])) > 0)
+      labels:
+        severity: laa-record-controlled-work-staging
+      annotations:
+        message: <!subteam^S0AQFUU1Q3G> Container {{ $labels.container }} in pod {{ $labels.namespace }}/{{ $labels.pod }} was OOMKilled.
+        runbook_url: https://dsdmoj.atlassian.net/wiki/spaces/mem/pages/6343590142/Incident+runbooks
+        dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/b1d0fb88-ff1e-4286-b5d2-1bd23d151863/laa-record-controlled-work-pods?orgId=1&from=now-24h&to=now&timezone=browser&var-namespace=laa-record-controlled-work-staging
