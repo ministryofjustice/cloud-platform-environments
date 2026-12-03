@@ -13,7 +13,7 @@ module "pre_sentence_service_rds" {
   rds_family                  = "postgres14"
   db_instance_class           = "db.t3.small"
   db_engine_version           = "14.24"
-  prepare_for_major_upgrade   = false
+  prepare_for_major_upgrade   = true
   # To upgrade major DB see Cloud Platform user guide
   allow_major_version_upgrade = false # Setting to true can break teraform build.
   enable_rds_auto_start_stop  = true
