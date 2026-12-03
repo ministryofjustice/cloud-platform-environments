@@ -18,7 +18,7 @@ variable "owner" {
 }
 
 variable "namespace" {
-  default = "soc-temp-prod"
+  default = "soc-temp-dev"
 }
 
 variable "business_unit" {
@@ -38,7 +38,7 @@ variable "service_area" {
 
 variable "environment" {
   description = "The type of environment you're deploying to."
-  default     = "temp-prod"
+  default     = "temp-dev"
 }
 
 variable "infrastructure_support" {
@@ -67,22 +67,22 @@ variable "github_token" {
 
 variable "github_actions_secret_kube_cluster" {
   description = "The name of the github actions secret containing the kubernetes cluster name"
-  default     = "KUBE_CLUSTER_TEMP_PROD"
+  default     = "KUBE_CLUSTER_TEMP_DEV"
 }
 
 variable "github_actions_secret_kube_namespace" {
   description = "The name of the github actions secret containing the kubernetes namespace name"
-  default     = "KUBE_NAMESPACE_TEMP_PROD"
+  default     = "KUBE_NAMESPACE_TEMP_DEV"
 }
 
 variable "github_actions_secret_kube_cert" {
   description = "The name of the github actions secret containing the serviceaccount ca.crt"
-  default     = "KUBE_CERT_TEMP_PROD"
+  default     = "KUBE_CERT_TEMP_DEV"
 }
 
 variable "github_actions_secret_kube_token" {
   description = "The name of the github actions secret containing the serviceaccount token"
-  default     = "KUBE_TOKEN_TEMP_PROD"
+  default     = "KUBE_TOKEN_TEMP_DEV"
 }
 
 variable "serviceaccount_rules" {

@@ -2,7 +2,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: default
-  namespace: soc-temp-prod
+  namespace: soc-temp-dev
 spec:
   podSelector: {}
   policyTypes:
@@ -15,7 +15,7 @@ kind: NetworkPolicy
 apiVersion: networking.k8s.io/v1
 metadata:
   name: allow-ingress-controllers
-  namespace: soc-temp-prod
+  namespace: soc-temp-dev
 spec:
   podSelector: {}
   policyTypes:
@@ -30,7 +30,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: allow-prometheus-scraping-reporting
-  namespace: soc-temp-prod
+  namespace: soc-temp-dev
 spec:
   podSelector:
     matchLabels:
@@ -47,7 +47,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: allow-prometheus-scraping-reporting
-  namespace: soc-temp-prod
+  namespace: soc-temp-dev
 spec:
   podSelector:
     matchLabels:

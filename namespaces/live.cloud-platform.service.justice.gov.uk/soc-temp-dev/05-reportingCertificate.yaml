@@ -1,10 +1,10 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: temp-prod-reporting-cert
-  namespace: soc-temp-prod
+  name: temp-dev-reporting-cert
+  namespace: soc-temp-dev
 spec:
-  secretName: temp-prod-reporting-cert-secret
+  secretName: temp-dev-reporting-cert-secret
   issuerRef:
     name: letsencrypt-production
     kind: ClusterIssuer

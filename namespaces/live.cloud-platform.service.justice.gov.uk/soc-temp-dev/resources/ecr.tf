@@ -4,10 +4,10 @@ locals {
     "rules": [
       {
           "rulePriority": 1,
-          "description": "Keep the newest 20 temp-prod images and mark the rest for expiration",
+          "description": "Keep the newest 20 temp-dev images and mark the rest for expiration",
           "selection": {
               "tagStatus": "tagged",
-              "tagPrefixList": ["temp-prod"],
+              "tagPrefixList": ["temp-dev"],
               "countType": "imageCountMoreThan",
               "countNumber": 20
           },
@@ -55,7 +55,7 @@ module "ecr_reporting" {
   # enable the oidc implementation for github
   oidc_providers        = ["github"]
   github_repositories   = ["SOCReporting"]
-  github_actions_prefix = "TEMP_PROD"
+  github_actions_prefix = "TEMP_DEV"
 
   lifecycle_policy = local.ecr_lifecycle_policy
 
@@ -76,7 +76,7 @@ module "ecr_entry" {
 
   oidc_providers        = ["github"]
   github_repositories   = ["SOCEntry"]
-  github_actions_prefix = "TEMP_PROD"
+  github_actions_prefix = "TEMP_DEV"
 
   lifecycle_policy = local.ecr_lifecycle_policy
 

@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ResourceQuota
 metadata:
   name: namespace-quota
-  namespace: soc-temp-prod
+  namespace: soc-temp-dev
 spec:
   hard:
     pods: "50"
