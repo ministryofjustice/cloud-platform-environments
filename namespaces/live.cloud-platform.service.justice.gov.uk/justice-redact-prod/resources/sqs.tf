@@ -87,7 +87,7 @@ module "redact_task_queue_dlq" {
 # ---------------------------------------------------------------------
 resource "kubernetes_secret" "redact_task_queue_output" {
   metadata {
-    name      = "${var.team_name}-${var.environment}-sqs"
+    name      = "${var.team_name}-prod-sqs"
     namespace = var.namespace
     annotations = {
       description = "SQS task queue details for document-redaction jobs (queue_url, queue_arn, queue_name, dlq_arn). Managed by sqs.tf."
@@ -236,7 +236,7 @@ module "apply_redactions_queue_dlq" {
 
 resource "kubernetes_secret" "apply_redactions_queue_output" {
   metadata {
-    name      = "${var.team_name}-${var.environment}-redaction-sqs"
+    name      = "${var.team_name}-prod-redaction-sqs"
     namespace = var.namespace
 
     annotations = {
