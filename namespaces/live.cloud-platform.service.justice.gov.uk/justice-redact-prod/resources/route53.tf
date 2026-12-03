@@ -12,12 +12,14 @@ resource "aws_route53_zone" "justice_redact_prod" {
   }
 }
 
-output "route53_zone_id" {
-  description = "Route 53 Hosted Zone ID for justice-redact-prod"
-  value       = aws_route53_zone.justice_redact_prod.zone_id
-}
+resource "kubernetes_secret" "justice_redact_prod_zone" {
+  metadata {
+    name      = "justice-redact-prod-route53-output"
+    namespace = var.namespace
+  }
 
-output "route53_name_servers" {
-  description = "Name servers to delegate from the parent DNS zone"
-  value       = aws_route53_zone.justice_redact_prod.name_servers
+  data = {
+    zone_id     = aws_route53_zone.justice_redact_prod.zone_id
+    nameservers = join("\n", aws_route53_zone.justice_redact_prod.name_servers)
+  }
 }
