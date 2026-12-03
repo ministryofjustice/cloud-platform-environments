@@ -38,7 +38,7 @@ variable "environment" {
 
 variable "infrastructure_support" {
   description = "The team responsible for managing the infrastructure. Should be of the form team-email."
-  default     = "dps-hmpps@digital.justice.gov.uk" # This needs to be updated when the email is created.
+  default     = "publicprotectioninprisons@justice.gov.uk"
 }
 
 variable "is_production" {
