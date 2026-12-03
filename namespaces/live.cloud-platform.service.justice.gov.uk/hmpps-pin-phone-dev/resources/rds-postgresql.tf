@@ -110,3 +110,100 @@ resource "kubernetes_config_map" "rds" {
     db_identifier = module.rds.db_identifier
   }
 }
+
+locals {
+  dpr_db_secret = {
+    username           = postgresql_role.digital_prison_reporting.name
+    user               = postgresql_role.digital_prison_reporting.name
+    password           = random_password.dpr_password.result
+    endpoint           = module.rds.rds_instance_address
+    heartbeat_endpoint = "" # should be blank, unless we later add a read replica
+    port               = module.rds.rds_instance_port
+    db_name            = module.rds.database_name
+  }
+
+  dpr_secret_pin = "arn:aws:secretsmanager:eu-west-2:754256621582:secret:live-hmpps-pin-phone-dev-6af14454297596a6-MQ9XuL"
+}
+
+resource "kubernetes_secret_v1" "db_credentials" {
+  metadata {
+    name      = "dpr-db-credentials"
+    namespace = var.namespace
+  }
+
+  type = "Opaque"
+
+  data = {
+    for key, value in local.dpr_db_secret :
+    key => tostring(value)
+  }
+}
+
+# Provider settings for creating the role.
+provider "postgresql" {
+  database         = module.rds.database_name
+  host             = module.rds.rds_instance_address
+  port             = module.rds.rds_instance_port
+  username         = module.rds.database_username
+  password         = module.rds.database_password
+  expected_version = "17.11"
+  sslmode          = "require"
+  superuser        = false
+}
+
+# DPR User Data
+resource "random_password" "dpr_password" {
+  length  = 16
+  special = false
+
+  keepers = {
+    last_changed = "2026-12-01"
+  }
+}
+
+resource "postgresql_role" "digital_prison_reporting" {
+  name     = "digital_prison_reporting"
+  login    = true
+  password = random_password.dpr_password.result
+
+  lifecycle {
+    ignore_changes = [roles]
+  }
+}
+
+resource "postgresql_grant_role" "digital_prison_reporting_rds_replication" {
+  role       = postgresql_role.digital_prison_reporting.name
+  grant_role = "rds_replication"
+}
+
+resource "aws_secretsmanager_secret_version" "db" {
+  #provider  = aws.secrets
+  secret_id = local.dpr_secret_pin
+
+  secret_string = jsonencode(local.dpr_db_secret)
+}
+
+resource "postgresql_grant" "dpr_schema_usage" {
+  database    = module.rds.database_name
+  role        = postgresql_role.digital_prison_reporting.name
+  schema      = "public"
+  object_type = "schema"
+  privileges  = ["USAGE"]
+}
+
+resource "postgresql_grant" "dpr_table_select" {
+  database    = module.rds.database_name
+  role        = postgresql_role.digital_prison_reporting.name
+  schema      = "public"
+  object_type = "table"
+  privileges  = ["SELECT"]
+}
+
+resource "postgresql_default_privileges" "dpr_future_tables" {
+  database    = module.rds.database_name
+  role        = postgresql_role.digital_prison_reporting.name
+  owner       = module.rds.database_username
+  schema      = "public"
+  object_type = "table"
+  privileges  = ["SELECT"]
+}

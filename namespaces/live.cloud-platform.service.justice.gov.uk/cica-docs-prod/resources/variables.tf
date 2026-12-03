@@ -50,6 +50,12 @@ variable "infrastructure_support" {
   default     = "cica.digital@justice.gov.uk"
 }
 
+variable "domain" {
+  description = "Custom domain for the service, managed in a Route53 zone in this namespace"
+  type        = string
+  default     = "cica-docs.service.justice.gov.uk"
+}
+
 variable "is_production" {
   description = "Whether this environment type is production or not"
   type        = string

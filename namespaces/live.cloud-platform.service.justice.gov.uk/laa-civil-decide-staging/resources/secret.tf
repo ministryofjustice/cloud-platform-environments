@@ -45,5 +45,11 @@ module "secrets_manager" {
       recovery_window_in_days = 7,
       k8s_secret_name         = "refuse-email-template-id-staging"
     },
+
+    "pa_email_template_ids" = {
+      description             = "Prior Authority email Template IDs for Staging",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "pa-email-template-ids-staging"
+    },
   }
 }

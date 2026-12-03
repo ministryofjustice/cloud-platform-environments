@@ -943,3 +943,18 @@ spec:
   dnsNames:
     - 8e09a934.hmpps.service.justice.gov.uk
     - emdi-and-delius.hmpps.service.justice.gov.uk
+
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: calculate-release-dates-and-delius-cert
+  namespace: hmpps-probation-integration-services-prod
+spec:
+  secretName: calculate-release-dates-and-delius-cert
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  dnsNames:
+    - 783f262e.hmpps.service.justice.gov.uk
+    - calculate-release-dates-and-delius.hmpps.service.justice.gov.uk

@@ -42,6 +42,7 @@ module "rds" {
   namespace              = var.namespace
   team_name              = var.team_name
 
+  # Allow service account management
   enable_irsa = true
 
   # DB parameters for replication - primary instance
@@ -109,6 +110,9 @@ module "read_replica" {
 
   # For DPR access - to read replica
   vpc_security_group_ids = [data.aws_security_group.mp_dps_sg.id]
+
+  # Allow service account management
+  enable_irsa = true
 
   # It is mandatory to set the below for a read replica
 
