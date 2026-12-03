@@ -14,6 +14,7 @@ module "metadata-api-rds-instance" {
   db_engine_version          = var.db_engine_version
   rds_family                 = "postgres15"
   db_instance_class          = var.db_instance_class
+  enable_irsa                = true
 
   providers = {
     aws = aws.london
