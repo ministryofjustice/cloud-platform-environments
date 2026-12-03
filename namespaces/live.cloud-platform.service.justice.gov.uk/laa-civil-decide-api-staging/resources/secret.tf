@@ -40,6 +40,11 @@ module "secrets_manager" {
       recovery_window_in_days = 7,
       k8s_secret_name         = "ads-auth-config-staging"
     },
+    "grant_email_template_id" = {
+      description             = "Template ID for sending grant emails for Staging",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "grant-email-template-id-staging"
+    },
     "email_template_ids" = {
       description             = "Template IDs for sending emails for Staging",
       recovery_window_in_days = 7,
