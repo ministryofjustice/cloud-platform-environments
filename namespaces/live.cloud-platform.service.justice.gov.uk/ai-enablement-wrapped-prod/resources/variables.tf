@@ -82,5 +82,5 @@ variable "eks_cluster_name" {
 variable "domain" {
   description = "Custom domain for the production service"
   type        = string
-  default     = "copilot-wrapped.service.justice.gov.uk"
+  default     = "wrapped.engineering.justice.gov.uk"
 }
