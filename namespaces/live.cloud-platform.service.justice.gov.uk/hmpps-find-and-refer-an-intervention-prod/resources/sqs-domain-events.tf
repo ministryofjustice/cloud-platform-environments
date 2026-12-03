@@ -43,7 +43,8 @@ resource "aws_sns_topic_subscription" "hmpps_find_and_refer_domain_events_subscr
   filter_policy = jsonencode({
     eventType = [
       "probation-case.requirement.created",
-      "probation-case.licence-condition.created"
+      "probation-case.licence-condition.created",
+      "probation-case.sentence.deleted"
     ]
   })
 }
