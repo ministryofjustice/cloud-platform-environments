@@ -110,7 +110,7 @@ resource "aws_sns_topic_subscription" "hmpps_prisoner_to_nomis_staff_subscriptio
     eventType = [
       "prison-users.user.account.locked",
       "prison-users.user.account.unlocked",
-      "prison-users.user.name.updated",
+      "prison-users.user.name.updated"
     ]
   })
 }
