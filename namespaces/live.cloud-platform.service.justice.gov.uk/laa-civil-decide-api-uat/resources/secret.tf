@@ -45,6 +45,11 @@ module "secrets_manager" {
       recovery_window_in_days = 7,
       k8s_secret_name         = "grant-email-template-id-uat"
     },
+    "email_template_ids" = {
+      description             = "Template IDs for sending emails for UAT",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "email-template-ids-uat"
+    },
     "slack-webhook-url" = {
       description             = "Slack webhook URL for Prometheus alerts to #laa-civil-decide-alerts-uat (UAT)",
       recovery_window_in_days = 7,
