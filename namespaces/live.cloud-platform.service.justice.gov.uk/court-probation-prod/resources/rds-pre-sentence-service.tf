@@ -14,7 +14,7 @@ module "pre_sentence_service_rds" {
   db_instance_class            = "db.t4g.small"
   db_engine_version            = "18.6"
   # allow_major_version_upgrade  = false
-  prepare_for_major_upgrade    = true
+  prepare_for_major_upgrade    = false
   performance_insights_enabled = true
 
   providers = {
