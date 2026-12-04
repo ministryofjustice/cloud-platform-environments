@@ -25,3 +25,43 @@ spec:
     - namespaceSelector:
         matchLabels:
           component: ingress-controllers
+---
+# TEMPORARY - Redshift connectivity test (remove after testing).
+# Applies only to the throwaway test pod (label purpose=redshift-egress-test),
+# so other pods in this namespace keep their default egress.
+# Allows: DNS to kube-system, and TCP 5439 to the hmpps-development
+# digital-prison-reporting-development subnet set (10.26.24.0/21).
+kind: NetworkPolicy
+apiVersion: networking.k8s.io/v1
+metadata:
+  name: allow-egress-redshift-test
+  namespace: dpr-nomis-port-forwarder
+spec:
+  podSelector:
+    matchLabels:
+      purpose: redshift-egress-test
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchExpressions:
+        - key: k8s-app
+          operator: In
+          values:
+          - kube-dns
+          - coredns
+    ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP
+  - to:
+    - ipBlock:
+        cidr: 10.26.24.0/21  # hmpps-development / digital-prison-reporting-development
+    ports:
+    - port: 5439
+      protocol: TCP
