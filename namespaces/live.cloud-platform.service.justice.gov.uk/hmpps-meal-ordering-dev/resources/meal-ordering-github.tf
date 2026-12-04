@@ -74,7 +74,7 @@ module "elasticache_redis" {
   vpc_name               = var.vpc_name
   team_name              = var.team_name
   business_unit          = var.business_unit
-  application            = module.hmpps_template_typescript.application
+  application            = var.application
   is_production          = var.is_production
   namespace              = var.namespace
   environment_name       = var.environment
@@ -93,7 +93,7 @@ module "elasticache_redis" {
 
 resource "kubernetes_secret" "elasticache_redis" {
   metadata {
-    name      = "${module.hmpps_template_typescript.application}-elasticache-redis"
+    name      = "elasticache-redis"
     namespace = var.namespace
   }
 
