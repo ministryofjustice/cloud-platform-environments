@@ -1,5 +1,5 @@
 module "hmpps_prisoner_to_nomis_staff_queue" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.2"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.3"
 
   # Queue configuration
   sqs_name                   = "hmpps_prisoner_to_nomis_staff_queue"
