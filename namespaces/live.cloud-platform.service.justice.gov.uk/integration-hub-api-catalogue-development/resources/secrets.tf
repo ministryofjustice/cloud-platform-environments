@@ -12,9 +12,14 @@ module "api_catalogue_django_secret" {
 
   secrets = {
     "api-catalogue-django" = {
-      description             = "Django secret key for API catalogue"
+      description             = "Django signing key for API catalogue security"
       recovery_window_in_days = 7
       k8s_secret_name         = "api-catalogue-django"
+    }
+    "api-catalogue-entra" = {
+      description             = "Microsoft Entra sign-in configuration for API catalogue"
+      recovery_window_in_days = 7
+      k8s_secret_name         = "api-catalogue-entra"
     }
   }
 }
