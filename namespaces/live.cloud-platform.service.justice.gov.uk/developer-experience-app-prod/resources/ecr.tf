@@ -8,11 +8,13 @@ module "ecr" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-ecr-credentials?ref=8.0.2"
 
   # Repository configuration
-  repo_name = "developer-experience-app"
+  repo_name = "${var.namespace}-ecr"
 
   # OpenID Connect configuration
   oidc_providers      = ["github"]
   github_repositories = ["developer-experience-app"]
+  github_environments = ["prod"]
+  github_actions_prefix = "prod"
 
   # Tags
   business_unit          = var.business_unit
