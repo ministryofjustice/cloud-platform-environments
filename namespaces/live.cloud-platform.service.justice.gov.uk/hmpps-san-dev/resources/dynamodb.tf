@@ -40,7 +40,8 @@ module "hmpps_san_health_dynamodb" {
 
   enable_encryption = "true"
   enable_autoscaler = "true"
-
+  ttl_attribute     = "Expires"
+  
   providers = {
     aws = aws.london
   }
@@ -64,6 +65,7 @@ module "hmpps_san_version_dynamodb" {
 
   enable_encryption = "true"
   enable_autoscaler = "true"
+  ttl_attribute     = "Expires"
 
   providers = {
     aws = aws.london
@@ -88,6 +90,7 @@ module "hmpps_san_dependency_dynamodb" {
 
   enable_encryption = "true"
   enable_autoscaler = "true"
+  ttl_attribute     = "Expires"
 
   providers = {
     aws = aws.london
