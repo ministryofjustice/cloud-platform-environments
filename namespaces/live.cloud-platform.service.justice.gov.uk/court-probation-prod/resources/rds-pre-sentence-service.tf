@@ -10,10 +10,10 @@ module "pre_sentence_service_rds" {
   environment_name             = var.environment-name
   infrastructure_support       = var.infrastructure_support
   is_production                = var.is_production
-  rds_family                   = "postgres14"
+  rds_family                   = "postgres18"
   db_instance_class            = "db.t4g.small"
-  db_engine_version            = "14.24"
-  allow_major_version_upgrade  = false
+  db_engine_version            = "18.6"
+  # allow_major_version_upgrade  = false
   prepare_for_major_upgrade    = false
   performance_insights_enabled = true
 
