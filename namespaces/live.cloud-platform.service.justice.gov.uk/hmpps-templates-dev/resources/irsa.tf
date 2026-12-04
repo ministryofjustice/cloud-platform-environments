@@ -7,7 +7,7 @@ locals {
   }
   sqs_policies = { for item in data.aws_ssm_parameter.irsa_policy_arns : item.name => item.value }
 }
-
+/Users/tamoor.ahmad/IdeaProjects/cloud-platform-environments/namespaces/live.cloud-platform.service.justice.gov.uk/hmpps-templates-dev/resources/irsa.tf
 module "irsa" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-irsa?ref=2.1.0"
 

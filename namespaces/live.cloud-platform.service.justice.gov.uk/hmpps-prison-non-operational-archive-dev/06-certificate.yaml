@@ -1,0 +1,13 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: hmpps-prison-non-operational-archive-api-cert
+  namespace: hmpps-prison-non-operational-archive-dev
+spec:
+  secretName: hmpps-prison-non-operational-archive-api-cert
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  dnsNames:
+    - prison-non-operational-archive-api-dev.hmpps.service.justice.gov.uk
