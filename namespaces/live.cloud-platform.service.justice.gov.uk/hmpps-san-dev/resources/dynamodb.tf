@@ -99,8 +99,6 @@ data "aws_iam_policy_document" "hmpps_san_dynamodb_iam_policy_doc" {
       "${module.hmpps_san_health.table_arn}/index/*",
       module.hmpps_san_version.table_arn,
       "${module.hmpps_san_version.table_arn}/index/*",
-      module.hmpps_san_dependency.table_arn,
-      "${module.hmpps_san_dependency.table_arn}/index/*"
     ]
   }
 }
