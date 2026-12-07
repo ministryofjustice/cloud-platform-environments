@@ -2,7 +2,7 @@ apiVersion: v1
 kind: LimitRange
 metadata:
   name: limitrange
-  namespace: soc-temp-prod
+  namespace: welcome-to-octo-prod
 spec:
   limits:
   - default:

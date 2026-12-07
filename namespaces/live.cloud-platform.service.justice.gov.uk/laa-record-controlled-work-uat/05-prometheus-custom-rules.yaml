@@ -65,7 +65,7 @@ spec:
       labels:
         severity: laa-record-controlled-work-uat
       annotations:
-        message: <!subteam^S0AQFUU1Q3G> Namespace laa-record-controlled-work-uat encountered one or more HTTP 5xx errors
+        message: Namespace laa-record-controlled-work-uat encountered one or more HTTP 5xx errors
         runbook_url: https://dsdmoj.atlassian.net/wiki/spaces/mem/pages/6343590142/Incident+runbooks
         dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/442e072e-b9ee-465a-a6a3-6b805709f610/laa-record-controlled-work-ingress?orgId=1&from=now-3h&to=now&timezone=browser&var-namespace=laa-record-controlled-work-uat&var-ingress=laa-record-controlled-work
 

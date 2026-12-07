@@ -6,7 +6,7 @@
  * List a shared event type in more than one queue to fan it out to several.
  */
 module "telemetry_service_queue" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.2"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.3"
 
   # Queue configuration
   sqs_name                  = "telemetry-service"
@@ -33,7 +33,7 @@ module "telemetry_service_queue" {
 }
 
 module "telemetry_service_dead_letter_queue" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.2"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.3"
 
   # Queue configuration
   sqs_name        = "telemetry-service-dlq"

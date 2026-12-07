@@ -38,8 +38,7 @@ resource "kubernetes_secret" "irsa" {
   }
 }
 
-# Configmap to store non-sensitive data related to the Electronic Monitoring Data Store
-resource "kubernetes_config_map" "datastore" {
+resource "kubernetes_secret" "datastore" {
   metadata {
     name      = "${module.hmpps_electronic_monitoring_compliance_api.application}-datastore"
     namespace = var.namespace

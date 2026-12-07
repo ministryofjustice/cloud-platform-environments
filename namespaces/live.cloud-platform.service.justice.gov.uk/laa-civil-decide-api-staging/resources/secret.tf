@@ -45,6 +45,11 @@ module "secrets_manager" {
       recovery_window_in_days = 7,
       k8s_secret_name         = "grant-email-template-id-staging"
     },
+    "email_template_ids" = {
+      description             = "Template IDs for sending emails for Staging",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "email-template-ids-staging"
+    },
     "slack-webhook-url" = {
       description             = "Slack webhook URL for Prometheus alerts to #laa-civil-decide-alerts-staging (Staging)",
       recovery_window_in_days = 7,

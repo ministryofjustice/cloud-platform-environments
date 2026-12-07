@@ -2,7 +2,7 @@
 # For guidance see: https://tech-docs.hmpps.service.justice.gov.uk/how-to-guides/retrofitting-egress-controls-with-envoy-proxy
 
 module "hmpps_egress_controls" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-hmpps-egress-controls?ref=0.0.9"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-hmpps-egress-controls?ref=0.0.13"
 
   enable_envoy_setup     = true
   enable_egress_controls = true
@@ -20,7 +20,6 @@ module "hmpps_egress_controls" {
     "elasticache.eu-west-2.amazonaws.com", # Service Pod (i.e. aws elasticache describe-cache-clusters ...)
     "api.notifications.service.gov.uk",  # GOV.UK Notify
     "api.os.uk",                         # Ordnance Survey Places API
-    "o345774.ingest.sentry.io",          # Sentry (CATS project DSN)
     module.sqlserver_backup_s3_bucket.bucket_domain_name, # CATS SQL Server backup bucket
     module.s3_bucket.bucket_domain_name, # CATS document upload/download bucket
     "api.preprod.cfo-data-management-system.service.justice.gov.uk" # CFO Data Management System (DMS)

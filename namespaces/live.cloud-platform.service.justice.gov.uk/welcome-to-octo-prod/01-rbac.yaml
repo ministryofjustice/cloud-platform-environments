@@ -1,11 +1,11 @@
 kind: RoleBinding
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
-  name: soc-temp-prod-admin
-  namespace: soc-temp-prod
+  name: welcome-to-octo-prod-admin
+  namespace: welcome-to-octo-prod
 subjects:
   - kind: Group
-    name: "github:central-digital-product-team"
+    name: "github:integration-hub"
     apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: ClusterRole

@@ -82,5 +82,5 @@ variable "eks_cluster_name" {
 variable "datastore_role_arn" {
   description = "ARN of the role to assume for the Electronic Monitoring Data Store"
   type        = string
-  default     = "arn:aws:iam::800964199911:role/em-compliance-dev"
+  default     = "arn:aws:iam::800964199911:role/em-compliance-dev-9bea3628a9e747d0b0be5b1239"
 }
