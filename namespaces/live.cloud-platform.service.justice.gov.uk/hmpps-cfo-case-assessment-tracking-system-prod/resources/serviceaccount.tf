@@ -20,7 +20,7 @@ resource "github_repository_environment" "env" {
 }
 
 module "serviceaccount" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-serviceaccount?ref=1.2.0"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-serviceaccount?ref=1.2.1"
 
   # Environment secrets require the GitHub environment to exist first.
   depends_on = [github_repository_environment.env]
