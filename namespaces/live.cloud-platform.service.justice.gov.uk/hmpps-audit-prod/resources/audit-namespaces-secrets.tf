@@ -48,6 +48,7 @@ locals {
     "hmpps-restricted-patients-prod",
     "hmpps-subject-access-request-prod",
     "hmpps-support-additional-needs-prod",
+    "hmpps-welcome-people-to-prison-prod",
     "hmpps-workload-prod",
     "licences-prod",
     "make-recall-decision-prod",
