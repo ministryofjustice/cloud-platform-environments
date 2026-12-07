@@ -10,7 +10,7 @@ variable "eks_cluster_name" {
 
 variable "application" {
   description = "Name of Application you are deploying"
-  default     = "HMPPS Meal Ordering"
+  default     = "HMPPS Launchpad common"
 }
 
 variable "namespace" {
@@ -29,7 +29,7 @@ variable "team_name" {
 
 variable "service_area" {
   description = "Service area responsible for this service"
-  default     = "Meal Ordering"
+  default     = "Launchpad common"
 }
 
 ####################################################################################################################
