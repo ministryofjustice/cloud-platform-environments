@@ -5,7 +5,7 @@ module "irsa" {
   eks_cluster_name = var.eks_cluster_name
 
   # IRSA configuration
-  service_account_name = "performance-information"
+  service_account_name = "london-task-force"
   namespace            = var.namespace
 
   role_policy_arns = {
