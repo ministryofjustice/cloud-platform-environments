@@ -1,4 +1,4 @@
-module "hmpps_san_info_dynamodb" {
+module "hmpps_san_info" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-dynamodb-cluster?ref=4.1.0"
 
   team_name              = var.team_name
@@ -14,15 +14,19 @@ module "hmpps_san_info_dynamodb" {
   range_key      = "recorded_at_epoch"
   range_key_type = "N"
 
-  enable_encryption = "true"
-  enable_autoscaler = "true"
+  enable_encryption            = "true"
+  enable_autoscaler            = "false"
+  autoscale_min_read_capacity  = null
+  autoscale_min_write_capacity = null
+  ttl_attribute                = "Expires"
+  billing_mode                 = "PAY_PER_REQUEST"
 
   providers = {
     aws = aws.london
   }
 }
 
-module "hmpps_san_health_dynamodb" {
+module "hmpps_san_health" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-dynamodb-cluster?ref=4.1.0"
 
   team_name              = var.team_name
@@ -38,15 +42,19 @@ module "hmpps_san_health_dynamodb" {
   range_key      = "recorded_at_epoch"
   range_key_type = "N"
 
-  enable_encryption = "true"
-  enable_autoscaler = "true"
+  enable_encryption            = "true"
+  enable_autoscaler            = "false"
+  autoscale_min_read_capacity  = null
+  autoscale_min_write_capacity = null
+  ttl_attribute                = "Expires"
+  billing_mode                 = "PAY_PER_REQUEST"
 
   providers = {
     aws = aws.london
   }
 }
 
-module "hmpps_san_version_dynamodb" {
+module "hmpps_san_version" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-dynamodb-cluster?ref=4.1.0"
 
   team_name              = var.team_name
@@ -62,39 +70,19 @@ module "hmpps_san_version_dynamodb" {
   range_key      = "recorded_at_epoch"
   range_key_type = "N"
 
-  enable_encryption = "true"
-  enable_autoscaler = "true"
+  enable_encryption            = "true"
+  enable_autoscaler            = "false"
+  autoscale_min_read_capacity  = null
+  autoscale_min_write_capacity = null
+  ttl_attribute                = "Expires"
+  billing_mode                 = "PAY_PER_REQUEST"
 
   providers = {
     aws = aws.london
   }
 }
 
-module "hmpps_san_dependency_dynamodb" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-dynamodb-cluster?ref=4.1.0"
-
-  team_name              = var.team_name
-  application            = "san-health-ping-dependency"
-  business_unit          = var.business_unit
-  environment_name       = var.environment
-  infrastructure_support = var.infrastructure_support
-  is_production          = var.is_production
-  namespace              = var.namespace
-
-  hash_key       = "environment_component"
-  hash_key_type  = "S"
-  range_key      = "entity_type_name"
-  range_key_type = "S"
-
-  enable_encryption = "true"
-  enable_autoscaler = "true"
-
-  providers = {
-    aws = aws.london
-  }
-}
-
-data "aws_iam_policy_document" "hmpps_san_health_ping_dynamodb_dml" {
+data "aws_iam_policy_document" "hmpps_san_dynamodb_iam_policy_doc" {
   statement {
     actions = [
       "dynamodb:BatchGetItem",
@@ -112,51 +100,47 @@ data "aws_iam_policy_document" "hmpps_san_health_ping_dynamodb_dml" {
     ]
 
     resources = [
-      module.hmpps_san_info_dynamodb.table_arn,
-      "${module.hmpps_san_info_dynamodb.table_arn}/index/*",
-      module.hmpps_san_health_dynamodb.table_arn,
-      "${module.hmpps_san_health_dynamodb.table_arn}/index/*",
-      module.hmpps_san_version_dynamodb.table_arn,
-      "${module.hmpps_san_version_dynamodb.table_arn}/index/*",
-      module.hmpps_san_dependency_dynamodb.table_arn,
-      "${module.hmpps_san_dependency_dynamodb.table_arn}/index/*"
+      module.hmpps_san_info.table_arn,
+      "${module.hmpps_san_info.table_arn}/index/*",
+      module.hmpps_san_health.table_arn,
+      "${module.hmpps_san_health.table_arn}/index/*",
+      module.hmpps_san_version.table_arn,
+      "${module.hmpps_san_version.table_arn}/index/*",
     ]
   }
 }
 
-resource "aws_iam_policy" "hmpps_san_health_ping_dynamodb_dml" {
-  name        = "${var.namespace}-san-health-ping-dynamodb-dml"
-  description = "DML access for san-health-ping to san DynamoDB tables"
-  policy      = data.aws_iam_policy_document.hmpps_san_health_ping_dynamodb_dml.json
+resource "aws_iam_policy" "hmpps_san_dynamodb_policy" {
+  name        = "${var.namespace}-san-dynamodb-access"
+  description = "Access policy for DynamoDB tables"
+  policy      = data.aws_iam_policy_document.hmpps_san_dynamodb_iam_policy_doc.json
 }
 
-resource "kubernetes_secret" "hmpps_san_dynamodb" {
+resource "kubernetes_secret" "san_dynamodb" {
   metadata {
     name      = "hmpps-san-dynamodb"
     namespace = var.namespace
   }
 
   data = {
-    info_table_name    = module.hmpps_san_info_dynamodb.table_name
-    info_table_arn     = module.hmpps_san_info_dynamodb.table_arn
-    health_table_name  = module.hmpps_san_health_dynamodb.table_name
-    health_table_arn   = module.hmpps_san_health_dynamodb.table_arn
-    version_table_name = module.hmpps_san_version_dynamodb.table_name
-    version_table_arn  = module.hmpps_san_version_dynamodb.table_arn
-    dependency_table_name  = module.hmpps_san_dependency_dynamodb.table_name
-    dependency_table_arn   = module.hmpps_san_dependency_dynamodb.table_arn
+    info_table_name    = module.hmpps_san_info.table_name
+    info_table_arn     = module.hmpps_san_info.table_arn
+    health_table_name  = module.hmpps_san_health.table_name
+    health_table_arn   = module.hmpps_san_health.table_arn
+    version_table_name = module.hmpps_san_version.table_name
+    version_table_arn  = module.hmpps_san_version.table_arn
   }
 }
 
-module "hmpps_san_health_ping_dynamodb_irsa" {
+module "hmpps_san_shared_dynamodb_irsa" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-irsa?ref=2.1.0"
 
   eks_cluster_name     = var.eks_cluster_name
   namespace            = var.namespace
-  service_account_name = "san-health-ping"
+  service_account_name = "san-dynamodb"
 
   role_policy_arns = {
-    hmpps_san_health_ping_dynamodb_dml = aws_iam_policy.hmpps_san_health_ping_dynamodb_dml.arn
+    hmpps_san_dynamodb_dml = aws_iam_policy.hmpps_san_dynamodb_policy.arn
   }
 
   business_unit          = var.business_unit

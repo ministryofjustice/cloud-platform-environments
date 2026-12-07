@@ -22,7 +22,7 @@ module "rds_mssql" {
   # SQL Server specifics
   prepare_for_major_upgrade = false
   db_engine                 = "sqlserver-web"
-  db_engine_version         = "16.00.4255.1.v1"
+  db_engine_version         = "16.00.4305.5.v1"
   rds_family                = "sqlserver-web-16.0"
   db_instance_class         = "db.t3.medium"
   db_allocated_storage      = 32 # minimum of 20GiB for SQL Server
