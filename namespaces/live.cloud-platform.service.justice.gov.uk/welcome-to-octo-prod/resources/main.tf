@@ -26,6 +26,8 @@ provider "aws" {
 
   default_tags {
     tags = {
+      # Must match the GitHub team granted access in 01-rbac.yaml.
+      GithubTeam    = var.team_name
       business-unit = var.business_unit
       application   = var.application
       is-production = var.is_production
