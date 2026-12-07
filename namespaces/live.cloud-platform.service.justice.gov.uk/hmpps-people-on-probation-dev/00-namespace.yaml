@@ -11,6 +11,6 @@ metadata:
     cloud-platform.justice.gov.uk/slack-channel: "hmpps_people_on_probation"
     cloud-platform.justice.gov.uk/application: "People on probation"
     cloud-platform.justice.gov.uk/owner: "Manage my community service: manage.community.sentence@notifications.service.gov.uk"
-    cloud-platform.justice.gov.uk/source-code: "https://github.com/ministryofjustice/hmpps-people-on-probation-ui.git,https://github.com/ministryofjustice/hmpps-people-on-probation-api.git"
+    cloud-platform.justice.gov.uk/source-code: "https://github.com/ministryofjustice/hmpps-people-on-probation-ui.git,https://github.com/ministryofjustice/hmpps-people-on-probation-api.git,https://github.com/ministryofjustice/hmpps-probation-account-admin-ui.git"
     cloud-platform.justice.gov.uk/team-name: "hmpps-people-on-probation-platform-devs"
     cloud-platform.justice.gov.uk/review-after: ""
