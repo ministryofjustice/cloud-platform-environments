@@ -20,7 +20,7 @@ module "rds" {
   # db_password_rotated_date     = "2023-04-17" # Uncomment to rotate your database password.
 
   # PostgreSQL specifics
-  prepare_for_major_upgrade = true
+  prepare_for_major_upgrade = false
   db_engine         = "postgres"
   db_engine_version = "18.6"
   rds_family        = "postgres18"
