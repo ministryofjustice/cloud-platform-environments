@@ -23,3 +23,35 @@ resource "kubernetes_secret" "justice_redact_prod_zone" {
     nameservers = join("\n", aws_route53_zone.justice_redact_prod.name_servers)
   }
 }
+
+resource "aws_route53_record" "spf_null" {
+  zone_id = aws_route53_zone.justice_redact_prod.zone_id
+  name    = ""
+  type    = "TXT"
+  ttl     = 3600
+  records = ["v=spf1 -all"]
+}
+
+resource "aws_route53_record" "dmarc_reject" {
+  zone_id = aws_route53_zone.justice_redact_prod.zone_id
+  name    = "_dmarc"
+  type    = "TXT"
+  ttl     = 3600
+  records = ["v=DMARC1;p=reject;rua=mailto:dmarc-rua@dmarc.service.gov.uk;"]
+}
+
+resource "aws_route53_record" "mx_null" {
+  zone_id = aws_route53_zone.justice_redact_prod.zone_id
+  name    = ""
+  type    = "MX"
+  ttl     = 3600
+  records = ["0 ."]
+}
+
+resource "aws_route53_record" "dkim_wildcard_null" {
+  zone_id = aws_route53_zone.justice_redact_prod.zone_id
+  name    = "*._domainkey"
+  type    = "TXT"
+  ttl     = 3600
+  records = ["v=DKIM1; p="]
+}
