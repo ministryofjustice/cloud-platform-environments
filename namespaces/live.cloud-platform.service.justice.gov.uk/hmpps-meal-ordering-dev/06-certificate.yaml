@@ -16,33 +16,6 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: hmpps-launchpad-common-api-cert
-  namespace: hmpps-meal-ordering-dev
-spec:
-  secretName: hmpps-launchpad-common-api-cert
-  issuerRef:
-    name: letsencrypt-production
-    kind: ClusterIssuer
-  dnsNames:
-    - launchpad-common-api-cert-dev.prison.service.justice.gov.uk
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: hmpps-launchpad-common-ui-cert
-  namespace: hmpps-meal-ordering-dev
-spec:
-  secretName: hmpps-launchpad-common-ui-cert
-  issuerRef:
-    name: letsencrypt-production
-    kind: ClusterIssuer
-  dnsNames:
-    - launchpad-common-ui-cert-dev.prison.service.justice.gov.uk
-
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
   name: hmpps-meal-ordering-ui-cert
   namespace: hmpps-meal-ordering-dev
 spec:

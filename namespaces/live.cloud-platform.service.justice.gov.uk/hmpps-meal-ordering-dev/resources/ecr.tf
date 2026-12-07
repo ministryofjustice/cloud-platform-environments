@@ -12,7 +12,7 @@ module "ecr" {
 
   # OpenID Connect configuration
   oidc_providers      = ["github"]
-  github_repositories = ["hmpps-meal-ordering-ui", "hmpps-meal-ordering-api", "hmpps-launchpad-common-api", "hmpps-launchpad-common-ui"]
+  github_repositories = ["hmpps-meal-ordering-ui", "hmpps-meal-ordering-api"]
 
   # Tags
   business_unit          = var.business_unit
