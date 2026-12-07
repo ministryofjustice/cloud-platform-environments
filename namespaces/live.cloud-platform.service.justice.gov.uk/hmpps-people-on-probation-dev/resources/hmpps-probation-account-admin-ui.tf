@@ -1,5 +1,5 @@
 module "hmpps_probation_account_admin_ui" {
-  source                        = "github.com/ministryofjustice/cloud-platform-terraform-hmpps-template?ref=1.2.1"
+  source                        = "github.com/ministryofjustice/cloud-platform-terraform-hmpps-template?ref=1.3.0"
   github_repo                   = "hmpps-probation-account-admin-ui"
   application                   = "hmpps-probation-account-admin-ui"
   github_team                   = "hmpps-people-on-probation-platform-devs"
