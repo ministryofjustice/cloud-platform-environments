@@ -18,6 +18,7 @@ module "rds" {
   db_max_allocated_storage     = "500"
   # enable_rds_auto_start_stop   = true # Uncomment to turn off your database overnight between 10PM and 6AM UTC / 11PM and 7AM BST.
   # db_password_rotated_date     = "2023-04-17" # Uncomment to rotate your database password.
+  # Must be false (or unset) for the custom db_parameter group below to be applied
   prepare_for_major_upgrade = false
 
   # PostgreSQL specifics
@@ -25,6 +26,40 @@ module "rds" {
   db_engine_version = "16.15"
   rds_family        = "postgres16"
   db_instance_class = "db.t4g.micro"
+
+  # Datahub (DPR) ingestion via AWS DMS - logical replication. Reboot required.
+  db_parameter = [
+    {
+      name         = "rds.force_ssl"
+      value        = "1"
+      apply_method = "immediate"
+    },
+    {
+      name         = "rds.logical_replication"
+      value        = "1"
+      apply_method = "pending-reboot"
+    },
+    {
+      name         = "shared_preload_libraries"
+      value        = "pglogical"
+      apply_method = "pending-reboot"
+    },
+    {
+      name         = "max_wal_size"
+      value        = "1024"
+      apply_method = "immediate"
+    },
+    {
+      name         = "wal_sender_timeout"
+      value        = "0"
+      apply_method = "immediate"
+    },
+    {
+      name         = "max_slot_wal_keep_size"
+      value        = "40000"
+      apply_method = "immediate"
+    }
+  ]
 
   # Tags
   application            = var.application
