@@ -61,6 +61,8 @@ data "aws_iam_policy_document" "combined_local_sqs_migration" {
       module.migration_bedassignment_dead_letter_queue.sqs_arn,
       module.migration_transfermovements_queue.sqs_arn,
       module.migration_transfermovements_dead_letter_queue.sqs_arn,
+      module.migration_releaseschedules_queue.sqs_arn,
+      module.migration_releaseschedules_dead_letter_queue.sqs_arn,
     ]
   }
 }
