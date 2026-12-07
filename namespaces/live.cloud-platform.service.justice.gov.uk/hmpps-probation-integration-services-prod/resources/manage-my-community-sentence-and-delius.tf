@@ -77,3 +77,4 @@ module "manage-my-community-sentence-and-delius-service-account" {
 
   service_account_name = "manage-my-community-sentence-and-delius"
   role_policy_arns     = { sqs = module.manage-my-community-sentence-and-delius-queue.irsa_policy_arn }
+ }
