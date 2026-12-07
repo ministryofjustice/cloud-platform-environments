@@ -15,7 +15,7 @@ module "hmpps_san_info" {
   range_key_type = "N"
 
   enable_encryption = "true"
-  enable_autoscaler = "true"
+  ttl_attribute     = "Expires"
   billing_mode      = "PAY_PER_REQUEST"
 
   providers = {
@@ -40,7 +40,6 @@ module "hmpps_san_health" {
   range_key_type = "N"
 
   enable_encryption = "true"
-  enable_autoscaler = "true"
   ttl_attribute     = "Expires"
   billing_mode      = "PAY_PER_REQUEST"
 
@@ -66,7 +65,6 @@ module "hmpps_san_version" {
   range_key_type = "N"
 
   enable_encryption = "true"
-  enable_autoscaler = "true"
   ttl_attribute     = "Expires"
   billing_mode      = "PAY_PER_REQUEST"
 
