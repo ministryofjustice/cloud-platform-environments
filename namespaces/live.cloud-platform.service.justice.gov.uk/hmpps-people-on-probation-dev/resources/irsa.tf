@@ -20,6 +20,23 @@ module "people-on-probation-ui-service-account" {
   role_policy_arns       = local.sqs_policies
 }
 
+# In the UI Helm chart, set serviceAccountName to this account and use
+# sqs-hmpps-audit-secret for AUDIT_SQS_QUEUE_URL when enabling AUDIT_ENABLED.
+module "probation-account-admin-ui-service-account" {
+  source                 = "github.com/ministryofjustice/cloud-platform-terraform-irsa?ref=2.1.0"
+  application            = module.hmpps_probation_account_admin_ui.application
+  business_unit          = var.business_unit
+  eks_cluster_name       = var.eks_cluster_name
+  environment_name       = var.environment
+  infrastructure_support = var.infrastructure_support
+  is_production          = var.is_production
+  namespace              = var.namespace
+  team_name              = var.team_name
+
+  service_account_name = "hmpps-probation-account-admin-ui"
+  role_policy_arns     = local.sqs_policies
+}
+
 data "aws_ssm_parameter" "irsa_policy_arns_sqs" {
   for_each = local.sqs_queues
   name     = "/${each.value}/sqs/${each.key}/irsa-policy-arn"

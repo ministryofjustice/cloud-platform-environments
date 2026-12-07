@@ -64,6 +64,7 @@ locals {
     "hmpps-subject-access-request-dev",
     "hmpps-support-additional-needs-dev",
     "hmpps-templates-dev",
+    "hmpps-welcome-people-to-prison-dev",
     "hmpps-workload-dev",
     "licences-dev",
     "make-recall-decision-dev",
