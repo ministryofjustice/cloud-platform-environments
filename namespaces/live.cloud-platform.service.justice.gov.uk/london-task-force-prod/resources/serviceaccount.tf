@@ -9,4 +9,9 @@ module "serviceaccount" {
   # Uncomment and provide repository names to create github actions secrets
   # containing the ca.crt and token for use in github actions CI/CD pipelines
   github_repositories = ["performance-information-intelligence-system"]
+
+  github_actions_secret_kube_cluster = "PROD_KUBE_CLUSTER"
+  github_actions_secret_kube_namespace = "PROD_KUBE_NAMESPACE"
+  github_actions_secret_kube_cert = "PROD_KUBE_CERT"
+  github_actions_secret_kube_token = "PROD_KUBE_TOKEN"
 }
