@@ -84,3 +84,15 @@ variable "app_repo" {
   type        = string
   default     = "welcome-to-octo"
 }
+
+variable "domain" {
+  description = "Custom domain for Welcome to OCTO"
+  type        = string
+  default     = "welcome-to-octo.justice.gov.uk"
+}
+
+variable "owner" {
+  description = "Team responsible for the domain"
+  type        = string
+  default     = "integration-hub"
+}
