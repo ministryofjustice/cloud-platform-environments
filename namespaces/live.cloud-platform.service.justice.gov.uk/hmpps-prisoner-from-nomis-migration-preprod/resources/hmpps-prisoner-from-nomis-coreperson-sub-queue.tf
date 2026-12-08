@@ -136,6 +136,8 @@ resource "aws_sns_topic_subscription" "prisoner_from_nomis_coreperson_subscripti
       "OFFENDER_IDENTIFIER-UPDATED",
       "OFFENDER_BOOKING-REASSIGNED",
       "BOOKING-DELETED",
+      "BOOKING_STATUS-UPDATED",
+      "BOOKING_STATUS-INSERTED",
     ]
   })
 }
