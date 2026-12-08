@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: welcome-to-octo.justice.gov.uk
+  namespace: welcome-to-octo-prod
+spec:
+  secretName: welcome-to-octo-custom-domain-cert
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  dnsNames:
+    - welcome-to-octo.justice.gov.uk
