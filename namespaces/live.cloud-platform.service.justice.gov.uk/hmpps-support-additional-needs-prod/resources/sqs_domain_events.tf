@@ -28,7 +28,7 @@ module "hmpps_san_domain_events_dlq" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.2"
 
   sqs_name        = "san_domain_events_dlq"
-  message_retention_seconds = 14 * 24 * 3600 # 1 week
+  message_retention_seconds = 14 * 24 * 3600 # 2 weeks
 
   business_unit          = var.business_unit
   application            = var.application
