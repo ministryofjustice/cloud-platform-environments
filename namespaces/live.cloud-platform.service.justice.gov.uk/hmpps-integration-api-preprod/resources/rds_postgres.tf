@@ -19,7 +19,6 @@ module "rds" {
   db_max_allocated_storage     = "500"
 
   # PostgresSQL specifics
-  prepare_for_major_upgrade = true
   db_engine         = "postgres"
   db_engine_version = "18.6"
   rds_family        = "postgres18"
@@ -58,7 +57,6 @@ module "read_replica" {
   db_allocated_storage = 10
   storage_type         = "gp2"
 
-  prepare_for_major_upgrade = true
   rds_family                = "postgres18"
   db_engine                 = "postgres"
   db_engine_version         =  "18.6"
