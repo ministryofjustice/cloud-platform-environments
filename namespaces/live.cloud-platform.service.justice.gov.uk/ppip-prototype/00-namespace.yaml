@@ -8,7 +8,7 @@ metadata:
     pod-security.kubernetes.io/enforce: restricted
   annotations:
     cloud-platform.justice.gov.uk/business-unit: "HMPPS"
-    cloud-platform.justice.gov.uk/slack-channel: "digital-omu-transformation"
+    cloud-platform.justice.gov.uk/slack-channel: "hmpps-public-protection-in-prisons"
     cloud-platform.justice.gov.uk/application: "Gov.UK Prototype Kit"
     cloud-platform.justice.gov.uk/owner: "Public Protection in Prisons: publicprotectioninprisons@justice.gov.uk"
     cloud-platform.justice.gov.uk/source-code: "https://github.com/ministryofjustice/ppip-prototype"
