@@ -22,6 +22,7 @@ locals {
     "community-campus",
     "daso",
     "jaiu-onboarding-optimisation",
+    "serco-up3",
   ]
 
   client_queues = {
