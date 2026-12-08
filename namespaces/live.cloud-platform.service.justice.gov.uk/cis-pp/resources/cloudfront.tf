@@ -11,6 +11,32 @@ resource "aws_cloudfront_origin_access_control" "frontend" {
   signing_protocol                  = "sigv4"
 }
 
+# Next.js exports each page as <route>/index.html. S3's REST origin does
+# not resolve directory indexes, so rewrite page requests without redirecting.
+resource "aws_cloudfront_function" "frontend_routes" {
+  provider = aws.virginia
+
+  name    = "${var.environment}-frontend-routes"
+  runtime = "cloudfront-js-2.0"
+  comment = "Resolve Next.js static page routes to their exported index documents"
+  publish = true
+  code    = <<-JAVASCRIPT
+    function handler(event) {
+      var request = event.request;
+      var uri = request.uri;
+      if (uri.indexOf('/_next/') === 0) {
+        return request;
+      }
+      if (uri.charAt(uri.length - 1) === '/') {
+        request.uri += 'index.html';
+      } else if (uri.substring(uri.lastIndexOf('/') + 1).indexOf('.') === -1) {
+        request.uri += '/index.html';
+      }
+      return request;
+    }
+  JAVASCRIPT
+}
+
 # -----------------------------------------------------------------------------
 # CloudFront Distribution (global service, defined in us-east-1)
 # -----------------------------------------------------------------------------
@@ -50,6 +76,11 @@ resource "aws_cloudfront_distribution" "frontend" {
     cached_methods   = ["GET", "HEAD"]
     target_origin_id = "${var.environment}-s3-origin"
 
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.frontend_routes.arn
+    }
+
     forwarded_values {
       query_string = false
       cookies {
@@ -85,9 +116,8 @@ resource "aws_cloudfront_distribution" "frontend" {
     compress               = true
   }
 
-  # Custom error responses for SPA routing
-  # Returns index.html for 403/404 errors, allowing client-side routing to handle paths
-  # Short cache to ensure route changes are picked up quickly
+  # Retain the existing homepage fallback for missing objects. Exported page
+  # routes are resolved by frontend_routes before reaching the S3 origin.
   custom_error_response {
     error_code            = 403
     response_code         = 200
