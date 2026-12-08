@@ -54,18 +54,6 @@ data:
           "tooltip": "",
           "type": "link",
           "url": "https://grafana.live.cloud-platform.service.justice.gov.uk/d/VR46pmwWk/aws-rds?var-dbinstanceidentifier=${DBInstanceIdentifier}"
-        },
-        {
-          "asDropdown": false,
-          "icon": "dashboard",
-          "includeVars": false,
-          "keepTime": true,
-          "tags": [],
-          "targetBlank": true,
-          "title": "Elasticache dashboard",
-          "tooltip": "",
-          "type": "link",
-          "url": " https://grafana.live.cloud-platform.service.justice.gov.uk/d/nK7rpiQZk/aws-elasticache-redis?orgId=1&var-cacheclusterId=${CacheClusterId}"
         }
       ],
       "panels": [
@@ -1517,23 +1505,12 @@ data:
           },
           {
             "current": {
-              "text": "cp-54ed695970f9c73a-001",
-              "value": "cp-54ed695970f9c73a-001"
-            },
-            "hide": 2,
-            "name": "CacheClusterId",
-            "query": "cp-54ed695970f9c73a-001",
-            "skipUrlSync": true,
-            "type": "constant"
-          },
-          {
-            "current": {
-              "text": "cloud-platform-0ea615e584938140",
-              "value": "cloud-platform-0ea615e584938140"
+              "text": "REPLACE-WITH-soc-reporting-dev-RDS-IDENTIFIER",
+              "value": "REPLACE-WITH-soc-reporting-dev-RDS-IDENTIFIER"
             },
             "hide": 2,
             "name": "DBInstanceIdentifier",
-            "query": "cloud-platform-0ea615e584938140",
+            "query": "REPLACE-WITH-soc-reporting-dev-RDS-IDENTIFIER",
             "skipUrlSync": true,
             "type": "constant"
           },
