@@ -115,7 +115,7 @@ resource "aws_sns_topic_subscription" "prisoner_from_nomis_personlocations_subsc
       "EXTERNAL_MOVEMENT-CHANGED",
       "BOOKING_STATUS-INSERTED",
       "BOOKING_STATUS-UPDATED",
-      "BOOKING_STATUS-DELETED"
+      "BOOKING-DELETED"
     ]
   })
 }
