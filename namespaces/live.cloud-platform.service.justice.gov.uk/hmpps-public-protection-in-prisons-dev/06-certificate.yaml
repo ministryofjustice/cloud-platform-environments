@@ -10,7 +10,7 @@ spec:
     name: letsencrypt-production
     kind: ClusterIssuer
   dnsNames:
-    - ppip-api-dev.prison.service.justice.gov.uk
+    - public-protection-api-dev.prison.service.justice.gov.uk
 
 ---
 apiVersion: cert-manager.io/v1
@@ -24,4 +24,4 @@ spec:
     name: letsencrypt-production
     kind: ClusterIssuer
   dnsNames:
-    - ppip-ui-dev.prison.service.justice.gov.uk
+    - public-protection-dev.prison.service.justice.gov.uk
