@@ -343,6 +343,11 @@ variable "cognito_user_pool_functional_tests_name_dev" {
   default     = "functional-tests-client-dev"
 }
 
+variable "cognito_user_pool_functional_tests_name_dev_v2" {
+  description = "Cognito user pool functional tests client name (dev, replacement client)"
+  default     = "functional-tests-client-dev-v2"
+}
+
 variable "cognito_user_pool_functional_tests_name_tst" {
   description = "Cognito user pool functional tests client name"
   default     = "functional-tests-client-tst"
