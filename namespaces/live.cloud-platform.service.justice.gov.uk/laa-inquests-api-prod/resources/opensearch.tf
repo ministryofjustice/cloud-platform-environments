@@ -136,8 +136,8 @@ module "opensearch_alert" {
     serverity                      = "1"
     query_source                   = "ctx.results[0].hits.total.value > 0"
     action_name                    = "laa-inquests-api-prod-action"
-    slack_message_subject          = ":alert: Errors detected in laa-iqnuests-api-prod application :alert:"
-    slack_message_template         = "Monitor {{ctx.monitor.name}} just entered alert status. Please investigate the issue.\n- Trigger: {{ctx.trigger.name}}\n- Severity: {{ctx.trigger.severity}}" 
+    slack_message_subject          = ":warning: Errors detected in laa-iqnuests-api-prod application :warning:"
+    slack_message_template         = "Monitor {{ctx.monitor.name}} just entered alert status. Please investigate the issue.\n- Trigger: {{ctx.trigger.name}}\n- Severity: {{ctx.trigger.severity}}\n- Dashboard: https://app-logs.cloud-platform.service.justice.gov.uk/_dashboards/app/data-explorer/discover#?_a=(discover:(columns:!(_source),isDirty:!f,sort:!()),metadata:(indexPattern:bb90f230-0d2e-11ef-bf63-53113938c53a,view:discover))&_q=(filters:!(),query:(language:kuery,query:'kubernetes.namespace_name:%22laa-inquests-api-prod%22%20AND%20(log:%22level%20error%22%20OR%20log.keyword:ERROR*)'))&_g=(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:now-15m,to:now))" 
     alert_throttle_enabled         = true
     throttle_value                 = 60
     throttle_unit                  = "MINUTES"
