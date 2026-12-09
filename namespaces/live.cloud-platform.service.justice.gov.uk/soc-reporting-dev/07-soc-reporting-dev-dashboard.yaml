@@ -1505,12 +1505,12 @@ data:
           },
           {
             "current": {
-              "text": "REPLACE-WITH-soc-reporting-dev-RDS-IDENTIFIER",
-              "value": "REPLACE-WITH-soc-reporting-dev-RDS-IDENTIFIER"
+              "text": "cloud-platform-2f2e80c1f6334245",
+              "value": "cloud-platform-2f2e80c1f6334245"
             },
             "hide": 2,
             "name": "DBInstanceIdentifier",
-            "query": "REPLACE-WITH-soc-reporting-dev-RDS-IDENTIFIER",
+            "query": "cloud-platform-2f2e80c1f6334245",
             "skipUrlSync": true,
             "type": "constant"
           },
