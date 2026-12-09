@@ -20,6 +20,7 @@ module "editor-rds-instance" {
     aws = aws.london
   }
 
+  deletion_protection = false
   snapshot_identifier = "rds:cloud-platform-39a50b9fc8f3c40b-2026-12-08-23-56"
 }
 
