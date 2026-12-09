@@ -338,6 +338,11 @@ variable "cognito_user_pool_functional_tests_name" {
   default     = "functional-tests-client"
 }
 
+variable "cognito_user_pool_functional_tests_name_v2" {
+  description = "Cognito user pool functional tests client name (replacement client, shared across envs)"
+  default     = "functional-tests-client-v2"
+}
+
 variable "cognito_user_pool_functional_tests_name_dev" {
   description = "Cognito user pool functional tests client name"
   default     = "functional-tests-client-dev"
@@ -353,9 +358,19 @@ variable "cognito_user_pool_functional_tests_name_tst" {
   default     = "functional-tests-client-tst"
 }
 
+variable "cognito_user_pool_functional_tests_name_tst_v2" {
+  description = "Cognito user pool functional tests client name (tst, replacement client)"
+  default     = "functional-tests-client-tst-v2"
+}
+
 variable "cognito_user_pool_functional_tests_name_uat" {
   description = "Cognito user pool functional tests client name"
   default     = "functional-tests-client-uat"
+}
+
+variable "cognito_user_pool_functional_tests_name_uat_v2" {
+  description = "Cognito user pool functional tests client name (uat, replacement client)"
+  default     = "functional-tests-client-uat-v2"
 }
 variable "evidence_resource_server_identifier" {
   default     = "evidence"
