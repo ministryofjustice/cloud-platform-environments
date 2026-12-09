@@ -12,6 +12,7 @@ module "hmpps_probation_account_admin_ui" {
   github_token                  = var.github_token
   namespace                     = var.namespace
   kubernetes_cluster            = var.kubernetes_cluster
+  enable_ecr                    = true
 }
 
 module "hmpps_probation_account_admin_ui_elasticache_redis" {
