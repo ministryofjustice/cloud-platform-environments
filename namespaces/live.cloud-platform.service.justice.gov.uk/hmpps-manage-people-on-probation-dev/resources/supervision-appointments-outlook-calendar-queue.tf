@@ -11,9 +11,8 @@ resource "aws_sns_topic_subscription" "supervision-appointments-outlook-calendar
 
 module "supervision-appointments-outlook-calendar-event-queue" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.2"
-
   # Queue configuration
-  sqs_name = "supervision-appts-outlook-calendar-event"
+  sqs_name = "supervision-appts-outlook"
   redrive_policy = jsonencode({
     deadLetterTargetArn = module.supervision-appointments-outlook-calendar-event-dlq.sqs_arn
     maxReceiveCount     = 3
@@ -38,7 +37,7 @@ module "supervision-appointments-outlook-calendar-event-dlq" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.2"
 
   # Queue configuration
-  sqs_name                  = "supervision-appts-outlook-calendar-event-dlq"
+  sqs_name                  = "supervision-appts-outlook-dlq"
   message_retention_seconds = 7 * 24 * 3600 # 1 week
 
   # Tags
