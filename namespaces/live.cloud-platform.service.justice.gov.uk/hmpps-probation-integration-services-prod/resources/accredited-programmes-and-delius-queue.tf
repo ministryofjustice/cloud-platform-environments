@@ -6,6 +6,7 @@ resource "aws_sns_topic_subscription" "accredited-programmes-and-delius-queue-su
     eventType = [
       "accredited-programmes-community.referral.status-updated",
       "accredited-programmes-community.programme.complete",
+      "accredited-programmes-community.programme.started",
     ]
   })
 }
