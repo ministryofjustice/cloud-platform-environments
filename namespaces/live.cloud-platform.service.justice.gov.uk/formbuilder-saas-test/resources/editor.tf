@@ -19,6 +19,8 @@ module "editor-rds-instance" {
   providers = {
     aws = aws.london
   }
+
+  snapshot_identifier = "rds:cloud-platform-39a50b9fc8f3c40b-2026-12-08-23-56"
 }
 
 resource "kubernetes_secret" "editor-rds-instance" {
