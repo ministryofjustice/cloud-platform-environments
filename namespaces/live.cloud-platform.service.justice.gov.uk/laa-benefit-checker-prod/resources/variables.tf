@@ -29,7 +29,7 @@ variable "business_unit" {
 variable "team_name" {
   description = "Name of the development team responsible for this service"
   type        = string
-  default     = "laa-crime-apps-team"
+  default     = "laa-access-court-data"
 }
 
 variable "environment" {
@@ -41,7 +41,7 @@ variable "environment" {
 variable "infrastructure_support" {
   description = "Email address of the team responsible this service"
   type        = string
-  default     = "laa-crime-apps@digital.justice.gov.uk"
+  default     = "AccessCourtDatateam@justice.gov.uk"
 }
 
 variable "is_production" {
@@ -58,7 +58,7 @@ variable "domain" {
 variable "slack_channel" {
   description = "Slack channel name for your team, if we need to contact you about this service"
   type        = string
-  default     = "laa-crimeapps-core"
+  default     = "laa-connect-public"
 }
 
 variable "github_owner" {
