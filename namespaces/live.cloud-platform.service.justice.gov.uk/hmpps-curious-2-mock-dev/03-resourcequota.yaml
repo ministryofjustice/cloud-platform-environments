@@ -1,0 +1,9 @@
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: namespace-quota
+  namespace: hmpps-curious-2-mock-dev
+spec:
+  hard:
+    pods: "50"

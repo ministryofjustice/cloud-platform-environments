@@ -1,0 +1,15 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: hmpps-curious-2-mock-dev-cert
+  namespace: hmpps-curious-2-mock-dev
+spec:
+  secretName: hmpps-curious-2-mock-cert
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  dnsNames:
+    - curious-2-mock-dev.hmpps.service.justice.gov.uk
+    - '*.curious-2-mock-dev.hmpps.service.justice.gov.uk'
+
