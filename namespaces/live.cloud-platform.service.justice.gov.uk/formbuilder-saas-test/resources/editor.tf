@@ -19,6 +19,8 @@ module "editor-rds-instance" {
   providers = {
     aws = aws.london
   }
+
+  deletion_protection = false
 }
 
 resource "kubernetes_secret" "editor-rds-instance" {
