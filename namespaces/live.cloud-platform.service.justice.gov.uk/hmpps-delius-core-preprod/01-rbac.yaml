@@ -13,6 +13,9 @@ subjects:
   - kind: Group
     name: "github:hosting-migrations"
     apiGroup: rbac.authorization.k8s.io
+  - kind: Group
+    name: "github:version-1-sit-team-preprod" # Version 1 team access to support performance testing
+    apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: ClusterRole
   name: admin
