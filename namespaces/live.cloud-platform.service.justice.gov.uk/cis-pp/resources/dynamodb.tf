@@ -33,6 +33,11 @@ resource "aws_dynamodb_table" "transactions_audit" {
     type = "S"
   }
 
+  attribute {
+    name = "TRANS_INT_ID"
+    type = "N"
+  }
+
   global_secondary_index {
     name            = "status-index"
     hash_key        = "STATUS"
@@ -48,6 +53,12 @@ resource "aws_dynamodb_table" "transactions_audit" {
   global_secondary_index {
     name            = "case-ref-index"
     hash_key        = "LA_CASE_REF"
+    projection_type = "ALL"
+  }
+
+  global_secondary_index {
+    name            = "trans-int-id-index"
+    hash_key        = "TRANS_INT_ID"
     projection_type = "ALL"
   }
 
