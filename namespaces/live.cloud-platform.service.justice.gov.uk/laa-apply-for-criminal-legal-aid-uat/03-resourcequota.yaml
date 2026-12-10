@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: namespace-quota
+  namespace: laa-apply-for-criminal-legal-aid-uat
+spec:
+  # Sized for up to 8 concurrent review apps (app + postgres each) plus shared ClamAV
+  hard:
+    pods: "40"
+    requests.cpu: "4"
+    limits.cpu: "12"
+    requests.memory: 16Gi
+    limits.memory: 32Gi
+    persistentvolumeclaims: "12"
+    requests.storage: 20Gi
