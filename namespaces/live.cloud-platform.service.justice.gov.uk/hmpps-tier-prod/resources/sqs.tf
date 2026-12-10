@@ -26,6 +26,8 @@ resource "aws_sns_topic_subscription" "hmpps-tier-events-queue-subscription" {
       "probation-case.sentence.unterminated",
       "probation-case.sentence.deleted",
       "probation-case.sentence.moved",
+      "probation-case.recall.added",
+      "probation-case.release.added",
       "probation-case.unmerge.completed",
       "risk-assessment.scores.determined",
     ]
