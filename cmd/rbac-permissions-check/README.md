@@ -39,14 +39,18 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
+## Generating a token for local run and test
+
+To run or test the application locally, you must have a fine-grained personal access token, with:
+
+- read-only permissions for this repository: `Contents` and `Pull requests` (and by implication, `Metadata`)
+- read-only permissions for the organisation `Members` - to check team-membership for RBAC
+
 ## How to run locally
 
 To run the application locally, you must have the following:
 
-- A fine-grained personal access token, with:
-    - read-only permissions for this repository: `Contents` and `Pull requests` (and by implication, `Metadata`)
-    - read-only permissions for the organisation `Members` - to check team-membership for RBAC.
-- An environment variable set called `GITHUB_OAUTH_TOKEN` with the value of your personal access token.
+- An environment variable set called `GITHUB_OAUTH_TOKEN` with the value of your personal access token (see above).
 - An environment variable set called `PR_OWNER` that contains the valid username of a GitHub user.
 - An environment variable set called `BRANCH` that contains the branch identifier
 - An environment variable set called `GITHUB_REF` that contains the pull-request reference for the same branch, in the format of `refs/pull/<pull-request-number>/merge`.
@@ -61,7 +65,7 @@ go run permissions.go
 
 To run the tests in this repository you must have a personal access token, with permission to view your organisation (this will require you to setup and enable SSO).
 
-You must set an environment variable called `TEST_GITHUB_ACCESS`.
+You must set an environment variable called `TEST_GITHUB_ACCESS` with the value of your personal access token (see above).
 
 Then you can run:
 
