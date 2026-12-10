@@ -8,7 +8,7 @@ module "irsa" {
   service_account_name = "pna-poc-app"
   namespace            = var.namespace # this is also used as a tag
   role_policy_arns = {
-    s3 = module.s3_bucket.irsa_policy_arn
+    s3 = module.app_files_bucket.irsa_policy_arn
   }
 
   # Tags
