@@ -1,9 +1,9 @@
-FROM golang:1.19
+FROM golang:1.27
 
 WORKDIR /go/src/app
 COPY . .
 
-RUN go get -d -v ./...
+RUN go get -v ./...
 RUN go install -v ./...
 RUN go build .
 
