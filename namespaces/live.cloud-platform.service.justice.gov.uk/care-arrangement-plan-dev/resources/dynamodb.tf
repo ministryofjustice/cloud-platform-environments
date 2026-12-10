@@ -9,11 +9,13 @@ module "cap_dynamodb_arrangements" {
   infrastructure_support = var.infrastructure_support
   namespace              = var.namespace
 
-  hash_key       = "userId"
+  hash_key       = "arrangementId"
   hash_key_type  = "S"
 
-  range_key      = "arrangementId"
+  range_key      = "arrangement"
   range_key_type = "S"
+
+  ttl_attribute = "ttl"
 }
 
 resource "kubernetes_secret" "cap_dynamodb_arrangements" {
@@ -44,6 +46,8 @@ module "cap_dynamodb_plans" {
 
   range_key      = "planId"
   range_key_type = "S"
+
+  ttl_attribute = "ttl"
 }
 
 resource "kubernetes_secret" "cap_dynamodb_plans" {
@@ -74,6 +78,8 @@ module "cap_dynamodb_pdfs" {
 
   range_key      = "pdfId"
   range_key_type = "S"
+
+  ttl_attribute = "ttl"
 }
 
 resource "kubernetes_secret" "cap_dynamodb_pdfs" {
