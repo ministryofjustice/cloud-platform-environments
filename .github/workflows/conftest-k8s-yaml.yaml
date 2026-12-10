@@ -31,8 +31,8 @@ jobs:
             conftest -v
             status=0
             for file in ${{ steps.files.outputs.all_changed_files }}; do
-            if [[ $file == *.yaml ]]; then
-                conftest test $file --rego-version v0 || status=$?
+            if [[ -f "$file" && "$file" == *.yaml ]]; then
+                conftest test "$file" --rego-version v0 || status=$?
             fi
             done
             exit $status
