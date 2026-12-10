@@ -4,6 +4,8 @@
  * releases page of this repository.
  *
  */
+
+# This ECR repository is shared by all RCW environments (UAT, staging and production).
 module "ecr" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-ecr-credentials?ref=8.0.2"
 
