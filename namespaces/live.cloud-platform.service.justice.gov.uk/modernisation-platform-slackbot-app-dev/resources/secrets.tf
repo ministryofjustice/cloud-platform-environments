@@ -50,5 +50,10 @@ module "secrets_manager_multiple_secrets" {
       recovery_window_in_days = 0
       k8s_secret_name         = "slack-app-token" # The name of the secret in k8s and must only contain lowercase alphanumeric characters, dots and dashes
     }
+    "ai-gateway-app-token" = {
+      description             = "API token for the AI Gateway App.",
+      recovery_window_in_days = 0
+      k8s_secret_name         = "ai-gateway-app-token" # The name of the secret in k8s and must only contain lowercase alphanumeric characters, dots and dashes
+    }
   }
 }
