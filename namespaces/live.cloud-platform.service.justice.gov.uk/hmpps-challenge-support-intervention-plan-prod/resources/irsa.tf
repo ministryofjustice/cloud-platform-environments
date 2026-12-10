@@ -32,8 +32,7 @@ module "irsa" {
       # send audit events to the HMPPS Audit queue (policy from the sqs-hmpps-audit-secret read below)
       audit_sqs = data.kubernetes_secret.audit_secret.data.irsa_policy_arn
     },
-    local.sns_policies,
-    { rds_replica = module.read_replica.irsa_policy_arn }
+    local.sns_policies
   )
 
   # Tags
