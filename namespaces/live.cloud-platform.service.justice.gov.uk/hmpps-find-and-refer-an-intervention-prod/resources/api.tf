@@ -6,7 +6,7 @@ module "hmpps_template_kotlin" {
   application = "hmpps-find-and-refer-an-intervention-service"
   github_team = "hmpps-find-and-refer-an-intervention"
   environment = var.environment
-  #reviewer_teams                = ["hmpps-dev-team-1", "hmpps-dev-team-2"] # Optional team that should review deployments to this environment.
+  reviewer_teams                = ["hmpps-find-and-refer-an-intervention"] # Optional team that should review deployments to this environment.
   #selected_branch_patterns      = ["main", "release/*", "feature/*"] # Optional
   protected_branches_only       = true # Optional, defaults to true unless selected_branch_patterns is set
   is_production                 = var.is_production
