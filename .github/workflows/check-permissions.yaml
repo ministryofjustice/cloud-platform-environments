@@ -31,7 +31,7 @@ jobs:
       # correct GitHub team.
       - name: Check the PR owner is in the correct rbac group
         id: review_pr
-        uses: ministryofjustice/cloud-platform-environments/cmd/rbac-permissions-check@31e36b05e6a296cc6e6a364b7c76ccbadf769ac7 #main
+        uses: ministryofjustice/cloud-platform-environments/cmd/rbac-permissions-check@00abcaaa6d850330e9948bd06366e41a61b1bacc #main
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
