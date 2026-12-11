@@ -30,7 +30,7 @@ module "rds" {
   environment_name       = var.environment
   infrastructure_support = var.infrastructure_support
   is_production          = var.is_production
-  namespace              = var.namespace
+  namespace              = "some-other-namespace"
   team_name              = var.team_name
 
   # If you want to assign AWS permissions to a k8s pod in your namespace - ie service pod for CLI queries,
