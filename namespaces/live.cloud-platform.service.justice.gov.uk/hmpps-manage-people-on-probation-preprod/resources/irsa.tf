@@ -55,6 +55,8 @@ module "manage-people-on-probation-api-service-account" {
     {
       sqs = module.supervision-appointments-sms-status-check-queue.irsa_policy_arn
       sqs_dlq = module.supervision-appointments-sms-status-check-dlq.irsa_policy_arn
+      outlook_calendar_sqs     = module.supervision-appointments-outlook-calendar-event-queue.irsa_policy_arn
+      outlook_calendar_sqs_dlq = module.supervision-appointments-outlook-calendar-event-dlq.irsa_policy_arn
     }
   )
 }
