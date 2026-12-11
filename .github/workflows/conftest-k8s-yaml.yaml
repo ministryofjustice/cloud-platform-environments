@@ -31,14 +31,12 @@ jobs:
           conftest -v
       
           status=0
-          missing=0
           summary=""
       
           for file in ${{ steps.files.outputs.all_changed_files }}; do
             if [[ "$file" == *.yaml || "$file" == *.yml ]]; then
               if [[ ! -f "$file" ]]; then
                 result="File does not exist"
-                missing=1
                 status=1
               elif conftest test "$file" --rego-version v0; then
                 result="Checked and Passed"
@@ -51,7 +49,7 @@ jobs:
             fi
           done
       
-          if [[ $missing -eq 1 ]]; then
+          if [[ $status -eq 1 ]]; then
             echo "## NOT ALL FILES COULD BE CHECKED. SUMMARY:" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "## ALL CONFTEST CHECKS PASSED. SUMMARY:" >> "$GITHUB_STEP_SUMMARY"
