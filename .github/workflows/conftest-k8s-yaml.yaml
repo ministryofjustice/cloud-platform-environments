@@ -27,12 +27,41 @@ jobs:
 
       - name: Run conftest k8s checks on added or modified YAML files
         run: |
-            echo "Conftest/OPA versions:"
-            conftest -v
-            status=0
-            for file in ${{ steps.files.outputs.all_changed_files }}; do
-            if [[ $file == *.yaml ]]; then
-                conftest test $file --rego-version v0 || status=$?
+          echo "Conftest/OPA versions:"
+          conftest -v
+      
+          status=0
+          missing=0
+          summary=""
+      
+          for file in ${{ steps.files.outputs.all_changed_files }}; do
+            if [[ "$file" == *.yaml ]]; then
+              if [[ ! -f "$file" ]]; then
+                result="File does not exist"
+                missing=1
+                status=1
+              elif conftest test "$file" --rego-version v0; then
+                result="Checked and Passed"
+              else
+                result="Checked and Failed"
+                status=1
+              fi
+      
+              summary+="| $file | $result |"$'\n'
             fi
-            done
-            exit $status
+          done
+      
+          if [[ $missing -eq 1 ]]; then
+            echo "## NOT ALL FILES COULD BE CHECKED. SUMMARY:" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## ALL CONFTEST CHECKS PASSED. SUMMARY:" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          
+          {
+            echo ""
+            echo "| File | Status |"
+            echo "| --- | --- |"
+            printf '%s' "$summary"
+          } >> "$GITHUB_STEP_SUMMARY"
+      
+          exit $status
