@@ -50,9 +50,9 @@ jobs:
           done
       
           if [[ $status -ne 0 ]]; then
-            echo "## NOT ALL FILES COULD BE CHECKED. SUMMARY:" >> "$GITHUB_STEP_SUMMARY"
+            echo "## CONFTEST CHECK FAILURES. SUMMARY:" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "## ALL CONFTEST CHECKS PASSED. SUMMARY:" >> "$GITHUB_STEP_SUMMARY"
+            echo "## NO CONFTEST CHECK FAILURES. SUMMARY:" >> "$GITHUB_STEP_SUMMARY"
           fi
 
           {
