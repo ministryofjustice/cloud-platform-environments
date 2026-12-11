@@ -10,11 +10,11 @@ module "ecr" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-ecr-credentials?ref=8.0.2"
 
   # Repository configuration
-  repo_name = var.namespace
+  repo_name = var.app_repo
 
   # OpenID Connect configuration
   oidc_providers        = ["github"]
-  github_repositories   = ["laa-record-controlled-work"]
+  github_repositories   = [var.app_repo]
   github_actions_prefix = "RCW"
 
   # Tags
@@ -36,11 +36,11 @@ module "ecr_nginx_unprivileged" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-ecr-credentials?ref=8.0.2"
 
   # Repository configuration
-  repo_name = "${var.namespace}-nginx-unprivileged"
+  repo_name = "${var.app_repo}-nginx-unprivileged"
 
   # OpenID Connect configuration
   oidc_providers        = ["github"]
-  github_repositories   = ["laa-record-controlled-work"]
+  github_repositories   = [var.app_repo]
   github_actions_prefix = "RCW_NGINX"
 
   # Tags
