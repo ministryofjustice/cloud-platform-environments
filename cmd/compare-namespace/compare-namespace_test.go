@@ -13,7 +13,7 @@ func Test_decodeFile(t *testing.T) {
 		t.Fatal(err)
 	}
 	// check number of blocks returned
-	if len(blocks) != 3 {
+	if len(blocks) != 5 {
 		t.Fatal("File not decoded")
 	}
 
@@ -23,7 +23,7 @@ func Test_decodeFile(t *testing.T) {
 	}
 
 	// check resource return value
-	if blocks[1].Type() != "resource" {
+	if blocks[2].Type() != "resource" {
 		t.Fatal("File not decoded")
 	}
 }
