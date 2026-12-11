@@ -176,13 +176,6 @@ resource "postgresql_grant_role" "digital_prison_reporting_rds_replication" {
   grant_role = "rds_replication"
 }
 
-resource "aws_secretsmanager_secret_version" "db" {
-  #provider  = aws.secrets
-  secret_id = local.dpr_secret_pin
-
-  secret_string = jsonencode(local.dpr_db_secret)
-}
-
 resource "postgresql_grant" "dpr_schema_usage" {
   database    = module.rds.database_name
   role        = postgresql_role.digital_prison_reporting.name
