@@ -14,9 +14,20 @@ spec:
           annotations:
             message: ingress {{ $labels.ingress }} is serving 403 responses. Modsec could be blocking traffic.
             dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/inquestsapiingressprod/laa-inquests-api-ingress
+            runbook_url: https://dsdmoj.atlassian.net/wiki/x/tgCffQE
           # 403 responses from the modsec ingress do not contain the namespace and therefore can only be located via the host.
           expr: >-
             sum by (ingress) (rate(nginx_ingress_controller_requests{host=~"laa-inquests-api-prod.apps.live.cloud-platform.service.justice.gov.uk", status=~"403"}[5m])) > 0
+          for: 1m
+          labels:
+            severity: laa-inquests-api-prod
+        - alert: ModSecurityBlocking
+          annotations:
+            message: ingress {{ $labels.ingress }} is serving 406 responses. Modsec could be blocking a high volume of bot traffic.
+            dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/inquestsapiingressprod/laa-inquests-api-ingress
+          # 406 responses from the modsec ingress do not contain the namespace and therefore can only be located via the host.
+          expr: >-
+            sum by (ingress) (rate(nginx_ingress_controller_requests{host=~"laa-inquests-api-prod.apps.live.cloud-platform.service.justice.gov.uk", status=~"406"}[60m])) > 0
           for: 1m
           labels:
             severity: laa-inquests-api-prod
