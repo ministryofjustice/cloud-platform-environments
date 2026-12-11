@@ -31,14 +31,12 @@ jobs:
           conftest -v
       
           status=0
-          missing=0
           summary=""
       
           for file in ${{ steps.files.outputs.all_changed_files }}; do
-            if [[ "$file" == *.yaml ]]; then
+            if [[ "$file" == *.yaml || "$file" == *.yml ]]; then
               if [[ ! -f "$file" ]]; then
                 result="File does not exist"
-                missing=1
                 status=1
               elif conftest test "$file" --rego-version v0; then
                 result="Checked and Passed"
@@ -51,17 +49,27 @@ jobs:
             fi
           done
       
-          if [[ $missing -eq 1 ]]; then
-            echo "## NOT ALL FILES COULD BE CHECKED. SUMMARY:" >> "$GITHUB_STEP_SUMMARY"
+          if [[ $status -ne 0 ]]; then
+            echo "## CONFTEST CHECK FAILURES. SUMMARY:" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "## ALL CONFTEST CHECKS PASSED. SUMMARY:" >> "$GITHUB_STEP_SUMMARY"
+            echo "## NO CONFTEST CHECK FAILURES. SUMMARY:" >> "$GITHUB_STEP_SUMMARY"
           fi
-          
+
           {
-            echo ""
-            echo "| File | Status |"
-            echo "| --- | --- |"
-            printf '%s' "$summary"
-          } >> "$GITHUB_STEP_SUMMARY"
+            if [[ -z "$summary" ]]; then
+              echo "## No YAML files to check"
+            elif [[ $status -ne 0 ]]; then
+              echo "## Conftest checks failed or files were missing"
+            else
+              echo "## All Conftest checks passed"
+            fi
+
+            if [[ -n "$summary" ]]; then
+              echo ""
+              echo "| File | Status |"
+              echo "| --- | --- |"
+              printf '%s' "$summary"
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
       
           exit $status
