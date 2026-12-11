@@ -37,7 +37,7 @@ module "supervision-appointments-outlook-calendar-event-dlq" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.3"
 
   # Queue configuration
-  sqs_name                  = "supervision-appts-outlook-dlq"
+  sqs_name                  = "supervision-appts-calendar-request-dlq"
   message_retention_seconds = 7 * 24 * 3600 # 1 week
 
   # Tags
