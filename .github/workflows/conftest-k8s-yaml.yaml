@@ -35,7 +35,7 @@ jobs:
           summary=""
       
           for file in ${{ steps.files.outputs.all_changed_files }}; do
-            if [[ "$file" == *.yaml ]]; then
+            if [[ "$file" == *.yaml || "$file" == *.yml ]]; then
               if [[ ! -f "$file" ]]; then
                 result="File does not exist"
                 missing=1
