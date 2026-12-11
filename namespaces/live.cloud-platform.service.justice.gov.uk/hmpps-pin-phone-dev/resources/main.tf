@@ -67,3 +67,8 @@ provider "github" {
 }
 
 provider "kubernetes" {}
+
+provider "aws" {
+  alias  = "secrets"
+  region = "eu-west-2"
+}
