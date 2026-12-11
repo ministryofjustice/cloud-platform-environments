@@ -49,6 +49,7 @@ resource "aws_sns_topic_subscription" "domain_events_subscription" {
       "sentence.inserted",
       "sentence.updated",
       "sentence.deleted",
+      "court-case.updated",
     ]
   })
 }
