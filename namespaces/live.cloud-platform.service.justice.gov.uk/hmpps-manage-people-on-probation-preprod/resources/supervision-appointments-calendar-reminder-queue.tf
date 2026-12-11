@@ -1,20 +1,20 @@
-resource "aws_sns_topic_subscription" "supervision-appointments-outlook-calendar-event-queue-subscription" {
+resource "aws_sns_topic_subscription" "supervision-appointments-calendar-reminder-queue-subscription" {
   topic_arn = data.aws_sns_topic.hmpps-domain-events.arn
   protocol  = "sqs"
-  endpoint  = module.supervision-appointments-outlook-calendar-event-queue.sqs_arn
+  endpoint  = module.supervision-appointments-calendar-reminder-queue.sqs_arn
   filter_policy = jsonencode({
     eventType = [
-      "probation.appointment.outlook-calendar-reminder",
+      "probation.appointment.calendar-reminder",
     ]
   })
 }
 
-module "supervision-appointments-outlook-calendar-event-queue" {
+module "supervision-appointments-calendar-reminder-queue" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.3"
   # Queue configuration
-  sqs_name = "supervision-appts-calendar-request"
+  sqs_name = "supervision-appts-calendar-reminder"
   redrive_policy = jsonencode({
-    deadLetterTargetArn = module.supervision-appointments-outlook-calendar-event-dlq.sqs_arn
+    deadLetterTargetArn = module.supervision-appointments-calendar-reminder-dlq.sqs_arn
     maxReceiveCount     = 3
   })
 
@@ -28,16 +28,16 @@ module "supervision-appointments-outlook-calendar-event-queue" {
   team_name              = var.team_name
 }
 
-resource "aws_sqs_queue_policy" "supervision-appointments-outlook-calendar-event-queue-policy" {
-  queue_url = module.supervision-appointments-outlook-calendar-event-queue.sqs_id
+resource "aws_sqs_queue_policy" "supervision-appointments-calendar-reminder-queue-policy" {
+  queue_url = module.supervision-appointments-calendar-reminder-queue.sqs_id
   policy    = data.aws_iam_policy_document.sqs_queue_policy_document.json
 }
 
-module "supervision-appointments-outlook-calendar-event-dlq" {
+module "supervision-appointments-calendar-reminder-dlq" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.3"
 
   # Queue configuration
-  sqs_name                  = "supervision-appts-calendar-request-dlq"
+  sqs_name                  = "supervision-appts-calendar-reminder-dlq"
   message_retention_seconds = 7 * 24 * 3600 # 1 week
 
   # Tags
@@ -50,27 +50,27 @@ module "supervision-appointments-outlook-calendar-event-dlq" {
   team_name              = var.team_name
 }
 
-resource "aws_sqs_queue_policy" "supervision-appointments-outlook-calendar-event-dlq-policy" {
-  queue_url = module.supervision-appointments-outlook-calendar-event-dlq.sqs_id
+resource "aws_sqs_queue_policy" "supervision-appointments-calendar-reminder-dlq-policy" {
+  queue_url = module.supervision-appointments-calendar-reminder-dlq.sqs_id
   policy    = data.aws_iam_policy_document.sqs_queue_policy_document.json
 }
 
-resource "kubernetes_secret" "supervision-appointments-outlook-calendar-event-queue-secret" {
+resource "kubernetes_secret" "supervision-appointments-calendar-reminder-queue-secret" {
   metadata {
-    name      = "supervision-appointments-outlook-calendar-event-queue"
+    name      = "supervision-appointments-calendar-reminder-queue"
     namespace = var.namespace
   }
   data = {
-    QUEUE_NAME = module.supervision-appointments-outlook-calendar-event-queue.sqs_name
+    QUEUE_NAME = module.supervision-appointments-calendar-reminder-queue.sqs_name
   }
 }
 
-resource "kubernetes_secret" "supervision-appointments-outlook-calendar-event-dlq-secret" {
+resource "kubernetes_secret" "supervision-appointments-calendar-reminder-dlq-secret" {
   metadata {
-    name      = "supervision-appointments-outlook-calendar-event-dlq"
+    name      = "supervision-appointments-calendar-reminder-dlq"
     namespace = var.namespace
   }
   data = {
-    QUEUE_NAME = module.supervision-appointments-outlook-calendar-event-dlq.sqs_name
+    QUEUE_NAME = module.supervision-appointments-calendar-reminder-dlq.sqs_name
   }
 }
