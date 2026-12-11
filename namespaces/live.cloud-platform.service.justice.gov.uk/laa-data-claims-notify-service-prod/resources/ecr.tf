@@ -26,10 +26,10 @@ module "ecr" {
       "rules": [
         {
           "rulePriority": 1,
-          "description": "Keep last 10 production images",
+          "description": "Keep last 10 prod images",
           "selection": {
             "tagStatus": "tagged",
-            "tagPatternList": ["production*"],
+            "tagPatternList": ["prod*"],
             "countType": "imageCountMoreThan",
             "countNumber": 10
           },
@@ -52,10 +52,10 @@ module "ecr" {
         },
         {
           "rulePriority": 3,
-          "description": "Keep last 10 staging images",
+          "description": "Keep last 10 stg images",
           "selection": {
             "tagStatus": "tagged",
-            "tagPatternList": ["staging*"],
+            "tagPatternList": ["stg*"],
             "countType": "imageCountMoreThan",
             "countNumber": 10
           },
@@ -78,19 +78,6 @@ module "ecr" {
         },
         {
           "rulePriority": 5,
-          "description": "Keep last 10 development images",
-          "selection": {
-            "tagStatus": "tagged",
-            "tagPatternList": ["development*"],
-            "countType": "imageCountMoreThan",
-            "countNumber": 10
-          },
-          "action": {
-            "type": "expire"
-          }
-        },
-        {
-          "rulePriority": 6,
           "description": "Keep the newest 100 images",
           "selection": {
             "tagStatus": "any",
