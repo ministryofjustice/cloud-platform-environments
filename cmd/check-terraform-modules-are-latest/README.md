@@ -40,7 +40,6 @@ jobs:
 [cloud-platform]: https://github.com/ministryofjustice/cloud-platform
 [api-terraform-versions]: https://github.com/ministryofjustice/cloud-platform-go-get-module
 
-
 ## Generating a token for local run and test
 
 To run or test the application locally, you must have a fine-grained personal access token, with:
@@ -63,7 +62,6 @@ Then you can run:
 ```bash
 go run main.go
 ```
-
 
 ## How to run tests
 
