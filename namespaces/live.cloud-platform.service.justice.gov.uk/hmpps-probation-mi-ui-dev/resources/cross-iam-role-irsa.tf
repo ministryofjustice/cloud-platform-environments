@@ -1,5 +1,6 @@
 locals {
   dpr_data_api_role = "dpr-data-api-cross-account-role"
+  dpr_probation_role = "dpr-reporting-probation-role"
 
   accounts_map = {
     development = "771283872747",
@@ -134,7 +135,10 @@ data "aws_iam_policy_document" "cross_iam_policy_mp" {
     actions = [
       "sts:AssumeRole",
     ]
-    resources = ["arn:aws:iam::${lookup(local.accounts_map, lower(var.environment))}:role/${local.dpr_data_api_role}"]
+    resources = [
+      "arn:aws:iam::${lookup(local.accounts_map, lower(var.environment))}:role/${local.dpr_data_api_role}",
+      "arn:aws:iam::${lookup(local.accounts_map, lower(var.environment))}:role/${local.dpr_probation_role}",
+    ]
   }
 }
 

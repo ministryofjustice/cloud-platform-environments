@@ -6,6 +6,10 @@ locals {
       namespace  = "laa-apply-for-criminal-legal-aid-staging"
       rotated_at = "2026-11-16"
     }
+    "crime_apply_uat" = {
+      namespace  = "laa-apply-for-criminal-legal-aid-uat"
+      rotated_at = "2026-12-07"
+    }
     "crime_review" = {
       namespace  = "laa-review-criminal-legal-aid-staging"
       rotated_at = "2026-11-16"
