@@ -122,7 +122,7 @@ locals {
     db_name            = module.rds.database_name
   }
 
-  dpr_secret_pin = "arn:aws:secretsmanager:eu-west-2:754256621582:secret:live-hmpps-pin-phone-dev-6af14454297596a6-MQ9XuL"
+  dpr_secret_pin = "arn:aws:secretsmanager:eu-west-2:771283872747:secret:external/dpr-dps-pin-phone-source-secrets-5EnoQK"
 }
 
 resource "kubernetes_secret_v1" "db_credentials" {
@@ -206,4 +206,10 @@ resource "postgresql_default_privileges" "dpr_future_tables" {
   schema      = "public"
   object_type = "table"
   privileges  = ["SELECT"]
+}
+
+resource "aws_secretsmanager_secret_version" "db" {
+  provider  = aws.secrets   # uses the assumed intermediary role
+  secret_id = local.dpr_secret_pin
+  secret_string = jsonencode(local.dpr_db_secret)
 }
