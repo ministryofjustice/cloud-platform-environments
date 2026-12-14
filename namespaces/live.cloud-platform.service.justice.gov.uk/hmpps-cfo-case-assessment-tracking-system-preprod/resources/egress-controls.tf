@@ -22,6 +22,7 @@ module "hmpps_egress_controls" {
     "api.os.uk",                         # Ordnance Survey Places API
     module.sqlserver_backup_s3_bucket.bucket_domain_name, # CATS SQL Server backup bucket
     module.s3_bucket.bucket_domain_name, # CATS document upload/download bucket
+    local.prod_files_bucket_host,        # Prod files bucket (read-only, prod-files-restore-access.tf)
     "api.preprod.cfo-data-management-system.service.justice.gov.uk" # CFO Data Management System (DMS)
   ])
 
