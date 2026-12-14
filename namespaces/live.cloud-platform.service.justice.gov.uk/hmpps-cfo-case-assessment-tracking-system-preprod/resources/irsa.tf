@@ -14,6 +14,7 @@ module "irsa" {
     rds_mssql               = module.rds_mssql.irsa_policy_arn
     elasticache             = module.elasticache_redis.irsa_policy_arn
     list_prod_backup_bucket = aws_iam_policy.list_prod_backup_bucket.arn
+    s3_migrate_source       = aws_iam_policy.s3_migrate_source.arn
   }
 
   # Tags
