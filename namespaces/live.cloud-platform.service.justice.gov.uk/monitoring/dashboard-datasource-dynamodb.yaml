@@ -60,7 +60,7 @@ data:
         ]
       },
       "description": "Visualize AWS DynamoDB metrics - Usage, Cost, Performance, Reliability, and Storage",
-      "editable": true,
+      "editable": false,
       "gnetId": null,
       "graphTooltip": 0,
       "id": null,
@@ -134,7 +134,10 @@ data:
           "id": 1,
           "options": {
             "legend": {
-              "calcs": ["mean", "max"],
+              "calcs": [
+                "mean",
+                "max"
+              ],
               "displayMode": "table",
               "placement": "bottom",
               "showLegend": true
@@ -149,7 +152,7 @@ data:
             {
               "alias": "Read Capacity Units",
               "dimensions": {
-                "TableName": "$tableName"
+                "TableName": "$tablename"
               },
               "expression": "",
               "id": "1",
@@ -158,7 +161,8 @@ data:
               "namespace": "AWS/DynamoDB",
               "period": "$period",
               "refId": "A",
-              "statistics": ["Sum"]
+              "region": "$region",
+              "statistic": "Sum"
             }
           ],
           "title": "Read Capacity Units (Usage)",
@@ -231,7 +235,10 @@ data:
           "id": 2,
           "options": {
             "legend": {
-              "calcs": ["mean", "max"],
+              "calcs": [
+                "mean",
+                "max"
+              ],
               "displayMode": "table",
               "placement": "bottom",
               "showLegend": true
@@ -246,7 +253,7 @@ data:
             {
               "alias": "Write Capacity Units",
               "dimensions": {
-                "TableName": "$tableName"
+                "TableName": "$tablename"
               },
               "expression": "",
               "id": "1",
@@ -255,7 +262,8 @@ data:
               "namespace": "AWS/DynamoDB",
               "period": "$period",
               "refId": "A",
-              "statistics": ["Sum"]
+              "region": "$region",
+              "statistic": "Sum"
             }
           ],
           "title": "Write Capacity Units (Usage)",
@@ -333,7 +341,10 @@ data:
           "id": 3,
           "options": {
             "legend": {
-              "calcs": ["mean", "max"],
+              "calcs": [
+                "mean",
+                "max"
+              ],
               "displayMode": "table",
               "placement": "bottom",
               "showLegend": true
@@ -348,7 +359,7 @@ data:
             {
               "alias": "P99 Latency",
               "dimensions": {
-                "TableName": "$tableName"
+                "TableName": "$tablename"
               },
               "expression": "",
               "id": "1",
@@ -357,7 +368,8 @@ data:
               "namespace": "AWS/DynamoDB",
               "period": "$period",
               "refId": "A",
-              "statistics": ["Sum"]
+              "region": "$region",
+              "statistic": "Sum"
             }
           ],
           "title": "Request Latency (Performance)",
@@ -430,7 +442,10 @@ data:
           "id": 4,
           "options": {
             "legend": {
-              "calcs": ["mean", "max"],
+              "calcs": [
+                "mean",
+                "max"
+              ],
               "displayMode": "table",
               "placement": "bottom",
               "showLegend": true
@@ -445,7 +460,7 @@ data:
             {
               "alias": "Throttled Requests",
               "dimensions": {
-                "TableName": "$tableName"
+                "TableName": "$tablename"
               },
               "expression": "",
               "id": "1",
@@ -454,12 +469,13 @@ data:
               "namespace": "AWS/DynamoDB",
               "period": "$period",
               "refId": "A",
-              "statistics": ["Sum"]
+              "region": "$region",
+              "statistic": "Sum"
             },
             {
               "alias": "System Errors",
               "dimensions": {
-                "TableName": "$tableName"
+                "TableName": "$tablename"
               },
               "expression": "",
               "id": "2",
@@ -468,7 +484,8 @@ data:
               "namespace": "AWS/DynamoDB",
               "period": "$period",
               "refId": "B",
-              "statistics": ["Sum"]
+              "region": "$region",
+              "statistic": "Sum"
             }
           ],
           "title": "Request Errors (Reliability)",
@@ -538,7 +555,11 @@ data:
           "id": 5,
           "options": {
             "legend": {
-              "calcs": ["mean", "max", "last"],
+              "calcs": [
+                "mean",
+                "max",
+                "last"
+              ],
               "displayMode": "table",
               "placement": "bottom",
               "showLegend": true
@@ -553,7 +574,7 @@ data:
             {
               "alias": "Table Storage Size",
               "dimensions": {
-                "TableName": "$tableName"
+                "TableName": "$tablename"
               },
               "expression": "",
               "id": "1",
@@ -562,7 +583,8 @@ data:
               "namespace": "AWS/DynamoDB",
               "period": "$period",
               "refId": "A",
-              "statistics": ["Average"]
+              "region": "$region",
+              "statistic": "Average"
             }
           ],
           "title": "Storage Used (Storage)",
@@ -631,7 +653,11 @@ data:
           "id": 6,
           "options": {
             "legend": {
-              "calcs": ["mean", "max", "last"],
+              "calcs": [
+                "mean",
+                "max",
+                "last"
+              ],
               "displayMode": "table",
               "placement": "bottom",
               "showLegend": true
@@ -646,7 +672,7 @@ data:
             {
               "alias": "Item Count",
               "dimensions": {
-                "TableName": "$tableName"
+                "TableName": "$tablename"
               },
               "expression": "",
               "id": "1",
@@ -655,25 +681,25 @@ data:
               "namespace": "AWS/DynamoDB",
               "period": "$period",
               "refId": "A",
-              "statistics": ["Average"]
+              "region": "$region",
+              "statistic": "Average"
             }
           ],
           "title": "Item Count (Storage Growth)",
           "type": "timeseries"
         }
       ],
-      "refresh": "30s",
+      "refresh": "",
       "schemaVersion": 38,
       "style": "dark",
-      "tags": ["dynamodb", "aws", "cost", "performance", "reliability"],
+      "tags": [
+        "cloudwatch",
+        "dynamodb"
+      ],
       "templating": {
         "list": [
           {
-            "current": {
-              "selected": true,
-              "text": "CloudWatch",
-              "value": "CloudWatch"
-            },
+            "current": {},
             "hide": 0,
             "includeAll": false,
             "label": "Datasource",
@@ -689,94 +715,53 @@ data:
             "type": "datasource"
           },
           {
-            "current": {
-              "selected": true,
-              "text": "*",
-              "value": "*"
-            },
+            "current": {},
             "datasource": {
-              "type": "cloudwatch",
               "uid": "$datasource"
             },
             "definition": "",
             "hide": 0,
-            "includeAll": true,
-            "label": "Table Name",
-            "multi": true,
-            "name": "tableName",
+            "includeAll": false,
+            "label": "Region",
+            "multi": false,
+            "name": "region",
             "options": [],
-            "query": {
-              "dimensionKey": "TableName",
-              "namespace": "AWS/DynamoDB",
-              "region": "default"
-            },
-            "queryValue": "",
+            "query": "regions()",
             "refresh": 1,
             "regex": "",
             "skipUrlSync": false,
             "sort": 0,
             "tagValuesQuery": "",
             "tagsQuery": "",
-            "type": "query"
+            "type": "query",
+            "useTags": false
           },
           {
-            "auto": true,
-            "auto_count": 30,
-            "auto_min": "10s",
-            "current": {
-              "selected": false,
-              "text": "auto",
-              "value": "$__auto_interval_period"
+            "current": {},
+            "datasource": {
+              "uid": "$datasource"
             },
+            "definition": "",
             "hide": 0,
             "includeAll": false,
-            "label": "Period",
+            "label": "TableName",
             "multi": false,
-            "name": "period",
-            "options": [
-              {
-                "selected": true,
-                "text": "auto",
-                "value": "$__auto_interval_period"
-              },
-              {
-                "selected": false,
-                "text": "1m",
-                "value": "60"
-              },
-              {
-                "selected": false,
-                "text": "5m",
-                "value": "300"
-              },
-              {
-                "selected": false,
-                "text": "10m",
-                "value": "600"
-              },
-              {
-                "selected": false,
-                "text": "30m",
-                "value": "1800"
-              },
-              {
-                "selected": false,
-                "text": "1h",
-                "value": "3600"
-              }
-            ],
-            "query": "1m : 60, 5m : 300, 10m : 600, 30m : 1800, 1h : 3600",
-            "queryValue": "",
-            "refresh": 2,
+            "name": "tablename",
+            "options": [],
+            "query": "dimension_values($region, AWS/DynamoDB, ConsumedReadCapacityUnits, TableName)",
+            "refresh": 1,
             "regex": "",
             "skipUrlSync": false,
             "sort": 0,
-            "type": "interval"
+            "tagValuesQuery": "",
+            "tagsQuery": "",
+            "type": "query",
+            "useTags": false
           }
         ]
       },
       "time": {
-        "from": "now-6h",
+        "from": "now-1h",
         "to": "now"
       },
       "timepicker": {},
