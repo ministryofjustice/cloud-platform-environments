@@ -114,6 +114,8 @@ resource "aws_sns_topic_subscription" "hmpps_prisoner_to_nomis_coreperson_subscr
       "core-person-record.prison.address.created",
       "core-person-record.prison.contact.created",
       "core-person-record.prison.contact.updated",
+      "core-person-record.prison.identifiers.created",
+      "core-person-record.prison.identifier.updated",
     ]
   })
 }
