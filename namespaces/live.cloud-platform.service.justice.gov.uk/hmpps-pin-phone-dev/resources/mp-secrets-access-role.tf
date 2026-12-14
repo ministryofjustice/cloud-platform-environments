@@ -3,7 +3,7 @@
 # The MP team must add a resource-based policy on the secret to allow this role ARN:
 
 resource "aws_iam_role" "mp_secrets_access" {
-  name        = "arns-${var.environment}-mp-secrets-access"
+  name        = "pinphone-${var.environment}-mp-secrets-access"
   description = "Intermediary role for Terraform to read MP secrets at provision time"
 
   assume_role_policy = jsonencode({
@@ -32,7 +32,7 @@ resource "aws_iam_role" "mp_secrets_access" {
 }
 
 resource "aws_iam_policy" "mp_secrets_read" {
-  name        = "arns-${var.environment}-mp-secrets-read"
+  name        = "pinphone-${var.environment}-mp-secrets-read"
   description = "Allows reading the DPR cross-account secret from the Modernisation Platform"
 
   policy = jsonencode({
