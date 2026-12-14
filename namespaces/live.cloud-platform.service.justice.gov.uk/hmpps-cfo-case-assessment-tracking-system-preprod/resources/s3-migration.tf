@@ -8,7 +8,7 @@
 locals {
   migration_source_buckets = [
     "cats-prod-files",
-    "cats-evolution-baks"
+    "cfo-evolution-baks"
   ]
 
   # TODO: replace placeholder with the source buckets' region (e.g. eu-west-1)
