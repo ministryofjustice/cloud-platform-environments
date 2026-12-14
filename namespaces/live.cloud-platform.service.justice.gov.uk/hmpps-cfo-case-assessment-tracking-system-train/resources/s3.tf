@@ -37,7 +37,8 @@ data "aws_iam_policy_document" "bucket-policy" {
       "s3:ListBucket",
       "s3:GetBucketPolicy",
       "s3:GetBucketAcl",
-      "s3:GetBucketLocation"
+      "s3:GetBucketLocation",
+      "s3:DeleteObject"
     ]
     resources = [
       "$${bucket_arn}",
