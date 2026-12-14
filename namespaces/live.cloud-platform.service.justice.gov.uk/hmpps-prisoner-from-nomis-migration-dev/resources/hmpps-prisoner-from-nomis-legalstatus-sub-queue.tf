@@ -43,7 +43,8 @@ resource "aws_sqs_queue_policy" "prisoner_from_nomis_legalstatus_queue_policy" {
                         "ArnEquals":
                           {
                             "aws:SourceArn": [
-                              "${data.aws_ssm_parameter.offender-events-topic-arn.value}"
+                              "${data.aws_ssm_parameter.offender-events-topic-arn.value}",
+                              "${data.aws_ssm_parameter.hmpps-domain-events-topic-arn.value}"
                             ]
                           }
                         }
@@ -111,7 +112,21 @@ resource "aws_sns_topic_subscription" "prisoner_from_nomis_legalstatus_subscript
     eventType = [
       "OFFENDER_IMPRISON-STATUSES_INSERTED",
       "OFFENDER_IMPRISON-STATUSES_UPDATED",
-      "OFFENDER_IMPRISON-STATUSES_DELETED"
+      "OFFENDER_IMPRISON-STATUSES_DELETED",
+      "BOOKING-DELETED"
+    ]
+  })
+}
+
+resource "aws_sns_topic_subscription" "prisoner_from_nomis_domain_legalstatus_subscription" {
+  provider  = aws.london
+  topic_arn = data.aws_ssm_parameter.hmpps-domain-events-topic-arn.value
+  protocol  = "sqs"
+  endpoint  = module.prisoner_from_nomis_legalstatus_queue.sqs_arn
+  filter_policy = jsonencode({
+    eventType = [
+      "prison-offender-events.prisoner.merged",
+      "prison-offender-events.prisoner.booking.moved"
     ]
   })
 }
