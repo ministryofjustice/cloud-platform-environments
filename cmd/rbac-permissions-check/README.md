@@ -46,6 +46,12 @@ To run or test the application locally, you must have a fine-grained personal ac
 - read-only permissions for this repository: `Contents` and `Pull requests` (and by implication, `Metadata`)
 - read-only permissions for the organisation `Members` - to check team-membership for RBAC
 
+If you have `gh` installed, you can use the following to set the required environment variable:
+
+```bash
+export GITHUB_OAUTH_TOKEN=$(gh auth token)
+```
+
 ## How to run locally
 
 To run the application locally, you must have the following:
@@ -65,7 +71,11 @@ go run permissions.go
 
 To run the tests in this repository you must have a personal access token, with permission to view your organisation (this will require you to setup and enable SSO).
 
-You must set an environment variable called `TEST_GITHUB_ACCESS` with the value of your personal access token (see above).
+You must set an environment variable called `TEST_GITHUB_ACCESS` with the value of your personal access token (see above):
+
+```bash
+export TEST_GITHUB_ACCESS=$(gh auth token)
+```
 
 Then you can run:
 
