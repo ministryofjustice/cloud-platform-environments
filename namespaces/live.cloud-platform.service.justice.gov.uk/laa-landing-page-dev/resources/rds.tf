@@ -22,6 +22,7 @@ module "rds" {
 
   # RDS logging
   opt_in_xsiam_logging  = true
+  log_statement = "ddl"
 
   # PostgreSQL specifics
   db_engine         = "postgres"
