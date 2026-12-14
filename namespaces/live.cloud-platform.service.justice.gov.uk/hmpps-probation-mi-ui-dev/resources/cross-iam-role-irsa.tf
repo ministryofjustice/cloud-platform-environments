@@ -134,6 +134,7 @@ data "aws_iam_policy_document" "cross_iam_policy_mp" {
   statement {
     actions = [
       "sts:AssumeRole",
+      "sts:TagSession"
     ]
     resources = [
       "arn:aws:iam::${lookup(local.accounts_map, lower(var.environment))}:role/${local.dpr_data_api_role}",
