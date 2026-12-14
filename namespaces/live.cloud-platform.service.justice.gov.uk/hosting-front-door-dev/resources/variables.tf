@@ -73,3 +73,9 @@ variable "github_token" {
   description = "Required by the GitHub Terraform provider"
   default     = ""
 }
+
+variable "eks_cluster_name" {
+  description = "EKS cluster name for the OpenSearch module"
+  type        = string
+  default     = "hosting-front-door-eks-cluster-dev"
+}
