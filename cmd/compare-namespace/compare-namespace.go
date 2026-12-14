@@ -62,7 +62,7 @@ type Result struct {
 func listFiles() []*github.CommitFile {
 	prs, _, err := client.PullRequests.ListFiles(ctx, owner, repo, bid, nil)
 	if err != nil {
-		log.Fatal("Error within listFiles: %s", err)
+		log.Fatalf("Error within listFiles: %s", err)
 	}
 	return prs
 }
@@ -261,7 +261,7 @@ func main() {
 					mm.ModuleTypeName = mtn[0]
 					mm.ModuleNamespace = moduleType(block)
 					if mm.ModuleNamespace == "" {
-						fmt.Println("No Namespace data found in Module: %s - skipping...\n", mm.ModuleTypeName)
+						fmt.Printf("No Namespace data found in Module: %s - skipping...\n", mm.ModuleTypeName)
 					} else if !strings.Contains(mm.ModuleNamespace, mm.RepositoryNamespace) {
 						prMessage("module")
 					}
