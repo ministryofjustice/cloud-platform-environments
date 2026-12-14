@@ -1,5 +1,5 @@
 module "testserviceaccount" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-serviceaccount?ref=1.1.0"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-serviceaccount?ref=1.2.1"
 
   namespace           = var.namespace
   kubernetes_cluster  = var.kubernetes_cluster
@@ -18,7 +18,7 @@ module "testserviceaccount" {
 }
 
 module "amend_testserviceaccount" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-serviceaccount?ref=1.1.0"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-serviceaccount?ref=1.2.1"
 
   namespace           = var.namespace
   kubernetes_cluster  = var.kubernetes_cluster
