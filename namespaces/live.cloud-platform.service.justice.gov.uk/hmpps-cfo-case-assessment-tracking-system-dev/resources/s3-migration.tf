@@ -6,14 +6,13 @@
 # allowing this namespace's IRSA role (module.irsa.role_arn) to read them.
 # Remove this file and its entry in irsa.tf once the migration is verified.
 locals {
-  # TODO: replace placeholders with the real source bucket names
   migration_source_buckets = [
-    "<SOURCE-REGULAR-BUCKET-NAME>",
-    "<SOURCE-BACKUP-BUCKET-NAME>",
+    "cats-dev-files",
+    "cats-dev-baks",
   ]
 
   # TODO: replace placeholder with the source buckets' region (e.g. eu-west-1)
-  migration_source_region = "<SOURCE-REGION>"
+  migration_source_region = "eu-west-2"
 
   # Hostnames the AWS CLI uses to reach the source buckets; allowed through
   # Envoy in egress-controls.tf.
