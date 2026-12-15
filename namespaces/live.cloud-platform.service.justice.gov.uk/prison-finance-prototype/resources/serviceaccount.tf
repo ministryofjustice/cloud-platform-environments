@@ -6,5 +6,5 @@ module "serviceaccount" {
 
   github_repositories = [var.namespace]
 
-  serviceaccount_token_rotated_date = "15/12/2026"
+  serviceaccount_token_rotated_date = "15-12-2026"
 }
