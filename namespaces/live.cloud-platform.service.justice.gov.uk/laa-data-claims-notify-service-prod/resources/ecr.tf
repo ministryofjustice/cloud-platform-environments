@@ -17,7 +17,7 @@ module "ecr" {
 
   # REQUIRED: GitHub repositories that push to this container repository
   # E2E repository does have trailing "-" character, this is not a typo.
-  github_repositories = ["laa-data-claims-notify-service", "bulk-submission-and-fee-scheme-tests-"]
+  github_repositories   = ["laa-data-claims-notify-service", "bulk-submission-and-fee-scheme-tests-"]
   github_actions_prefix = "laa_data_claims_notify_service"
 
   # Lifecycle policies
@@ -26,12 +26,12 @@ module "ecr" {
       "rules": [
         {
           "rulePriority": 1,
-          "description": "Keep last 10 prod images",
+          "description": "Keep the currently deployed production image",
           "selection": {
             "tagStatus": "tagged",
-            "tagPatternList": ["prod*"],
+            "tagPatternList": ["prod-laa-data-claims-notify-service"],
             "countType": "imageCountMoreThan",
-            "countNumber": 10
+            "countNumber": 1
           },
           "action": {
             "type": "expire"
@@ -39,12 +39,12 @@ module "ecr" {
         },
         {
           "rulePriority": 2,
-          "description": "Keep last 60 release images for rollbacks",
+          "description": "Keep the currently deployed staging image",
           "selection": {
             "tagStatus": "tagged",
-            "tagPatternList": ["release*"],
+            "tagPatternList": ["stg-laa-data-claims-notify-service"],
             "countType": "imageCountMoreThan",
-            "countNumber": 60
+            "countNumber": 1
           },
           "action": {
             "type": "expire"
@@ -52,12 +52,12 @@ module "ecr" {
         },
         {
           "rulePriority": 3,
-          "description": "Keep last 10 stg images",
+          "description": "Keep the currently deployed UAT image",
           "selection": {
             "tagStatus": "tagged",
-            "tagPatternList": ["stg*"],
+            "tagPatternList": ["uat-laa-data-claims-notify-service"],
             "countType": "imageCountMoreThan",
-            "countNumber": 10
+            "countNumber": 1
           },
           "action": {
             "type": "expire"
@@ -65,12 +65,12 @@ module "ecr" {
         },
         {
           "rulePriority": 4,
-          "description": "Keep last 10 uat images",
+          "description": "Keep the newest 25 release images for rollbacks",
           "selection": {
             "tagStatus": "tagged",
-            "tagPatternList": ["uat*"],
+            "tagPatternList": ["release-*"],
             "countType": "imageCountMoreThan",
-            "countNumber": 10
+            "countNumber": 25
           },
           "action": {
             "type": "expire"

@@ -10,9 +10,9 @@ module "hmpps_legal_status_api_rds" {
   db_engine                   = "postgres"
   db_engine_version           = "18.6"
   rds_family                  = "postgres18"
-  db_instance_class           = "db.t4g.micro"
-  db_allocated_storage        = 20
-  db_max_allocated_storage    = "100"
+  db_instance_class           = "db.t4g.medium"
+  db_allocated_storage        = "100"
+  db_max_allocated_storage    = "250"
   storage_type                = "gp3"
 
   # Tags
