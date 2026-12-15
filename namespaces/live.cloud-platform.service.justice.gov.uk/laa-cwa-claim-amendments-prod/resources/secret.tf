@@ -6,7 +6,7 @@ module "secret" {
 
   # Secrets configuration
   secrets = {
-    "example" = {
+    "cwa-claim-amendments-api-secrets" = {
       description             = "CWA Claim Amendments API Secrets" # required
       recovery_window_in_days = 7                # required
       k8s_secret_name         = "cwa-claim-amendments-api-secrets" # the name of the secret in k8s
