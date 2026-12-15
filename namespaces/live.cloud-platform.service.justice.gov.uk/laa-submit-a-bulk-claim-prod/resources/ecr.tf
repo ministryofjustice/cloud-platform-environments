@@ -25,12 +25,12 @@ module "ecr" {
       "rules": [
         {
           "rulePriority": 1,
-          "description": "Keep last 10 prod images",
+          "description": "Keep the currently deployed production image",
           "selection": {
             "tagStatus": "tagged",
-            "tagPatternList": ["prod*"],
+            "tagPatternList": ["prod-submit-a-bulk-claim"],
             "countType": "imageCountMoreThan",
-            "countNumber": 10
+            "countNumber": 1
           },
           "action": {
             "type": "expire"
@@ -38,12 +38,12 @@ module "ecr" {
         },
         {
           "rulePriority": 2,
-          "description": "Keep last 10 stg images",
+          "description": "Keep the currently deployed staging image",
           "selection": {
             "tagStatus": "tagged",
-            "tagPatternList": ["stg*"],
+            "tagPatternList": ["stg-submit-a-bulk-claim"],
             "countType": "imageCountMoreThan",
-            "countNumber": 10
+            "countNumber": 1
           },
           "action": {
             "type": "expire"
@@ -51,12 +51,12 @@ module "ecr" {
         },
         {
           "rulePriority": 3,
-          "description": "Keep last 10 uat images",
+          "description": "Keep the currently deployed UAT image",
           "selection": {
             "tagStatus": "tagged",
-            "tagPatternList": ["uat*"],
+            "tagPatternList": ["uat-submit-a-bulk-claim"],
             "countType": "imageCountMoreThan",
-            "countNumber": 10
+            "countNumber": 1
           },
           "action": {
             "type": "expire"
@@ -64,6 +64,19 @@ module "ecr" {
         },
         {
           "rulePriority": 4,
+          "description": "Keep the newest 25 release images for rollbacks",
+          "selection": {
+            "tagStatus": "tagged",
+            "tagPatternList": ["release-*"],
+            "countType": "imageCountMoreThan",
+            "countNumber": 25
+          },
+          "action": {
+            "type": "expire"
+          }
+        },
+        {
+          "rulePriority": 5,
           "description": "Keep the newest 100 images",
           "selection": {
             "tagStatus": "any",
