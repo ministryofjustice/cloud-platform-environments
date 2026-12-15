@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: asset-lifecycle-hub-prod-cert
+  namespace: asset-lifecycle-hub-prod
+spec:
+  secretName: tls-certificate
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  dnsNames:
+  - asset-lifecycle-hub.service.justice.gov.uk
