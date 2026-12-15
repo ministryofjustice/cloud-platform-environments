@@ -27,12 +27,49 @@ jobs:
 
       - name: Run conftest k8s checks on added or modified YAML files
         run: |
-            echo "Conftest/OPA versions:"
-            conftest -v
-            status=0
-            for file in ${{ steps.files.outputs.all_changed_files }}; do
-            if [[ $file == *.yaml ]]; then
-                conftest test $file --rego-version v0 || status=$?
+          echo "Conftest/OPA versions:"
+          conftest -v
+      
+          status=0
+          summary=""
+      
+          for file in ${{ steps.files.outputs.all_changed_files }}; do
+            if [[ "$file" == *.yaml || "$file" == *.yml ]]; then
+              if [[ ! -f "$file" ]]; then
+                result="File does not exist"
+                status=1
+              elif conftest test "$file" --rego-version v0; then
+                result="Checked and Passed"
+              else
+                result="Checked and Failed"
+                status=1
+              fi
+      
+              summary+="| $file | $result |"$'\n'
             fi
-            done
-            exit $status
+          done
+      
+          if [[ $status -ne 0 ]]; then
+            echo "## CONFTEST CHECK FAILURES. SUMMARY:" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "## NO CONFTEST CHECK FAILURES. SUMMARY:" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          {
+            if [[ -z "$summary" ]]; then
+              echo "## No YAML files to check"
+            elif [[ $status -ne 0 ]]; then
+              echo "## Conftest checks failed or files were missing"
+            else
+              echo "## All Conftest checks passed"
+            fi
+
+            if [[ -n "$summary" ]]; then
+              echo ""
+              echo "| File | Status |"
+              echo "| --- | --- |"
+              printf '%s' "$summary"
+            fi
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      
+          exit $status

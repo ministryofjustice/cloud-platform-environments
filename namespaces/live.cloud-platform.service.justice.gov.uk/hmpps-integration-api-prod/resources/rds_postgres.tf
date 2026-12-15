@@ -20,8 +20,8 @@ module "rds" {
 
   # PostgresSQL specifics
   db_engine         = "postgres"
-  db_engine_version = "16"
-  rds_family        = "postgres16"
+  db_engine_version = "18.6"
+  rds_family        = "postgres18"
   db_instance_class = "db.t4g.small"
 
   # Tags
@@ -56,6 +56,10 @@ module "read_replica" {
   source               = "github.com/ministryofjustice/cloud-platform-terraform-rds-instance?ref=9.2.0"
   db_allocated_storage = 10
   storage_type         = "gp2"
+
+  rds_family                = "postgres18"
+  db_engine                 = "postgres"
+  db_engine_version         =  "18.6"
 
   vpc_name               = var.vpc_name
   team_name              = var.team_name

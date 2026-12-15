@@ -19,6 +19,9 @@ module "editor-rds-instance" {
   providers = {
     aws = aws.london
   }
+
+  snapshot_identifier = "cloud-platform-39a50b9fc8f3c40b-formbuilder-saas-test-drexercise-09122026"
+  deletion_protection = false
 }
 
 resource "kubernetes_secret" "editor-rds-instance" {

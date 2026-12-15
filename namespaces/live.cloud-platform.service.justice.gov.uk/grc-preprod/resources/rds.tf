@@ -15,7 +15,7 @@ module "dps_rds" {
   application                 = var.application
   is_production               = var.is_production
   namespace                   = var.namespace
-  db_engine_version           = "14"
+  db_engine_version           = "14.24"
   db_instance_class           = "db.t3.small"
   environment_name            = var.environment
   infrastructure_support      = var.infrastructure_support
@@ -23,6 +23,7 @@ module "dps_rds" {
   allow_minor_version_upgrade = "true"
 
   rds_family = "postgres14"
+  enable_irsa = true
 
   providers = {
     aws = aws.london

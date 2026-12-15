@@ -1,7 +1,8 @@
 module "ecr-repo" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-ecr-credentials?ref=8.0.0"
 
-  repo_name = "${var.namespace}-ecr"
+  repo_name           = "${var.namespace}-ecr"
+  deletion_protection = false
 
   oidc_providers      = ["github"]
   github_repositories = [var.namespace]

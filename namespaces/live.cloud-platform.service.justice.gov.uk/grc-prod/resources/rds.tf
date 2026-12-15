@@ -24,7 +24,7 @@ module "dps_rds" {
   allow_minor_version_upgrade = "true"
 
   rds_family = "postgres14"
-
+  enable_irsa = true
   providers = {
     aws = aws.london
   }

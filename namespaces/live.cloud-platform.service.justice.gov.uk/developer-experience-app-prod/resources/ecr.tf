@@ -8,11 +8,12 @@ module "ecr" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-ecr-credentials?ref=8.0.2"
 
   # Repository configuration
-  repo_name = "developer-experience-app"
+  repo_name = "developer-experience-app-ecr"
 
   # OpenID Connect configuration
   oidc_providers      = ["github"]
   github_repositories = ["developer-experience-app"]
+  github_environments = ["prod", "dev"]
 
   # Tags
   business_unit          = var.business_unit
@@ -22,6 +23,7 @@ module "ecr" {
   namespace              = var.namespace # also used for creating a Kubernetes ConfigMap
   environment_name       = var.environment
   infrastructure_support = var.infrastructure_support
+  
 
   # If you want to assign AWS permissions to a k8s pod in your namespace - ie service pod for read only queries,
   # uncomment below:

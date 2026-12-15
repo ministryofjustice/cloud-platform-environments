@@ -22,6 +22,7 @@ locals {
     "prisonerfacing",
     "enhanced-reception-checks",
     "community-campus",
+    "serco-up3",
   ]
 
   client_queues = {

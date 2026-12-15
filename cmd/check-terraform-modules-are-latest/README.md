@@ -39,3 +39,38 @@ jobs:
 [env-repo]: https://github.com/ministryofjustice/cloud-platform-environments
 [cloud-platform]: https://github.com/ministryofjustice/cloud-platform
 [api-terraform-versions]: https://github.com/ministryofjustice/cloud-platform-go-get-module
+
+## Generating a token for local run and test
+
+To run or test the application locally, you must have a fine-grained personal access token, with:
+
+- read-only permissions for this repository: `Contents` and `Pull requests` (and by implication, `Metadata`)
+
+If you have `gh` installed, you can use the following to set the required environment variable:
+
+```bash
+export GH_TOKEN=$(gh auth token)
+```
+
+## How to run locally
+
+To run the application locally, you must have the following:
+
+- `GH_TOKEN` must contain your personal access token (see above).
+- `API_URL` is the url of the [api][api-terraform-versions] which tracks cloud platforms terrform module versions.
+- `REPO_NAME` is the name of the repo where we watch for prs eg. [cloud-platform-environments][env-repo]
+- `PR_NUMBER` this is needed so the action knows where to pull the diff containing the changes from
+
+Then you can run:
+
+```bash
+go run main.go
+```
+
+## How to run tests
+
+Run:
+
+```bash
+go test -v ./...
+```

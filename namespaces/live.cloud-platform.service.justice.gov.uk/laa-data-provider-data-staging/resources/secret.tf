@@ -20,11 +20,6 @@ module "secrets_manager" {
       recovery_window_in_days = 7
       k8s_secret_name         = "pda-r1-configuration"
     }
-    "pda-r1-novation-data" = {
-      description             = "[pda-r1-novation-data] Novation data secrets for PDA-r1"
-      recovery_window_in_days = 7
-      k8s_secret_name         = "pda-r1-novation-data"
-    }
     "pda-r2-configuration" = {
       description             = "[pda-r2-configuration] Configuration secrets for PDA-r2"
       recovery_window_in_days = 7

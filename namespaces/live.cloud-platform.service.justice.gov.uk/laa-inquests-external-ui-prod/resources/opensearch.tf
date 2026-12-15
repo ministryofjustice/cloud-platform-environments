@@ -214,8 +214,8 @@ module "opensearch_alert" {
     serverity                      = "1"
     query_source                   = "ctx.results[0].hits.total.value > 0"
     action_name                    = "laa-inquests-external-ui-prod-action"
-    slack_message_subject          = ":alert: Errors detected in laa-iqnuests-external-ui-prod application :alert:"
-    slack_message_template         = "Monitor {{ctx.monitor.name}} just entered alert status. Please investigate the issue.\n- Trigger: {{ctx.trigger.name}}\n- Severity: {{ctx.trigger.severity}}" 
+    slack_message_subject          = ":warning: Errors detected in laa-iqnuests-external-ui-prod application :warning:"
+    slack_message_template         = "Monitor {{ctx.monitor.name}} just entered alert status. Please investigate the issue.\n- Trigger: {{ctx.trigger.name}}\n- Severity: {{ctx.trigger.severity}}\n- Dasboard: https://app-logs.cloud-platform.service.justice.gov.uk/_dashboards/app/data-explorer/discover#?_a=(discover:(columns:!(_source),isDirty:!f,sort:!()),metadata:(indexPattern:bb90f230-0d2e-11ef-bf63-53113938c53a,view:discover))&_q=(filters:!(),query:(language:kuery,query:'kubernetes.namespace_name:%22laa-inquests-external-ui-prod%22%20AND%20(log:%22level%20error%22%20OR%20log.keyword:ERROR*)%20AND%20NOT%20(log:%22exception_message%5C%5C:invalid%20csrf%20token,%20event%5C%5C:http_request_failed%22%20AND%20(log:%20%22route%5C%22%5C%5C:%20%5C%22%5C%5C%2F%5C%22%5C%5C,%5C%22method%22%20OR%20log:%22route%5C%22%5C%5C:%5C%22%5C%5C%2Fmcp%5C%5C%2F%22%20OR%20%22route%5C%22%5C%5C:%5C%22%5C%5C%2Fapi%5C%5C%2Fmcp%5C%5C%2F%22))'))&_g=(filters:!(),refreshInterval:(pause:!t,value:0),time:(from:now-15m,to:now))"
     alert_throttle_enabled         = true
     throttle_value                 = 60
     throttle_unit                  = "MINUTES"

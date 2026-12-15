@@ -80,6 +80,11 @@ resource "aws_sns_topic_subscription" "prisoner_schedules_domain_events_subscrip
       "official-visits-api.visit.updated",
       "official-visits-api.visit.cancelled",
       "official-visits-api.visit.deleted",
+      "prison-visit.booked",
+      "prison-visit.changed",
+      "prison-visit.completed",
+      "prison-visit.cancelled",
+      "prison-visit-request.approved",
     ]
   })
 }
