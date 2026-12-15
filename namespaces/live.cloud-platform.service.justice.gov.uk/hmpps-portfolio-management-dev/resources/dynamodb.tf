@@ -140,7 +140,7 @@ module "shared_dynamodb_irsa" {
   service_account_name = "hmpps-dynamodb"
 
   role_policy_arns = {
-    dynamodb_permissions = aws_iam_policy.dynamodb_policy.arn
+    dynamodb_permissions = aws_iam_policy.dynamodb_access.arn
   }
 
   business_unit          = var.business_unit
