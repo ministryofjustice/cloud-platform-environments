@@ -79,3 +79,15 @@ variable "serviceaccount_name" {
   description = "Name of the service account used by GitHub Actions to deploy the applications to cloud-platform"
   default     = "laa-ai-document-parser-dev-service-account"
 }
+
+variable "serviceaccount_suffix" {
+  type        = string
+  description = "Suffix to append to the service account name, has to be underscores only"
+  default     = "laa_ai_document_parser_dev"
+}
+
+variable "serviceaccount_name_e2e_tests" {
+  type        = string
+  description = "Name of the service account used by GitHub Actions to e2e test"
+  default     = "laa-ai-document-parser-dev-e2e-test-service-account"
+}
