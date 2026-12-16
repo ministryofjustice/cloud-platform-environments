@@ -973,3 +973,18 @@ spec:
   dnsNames:
     - 783f262e-dev.hmpps.service.justice.gov.uk
     - calculate-release-dates-and-delius-dev.hmpps.service.justice.gov.uk
+
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: knowledge-base-and-delius-cert
+  namespace: hmpps-probation-integration-services-dev
+spec:
+  secretName: knowledge-base-and-delius-cert
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  dnsNames:
+    - cf93d725-dev.hmpps.service.justice.gov.uk
+    - knowledge-base-and-delius-dev.hmpps.service.justice.gov.uk
