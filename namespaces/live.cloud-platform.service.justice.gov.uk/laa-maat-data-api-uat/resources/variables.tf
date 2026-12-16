@@ -152,6 +152,11 @@ variable "cognito_user_pool_client_name_fts" {
   default     = "fts-uat"
 }
 
+variable "cognito_user_pool_client_name_fts_v2" {
+  description = "Cognito user pool client - Functional Tests (v2)"
+  default     = "fts-uat-v2"
+}
+
 variable "cognito_user_pool_client_name_mlra" {
   description = "Cognito user pool client - MLRA"
   default     = "mlra-uat"
