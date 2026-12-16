@@ -44,6 +44,11 @@ module "secrets_manager" {
       description             = "Secrets related to the Provider Details API for dev",
       recovery_window_in_days = 7,
       k8s_secret_name         = "provider-details-api-config-dev"
+    },
+    "sentry-dsn" = {
+      description             = "Sentry DSN for dev",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "sentry-dsn-dev"
     }
   }
 }
