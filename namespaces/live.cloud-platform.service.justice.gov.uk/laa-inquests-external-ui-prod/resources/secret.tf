@@ -51,4 +51,5 @@ module "secrets_manager" {
       recovery_window_in_days = 7,
       k8s_secret_name         = "sentry-dsn-prod"
     }
+  }
 }
