@@ -55,5 +55,10 @@ module "secrets_manager" {
       recovery_window_in_days = 7,
       k8s_secret_name         = "kubernetes-config-dev"
     },
+    "sentry-dsn" = {
+      description             = "Sentry DSN for PROD",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "sentry-dsn-prod"
+    },
   }
 }
