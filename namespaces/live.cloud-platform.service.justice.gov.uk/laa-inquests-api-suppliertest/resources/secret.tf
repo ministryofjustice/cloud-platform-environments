@@ -45,20 +45,10 @@ module "secrets_manager" {
       recovery_window_in_days = 7,
       k8s_secret_name         = "provider-details-api-config-suppliertest"
     },
-    "ecr-config" = {
-      description             = "Secrets related to the ECR for suppliertest",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "ecr-config-suppliertest"
-    },
-    "kubernetes-config" = {
-      description             = "Secrets related to the Kubernetes for suppliertest",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "kubernetes-config-suppliertest"
-    },
     "sentry-dsn" = {
       description             = "Sentry DSN for suppliertest",
       recovery_window_in_days = 7,
       k8s_secret_name         = "sentry-dsn-suppliertest"
-    },
+    }
   }
 }
