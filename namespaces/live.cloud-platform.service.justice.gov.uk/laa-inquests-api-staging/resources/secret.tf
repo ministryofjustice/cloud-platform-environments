@@ -54,6 +54,11 @@ module "secrets_manager" {
       description             = "Secrets related to the Kubernetes for Staging",
       recovery_window_in_days = 7,
       k8s_secret_name         = "kubernetes-config-staging"
-    }
+    },
+    "sentry-dsn" = {
+      description             = "Sentry DSN for Staging",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "sentry-dsn-staging"
+    },
   }
 }
