@@ -119,3 +119,42 @@ spec:
         message: ElastiCache instance {{ $labels.cache_cluster_id }} freeable memory is below 500MB.
         dashboard_url: >-
           https://grafana.live.cloud-platform.service.justice.gov.uk/d/nK7rpiQZk/aws-elasticache-redis?var-cacheclusterId={{ $labels.cache_cluster_id }}
+
+  - name: rds-rules
+    rules:
+    - alert: RDSInstanceReadIOPSHigh
+      # Suppressed during RDS maintenance window (Sun 03:00-04:59 UTC), which can cause IOPS spikes
+      expr: |
+        aws_rds_read_iops_average{dbinstance_identifier="cloud-platform-bbc8706925e8d35e"} > 1000
+        unless on()
+        (day_of_week() == 0 and hour() >= 3 and hour() < 5)
+      for: 5m
+      labels:
+        severity: hale-platform-alerts
+      annotations:
+        message: RDS instance {{ $labels.dbinstance_identifier }} read IOPS is above 1000.
+        dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/VR46pmwWk/aws-rds?var-dbinstanceidentifier=cloud-platform-bbc8706925e8d35e
+    - alert: RDSInstanceFreeableMemoryLow
+      expr: aws_rds_freeable_memory_average{dbinstance_identifier="cloud-platform-bbc8706925e8d35e"} < 1800000000
+      for: 0m
+      labels:
+        severity: hale-platform-alerts
+      annotations:
+        message: RDS instance {{ $labels.dbinstance_identifier }} freeable memory is below 1.8GB.
+        dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/VR46pmwWk/aws-rds?var-dbinstanceidentifier=cloud-platform-bbc8706925e8d35e
+    - alert: RDSInstanceCpuUtilizationHigh
+      expr: aws_rds_cpuutilization_average{dbinstance_identifier="cloud-platform-bbc8706925e8d35e"} > 60
+      for: 5m
+      labels:
+        severity: hale-platform-alerts
+      annotations:
+        message: RDS instance {{ $labels.dbinstance_identifier }} CPU utilisation is above 60%.
+        dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/VR46pmwWk/aws-rds?var-dbinstanceidentifier=cloud-platform-bbc8706925e8d35e
+    - alert: RDSInstanceFreeStorageSpaceLow
+      expr: aws_rds_free_storage_space_minimum{dbinstance_identifier="cloud-platform-bbc8706925e8d35e"} < 6000000000
+      for: 0m
+      labels:
+        severity: hale-platform-alerts
+      annotations:
+        message: RDS instance {{ $labels.dbinstance_identifier }} free storage space below 6GB.
+        dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/VR46pmwWk/aws-rds?var-dbinstanceidentifier=cloud-platform-bbc8706925e8d35e
