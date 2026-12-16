@@ -50,16 +50,6 @@ module "secrets_manager" {
       recovery_window_in_days = 7,
       k8s_secret_name         = "provider-details-api-config-prod"
     },
-    "ecr-config" = {
-      description             = "Secrets related to the ECR for PROD",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "ecr-config-prod"
-    },
-    "kubernetes-config" = {
-      description             = "Secrets related to the Kubernetes for PROD",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "kubernetes-config-prod"
-    }
     "sentry-dsn" = {
       description             = "Sentry DSN for PROD",
       recovery_window_in_days = 7,
