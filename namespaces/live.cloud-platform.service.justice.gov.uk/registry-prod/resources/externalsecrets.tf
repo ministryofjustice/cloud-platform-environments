@@ -1,12 +1,10 @@
 resource "kubernetes_manifest" "artifactory_secret" {
-  for_each = toset(["artifactory-keys", "artifactory-database"])
-
   manifest = {
     "apiVersion" = "external-secrets.io/v1"
     "kind"       = "ExternalSecret"
     "metadata" = {
       "namespace" = var.namespace
-      "name"      = each.key
+      "name"      = "artifactory-keys"
       "labels" = {
         "managed/by" : "terraform"
       }
@@ -18,12 +16,12 @@ resource "kubernetes_manifest" "artifactory_secret" {
         "name" = kubernetes_manifest.developer_experience_secret_store.manifest["metadata"]["name"]
       }
       "target" = {
-        "name" = each.key
+        "name" = "artifactory-keys"
       }
       "dataFrom" = [
         {
           "extract" = {
-            "key" = "registry/${each.key}"
+            "key" = "registry/artifactory-keys"
           }
         }
       ]

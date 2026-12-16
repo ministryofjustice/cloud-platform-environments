@@ -1,3 +1,8 @@
+variable "vpc_name" {
+  description = "VPC name used by the RDS instance"
+  type        = string
+}
+
 variable "kubernetes_cluster" {
   description = "Kubernetes cluster name for references to secrets for service accounts"
   type        = string
