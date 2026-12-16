@@ -85,6 +85,11 @@ resource "aws_sns_topic_subscription" "prisoner_schedules_domain_events_subscrip
       "prison-visit.completed",
       "prison-visit.cancelled",
       "prison-visit-request.approved",
+      "appointments.appointment-instance.created",
+      "appointments.appointment-instance.updated",
+      "appointments.appointment-instance.deleted",
+      "appointments.appointment-instance.cancelled",
+      "appointments.appointment-instance.uncancelled",
     ]
   })
 }
