@@ -152,6 +152,11 @@ variable "cognito_user_pool_client_name_fts" {
   default     = "fts-dev"
 }
 
+variable "cognito_user_pool_client_name_fts_v2" {
+  description = "Cognito user pool client - Functional Tests (v2, credentials rotation)"
+  default     = "fts-dev-v2"
+}
+
 variable "cognito_user_pool_client_name_mlra" {
   description = "Cognito user pool client - MLRA"
   default     = "mlra-dev"
