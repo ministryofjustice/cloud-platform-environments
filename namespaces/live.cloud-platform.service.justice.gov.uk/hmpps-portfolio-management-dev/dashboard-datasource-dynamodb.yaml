@@ -3,7 +3,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: dashboard-datasource-dynamodb
-  namespace: monitoring
+  namespace: hmpps-portfolio-management-dev
   labels:
     grafana_dashboard: ""
 data:
@@ -4061,7 +4061,7 @@ data:
       },
       "timepicker": {},
       "timezone": "browser",
-      "title": "AWS DynamoDB CloudWatch",
+      "title": "AWS DynamoDB",
       "uid": "aws-dynamodb-cloudwatch",
       "description": "AWS DynamoDB CloudWatch metrics",
       "version": 4,
