@@ -61,9 +61,12 @@ module "read_replica" {
   # If any other inputs of the RDS is passed in the source db which are different from defaults,
   # add them to the replica
 
+  # RDS configuration
+  allow_minor_version_upgrade = true
+
   # PostgreSQL specifics
   db_engine         = "postgres"
-  db_engine_version = "17.11"
+  db_engine_version = "17.12"
   rds_family        = "postgres17"
   db_instance_class = "db.t4g.micro"
   db_max_allocated_storage     = "1000"
