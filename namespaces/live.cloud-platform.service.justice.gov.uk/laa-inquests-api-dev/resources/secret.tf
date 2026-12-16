@@ -34,6 +34,26 @@ module "secrets_manager" {
       description = "API application details from Entra"
       recovery_window_in_days = 7,
       k8s_secret_name         = "entra-api-config-dev"
-    }
+    },
+    "rds-config" = {
+      description             = "Secrets related to the RDS for dev",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "rds-config-dev"
+    },
+    "provider-details-api-config" = {
+      description             = "Secrets related to the Provider Details API for dev",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "provider-details-api-config-dev"
+    },
+    "ecr-config" = {
+      description             = "Secrets related to the ECR for dev",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "ecr-config-dev"
+    },
+    "kubernetes-config" = {
+      description             = "Secrets related to the Kubernetes for dev",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "kubernetes-config-dev"
+    },
   }
 }
