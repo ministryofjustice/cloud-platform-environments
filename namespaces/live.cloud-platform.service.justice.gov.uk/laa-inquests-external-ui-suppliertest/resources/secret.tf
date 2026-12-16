@@ -27,6 +27,7 @@ module "secrets_manager" {
       recovery_window_in_days = 7,
       k8s_secret_name         = "auth-directory-url-suppliertest"
     },
+
     "api-entra-config" = {
       description = "Inquests API credentials from Entra",
       recovery_window_in_days = 7,
@@ -37,6 +38,24 @@ module "secrets_manager" {
       description             = "Express session secrets for suppliertest",
       recovery_window_in_days = 7,
       k8s_secret_name         = "session-secret-suppliertest"
-    }
+    },
+
+    "sentry-dsn" = {
+      description             = "Sentry DSN for suppliertest",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "sentry-dsn-suppliertest"
+    },
+
+    "ecr-config" = {
+      description             = "Secrets related to the ECR for suppliertest",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "ecr-config-suppliertest"
+    },
+
+    "kubernetes-config" = {
+      description             = "Secrets related to the Kubernetes for suppliertest",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "kubernetes-config-suppliertest"
+    },
   }
 }
