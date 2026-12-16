@@ -42,7 +42,8 @@ module "rds" {
   # opt_in_xsiam_logging = true
 
   deletion_protection = true
-
+  snapshot_identifier = "cloud-platform-295ef2d7472b37ff-bkp15122026"
+  
 }
 
 # To create a read replica, use the below code and update the values to specify the RDS instance

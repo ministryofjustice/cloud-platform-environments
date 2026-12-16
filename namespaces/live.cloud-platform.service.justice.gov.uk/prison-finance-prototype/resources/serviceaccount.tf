@@ -5,4 +5,6 @@ module "serviceaccount" {
   kubernetes_cluster = var.kubernetes_cluster
 
   github_repositories = [var.namespace]
+
+  serviceaccount_token_rotated_date = "15-12-2026"
 }
