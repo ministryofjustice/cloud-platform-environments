@@ -44,21 +44,6 @@ module "secrets_manager" {
       description             = "Secrets related to the Provider Details API for dev",
       recovery_window_in_days = 7,
       k8s_secret_name         = "provider-details-api-config-dev"
-    },
-    "ecr-config" = {
-      description             = "Secrets related to the ECR for dev",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "ecr-config-dev"
-    },
-    "kubernetes-config" = {
-      description             = "Secrets related to the Kubernetes for dev",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "kubernetes-config-dev"
-    },
-    "sentry-dsn" = {
-      description             = "Sentry DSN for dev",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "sentry-dsn-dev"
-    },
+    }
   }
 }
