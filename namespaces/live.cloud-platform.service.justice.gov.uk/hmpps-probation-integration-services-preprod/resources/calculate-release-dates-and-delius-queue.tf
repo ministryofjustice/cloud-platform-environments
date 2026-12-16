@@ -3,7 +3,7 @@ resource "aws_sns_topic_subscription" "calculate-release-dates-and-delius-queue-
   protocol  = "sqs"
   endpoint  = module.calculate-release-dates-and-delius-queue.sqs_arn
   filter_policy = jsonencode({
-    eventType = [] # TODO add event type filter e.g ["prison.case-note.published"]
+    eventType = ["calculate-release-dates.prisoner.changed"]
   })
 }
 
