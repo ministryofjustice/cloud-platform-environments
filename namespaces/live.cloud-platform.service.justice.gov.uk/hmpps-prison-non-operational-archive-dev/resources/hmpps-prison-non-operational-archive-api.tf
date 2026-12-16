@@ -4,7 +4,7 @@ module "hmpps_template_kotlin" {
   custom_token_rotation_date = "2026-03-20"
   github_repo                   = "hmpps-prison-non-operational-archive-api"
   application                   = "hmpps-prison-non-operational-archive-api"
-  github_team                   = "hmpps-prison-visits-booking-devs" #//TODO DO WE NEED TO SET A NEW TEAM UP FOR THIS PRODUCT/PROJECT?
+  github_team                   = "hmpps-move-and-improve"
   environment                   = var.environment # Should match environment name used in helm values file e.g. values-dev.yaml
   is_production                 = var.is_production
   reviewer_teams                = ["hmpps-prison-visits-booking-devs"]
