@@ -44,18 +44,6 @@ module "secrets_manager" {
       description             = "Sentry DSN for staging",
       recovery_window_in_days = 7,
       k8s_secret_name         = "sentry-dsn-staging"
-    },
-
-    "ecr-config" = {
-      description             = "Secrets related to the ECR for staging",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "ecr-config-staging"
-    },
-
-    "kubernetes-config" = {
-      description             = "Secrets related to the Kubernetes for staging",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "kubernetes-config-staging"
-    },
+    }
   }
 }
