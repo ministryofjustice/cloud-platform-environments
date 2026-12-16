@@ -31,8 +31,9 @@ module "secrets_manager" {
       k8s_secret_name         = "sds-config-suppliertest"
     },
     "entra-config" = {
-      description             = "API application details from Entra",
+      description = "API application details from Entra"
       recovery_window_in_days = 7,
       k8s_secret_name         = "entra-api-config-suppliertest"
     }
+  }
 }
