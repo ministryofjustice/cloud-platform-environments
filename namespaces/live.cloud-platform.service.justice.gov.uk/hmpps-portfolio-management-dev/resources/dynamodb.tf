@@ -118,7 +118,7 @@ resource "aws_iam_policy" "hmpps_dynamodb_access" {
 
 resource "kubernetes_secret" "hmpps_dynamodb_tables" {
   metadata {
-    name      = "dynamodb-tables"
+    name      = "hmpps-portfolio-management-dynamodb-tables"
     namespace = var.namespace
   }
 
@@ -132,12 +132,12 @@ resource "kubernetes_secret" "hmpps_dynamodb_tables" {
   }
 }
 
-module "shared_dynamodb_irsa" {
+module "hmpps_dynamodb_irsa" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-irsa?ref=2.1.0"
 
   eks_cluster_name     = var.eks_cluster_name
   namespace            = var.namespace
-  service_account_name = "hmpps-dynamodb"
+  service_account_name = "hmpps-portfolio-management-dynamodb"
 
   role_policy_arns = {
     dynamodb_permissions = aws_iam_policy.hmpps_dynamodb_access.arn
