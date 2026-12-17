@@ -14,8 +14,8 @@ module "hmpps_egress_controls" {
     "www.gov.uk", # required for fetching bank-holidays.json file
     "o345774.ingest.sentry.io",
     "moj-reg-dev.s3.eu-west-2.amazonaws.com", # the purposeful activity report job exports here
-    "sts.amazonaws.com", # AWS STS for IAM authentication
-    "rds.amazonaws.com", # AWS RDS
+    "sts.eu-west-2.amazonaws.com", # AWS STS for IAM authentication
+    "rds.eu-west-2.amazonaws.com", # AWS RDS
     "sqs.eu-west-2.amazonaws.com" # AWS SQS
   ]
 
