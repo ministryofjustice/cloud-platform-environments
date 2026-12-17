@@ -5,4 +5,4 @@ metadata:
   namespace: justice-redact-prod
 spec:
   hard:
-    pods: "50"
+    pods: "100"
