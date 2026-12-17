@@ -1,3 +1,48 @@
+locals {
+  security_hsts_max_age       = 31536000
+  security_referrer_policy    = "strict-origin-when-cross-origin"
+  security_permissions_policy = "camera=(), microphone=(), geolocation=()"
+}
+
+resource "aws_cloudfront_response_headers_policy" "frontend_security" {
+  provider = aws.virginia
+
+  name = "${var.namespace}-frontend-security"
+
+  security_headers_config {
+    strict_transport_security {
+      access_control_max_age_sec = local.security_hsts_max_age
+      include_subdomains         = false
+      preload                    = false
+      override                   = true
+    }
+
+    content_type_options {
+      override = true
+    }
+
+    referrer_policy {
+      referrer_policy = local.security_referrer_policy
+      override        = true
+    }
+  }
+
+  custom_headers_config {
+    items {
+      header   = "Permissions-Policy"
+      value    = local.security_permissions_policy
+      override = true
+    }
+
+    # Review browser console violations before replacing this with an enforced CSP.
+    items {
+      header   = "Content-Security-Policy-Report-Only"
+      value    = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+      override = true
+    }
+  }
+}
+
 # -----------------------------------------------------------------------------
 # CloudFront Origin Access Control (us-east-1)
 # -----------------------------------------------------------------------------
@@ -41,7 +86,6 @@ resource "aws_cloudfront_function" "frontend_routes" {
 # CloudFront Distribution (global service, defined in us-east-1)
 # -----------------------------------------------------------------------------
 # checkov:skip=CKV2_AWS_42:Custom SSL certificate optional - using CloudFront default or provided ACM certificate
-# checkov:skip=CKV2_AWS_32:Response headers policy not required - security headers handled via WAF
 # checkov:skip=CKV2_AWS_47:WAF Log4j AMR configuration not required - WAF rules managed separately
 resource "aws_cloudfront_distribution" "frontend" {
   #checkov:skip=CKV_AWS_310:Single S3 origin static frontend - origin failover not required
@@ -72,9 +116,10 @@ resource "aws_cloudfront_distribution" "frontend" {
   }
 
   default_cache_behavior {
-    allowed_methods  = ["GET", "HEAD", "OPTIONS"]
-    cached_methods   = ["GET", "HEAD"]
-    target_origin_id = "${var.environment}-s3-origin"
+    allowed_methods            = ["GET", "HEAD", "OPTIONS"]
+    cached_methods             = ["GET", "HEAD"]
+    target_origin_id           = "${var.environment}-s3-origin"
+    response_headers_policy_id = aws_cloudfront_response_headers_policy.frontend_security.id
 
     function_association {
       event_type   = "viewer-request"
@@ -97,10 +142,11 @@ resource "aws_cloudfront_distribution" "frontend" {
 
   # Cache behavior for static assets (/_next/static/) - long cache
   ordered_cache_behavior {
-    path_pattern     = "/_next/static/*"
-    allowed_methods  = ["GET", "HEAD"]
-    cached_methods   = ["GET", "HEAD"]
-    target_origin_id = "${var.environment}-s3-origin"
+    path_pattern               = "/_next/static/*"
+    allowed_methods            = ["GET", "HEAD"]
+    cached_methods             = ["GET", "HEAD"]
+    target_origin_id           = "${var.environment}-s3-origin"
+    response_headers_policy_id = aws_cloudfront_response_headers_policy.frontend_security.id
 
     forwarded_values {
       query_string = false
