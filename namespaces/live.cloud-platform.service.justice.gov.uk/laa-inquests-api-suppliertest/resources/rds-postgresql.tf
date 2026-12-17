@@ -41,9 +41,8 @@ module "rds" {
   # If you want to enable Cloudwatch logging for this postgres RDS instance, uncomment the code below:
   # opt_in_xsiam_logging = true
 
-  deletion_protection = true
+  deletion_protection = false
   snapshot_identifier = "cloud-platform-295ef2d7472b37ff-bkp15122026"
-  
 }
 
 # To create a read replica, use the below code and update the values to specify the RDS instance
