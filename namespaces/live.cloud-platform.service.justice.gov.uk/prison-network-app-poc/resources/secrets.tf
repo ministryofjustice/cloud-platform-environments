@@ -13,6 +13,11 @@ resource "random_password" "clickhouse_password" {
   special = false
 }
 
+resource "random_password" "pages_session_secret" {
+  length  = 32
+  special = false
+}
+
 resource "kubernetes_secret" "app_secrets" {
   metadata {
     name      = "pna-poc-secrets"
@@ -27,5 +32,6 @@ resource "kubernetes_secret" "app_secrets" {
 
     ARCADEDB_ROOT_PASSWORD = random_password.arcadedb_password.result
     CLICKHOUSE_PASSWORD    = random_password.clickhouse_password.result
+    PAGES_SESSION_SECRET   = random_password.pages_session_secret.result
   }
 }
