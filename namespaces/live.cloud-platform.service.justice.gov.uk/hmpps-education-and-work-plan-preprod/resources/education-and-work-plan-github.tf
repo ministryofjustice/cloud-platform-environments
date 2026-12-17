@@ -25,6 +25,7 @@ module "support-additional-needs-ui" {
   application                   = "hmpps-education-and-work-plan-ui"
   github_team                   = var.team_name
   environment                   = var.environment
+  reviewer_teams                = [var.team_name, "education-skills-and-work-live"]
   is_production                 = var.is_production
   selected_branch_patterns      = ["main"]
   application_insights_instance = var.environment
