@@ -34,6 +34,8 @@ module "rds" {
   namespace              = var.namespace
   team_name              = var.team_name
 
+  enable_irsa = true
+
   # Configure Parameter Groups
   db_parameter = [
     {
