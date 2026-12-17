@@ -49,7 +49,7 @@ variable "eks_cluster_name" {
 variable "infrastructure_support" {
   description = "Email address of the team responsible this service"
   type        = string
-  default     = "dps-hmpps@digital.justice.gov.uk"    #//TODO Is this ok or should it be the move and improve email for now?
+  default     = "moveandimprove@justice.gov.uk"
 }
 
 variable "is_production" {
