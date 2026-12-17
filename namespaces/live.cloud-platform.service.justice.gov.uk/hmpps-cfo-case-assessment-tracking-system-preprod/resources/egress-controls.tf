@@ -15,7 +15,7 @@ module "hmpps_egress_controls" {
     6379  # Elasticache - Redis
   ]
 
-  envoy_extra_allowed_hosts_exact = concat(local.migration_source_hosts, [ # source buckets for S3 migration (s3-migration.tf)
+  envoy_extra_allowed_hosts_exact = [
     "rds.eu-west-2.amazonaws.com",       # Service Pod (i.e. aws rds describe-db-instances ...)
     "elasticache.eu-west-2.amazonaws.com", # Service Pod (i.e. aws elasticache describe-cache-clusters ...)
     "api.notifications.service.gov.uk",  # GOV.UK Notify
@@ -24,7 +24,7 @@ module "hmpps_egress_controls" {
     module.s3_bucket.bucket_domain_name, # CATS document upload/download bucket
     local.prod_files_bucket_host,        # Prod files bucket (read-only, prod-files-restore-access.tf)
     "api.preprod.cfo-data-management-system.service.justice.gov.uk" # CFO Data Management System (DMS)
-  ])
+  ]
 
 }
 
