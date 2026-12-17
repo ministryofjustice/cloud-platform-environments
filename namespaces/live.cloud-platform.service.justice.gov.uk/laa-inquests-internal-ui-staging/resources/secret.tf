@@ -38,6 +38,12 @@ module "secrets_manager" {
       description             = "Express session secrets for staging",
       recovery_window_in_days = 7,
       k8s_secret_name         = "session-secret-staging"
+    },
+
+    "sentry-dsn" = {
+      description             = "Sentry DSN for staging",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "sentry-dsn-staging"
     }
   }
 }
