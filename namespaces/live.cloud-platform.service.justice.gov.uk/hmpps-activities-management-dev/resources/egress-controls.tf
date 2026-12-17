@@ -13,7 +13,10 @@ module "hmpps_egress_controls" {
   envoy_extra_allowed_hosts_exact = [
     "www.gov.uk", # required for fetching bank-holidays.json file
     "o345774.ingest.sentry.io",
-    "moj-reg-dev.s3.eu-west-2.amazonaws.com" # the purposeful activity report job exports here
+    "moj-reg-dev.s3.eu-west-2.amazonaws.com", # the purposeful activity report job exports here
+    "sts.eu-west-2.amazonaws.com", # AWS STS for IAM authentication
+    "rds.eu-west-2.amazonaws.com", # AWS RDS
+    "sqs.eu-west-2.amazonaws.com" # AWS SQS
   ]
 
   envoy_extra_allowed_hosts_suffixes = [
