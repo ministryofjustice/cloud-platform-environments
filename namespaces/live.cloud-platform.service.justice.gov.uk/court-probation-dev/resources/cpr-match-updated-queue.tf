@@ -22,6 +22,7 @@ module "cpr-match-updated-queue" {
     maxReceiveCount     = 3
   })
 
+
   business_unit          = var.business_unit
   application            = var.application
   is_production          = var.is_production
