@@ -8,6 +8,7 @@ module "ecr_credentials" {
   source    = "github.com/ministryofjustice/cloud-platform-terraform-ecr-credentials?ref=8.0.0"
   team_name = var.team_name
   repo_name = "${var.namespace}-ecr"
+  deletion_protection = false
 
   # Uncomment and provide repository names to create github actions secrets
   # containing the ECR name, AWS access key, and AWS secret key, for use in
