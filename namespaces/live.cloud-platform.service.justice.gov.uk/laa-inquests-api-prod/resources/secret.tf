@@ -39,6 +39,21 @@ module "secrets_manager" {
       description             = "Contains the slack webhook url to send notifications",
       recovery_window_in_days = 7,
       k8s_secret_name         = "laa-inquests-api-slack-webhook"
-    }
+    },
+    "rds-config" = {
+      description             = "Secrets related to the RDS for PROD",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "rds-config-prod"
+    },
+    "provider-details-api-config" = {
+      description             = "Secrets related to the Provider Details API for PROD",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "provider-details-api-config-prod"
+    },
+    "sentry-dsn" = {
+      description             = "Sentry DSN for PROD",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "sentry-dsn-prod"
+    },
   }
 }

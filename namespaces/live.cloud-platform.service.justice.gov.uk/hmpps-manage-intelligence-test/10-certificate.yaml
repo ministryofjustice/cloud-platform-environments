@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ims-ai-api-test.hmpps.service.justice.gov.uk
+  namespace: hmpps-manage-intelligence-test
+spec:
+  secretName: hmpps-ims-ai-api-cert
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  dnsNames:
+    - ims-ai-api-test.hmpps.service.justice.gov.uk

@@ -32,6 +32,12 @@ module "secrets_manager" {
       description             = "API key for the Provider Details API integration",
       recovery_window_in_days = 7,
       k8s_secret_name         = "provider-details-api-key"
+    },
+
+    "ordnance-survey-api-key" = {
+      description             = "API key for the Ordnance Survey API integration",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "ordnance-survey-api-key"
     }
   }
 }
