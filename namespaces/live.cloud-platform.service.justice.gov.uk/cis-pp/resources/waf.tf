@@ -1,3 +1,13 @@
+locals {
+  waf_block_security_headers = {
+    "Content-Security-Policy"   = "default-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+    "Strict-Transport-Security" = "max-age=${local.security_hsts_max_age}"
+    "X-Content-Type-Options"    = "nosniff"
+    "Referrer-Policy"           = local.security_referrer_policy
+    "Permissions-Policy"        = local.security_permissions_policy
+  }
+}
+
 resource "aws_wafv2_ip_set" "frontend" {
   count = length(var.waf_allowed_ips) > 0 ? 1 : 0
 
@@ -40,6 +50,14 @@ resource "aws_wafv2_web_acl" "frontend" {
         custom_response {
           response_code            = 403
           custom_response_body_key = "access_denied"
+
+          dynamic "response_header" {
+            for_each = local.waf_block_security_headers
+            content {
+              name  = response_header.key
+              value = response_header.value
+            }
+          }
         }
       }
     }
@@ -84,6 +102,14 @@ resource "aws_wafv2_web_acl" "frontend" {
           custom_response {
             response_code            = 403
             custom_response_body_key = "access_denied"
+
+            dynamic "response_header" {
+              for_each = local.waf_block_security_headers
+              content {
+                name  = response_header.key
+                value = response_header.value
+              }
+            }
           }
         }
       }
