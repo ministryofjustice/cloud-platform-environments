@@ -13,6 +13,7 @@ module "ecr" {
   # OpenID Connect configuration
   oidc_providers      = ["github"]
   github_repositories = ["integration-hub-api-gateway"]
+  # Create the GitHub environment before Terraform provisions its secrets and variables.
   github_environments = ["prod"]
 
   # Tags
