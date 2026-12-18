@@ -1,6 +1,6 @@
 # Create SQS queue
 module "hmpps_reference_data_sqs" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.2"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.3"
 
   sqs_name        = "hmpps-reference-data-sqs"
   encrypt_sqs_kms = true
