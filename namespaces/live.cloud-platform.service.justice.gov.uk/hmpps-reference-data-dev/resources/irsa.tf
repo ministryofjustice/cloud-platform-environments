@@ -7,7 +7,7 @@ module "irsa" {
 
   # IRSA configuration
   role_policy_arns = {
-    sns = module.hmpps_reference_data_dev_sns.irsa_policy_arn
+    sns = module.hmpps_reference_data_sns.irsa_policy_arn
     sqs = module.hmpps_reference_data_sqs.irsa_policy_arn
   }
 
