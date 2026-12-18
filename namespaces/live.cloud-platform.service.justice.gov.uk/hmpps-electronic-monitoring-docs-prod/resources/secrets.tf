@@ -1,14 +1,3 @@
-## Entra ID / oauth2-proxy secrets
-##
-## This creates *empty* placeholder secrets in AWS Secrets Manager,
-## synced into Kubernetes secrets in this namespace. The actual secret
-## values (client-id, client-secret, tenant-id, cookie-secret) are NOT
-## managed by Terraform/committed to git - they must be populated
-## directly into AWS Secrets Manager out-of-band by a namespace admin,
-## after this resource has been applied. See the Entra app
-## registration at ministryofjustice/staff-identity-idam-entra-infra
-## for the client-id/tenant-id, and generate a client secret via the
-## Entra admin center's "Certificates & secrets" blade.
 module "secrets_manager_multiple_secrets" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-secrets-manager?ref=3.0.7"
 
