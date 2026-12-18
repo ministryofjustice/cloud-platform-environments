@@ -17,7 +17,7 @@ variable "application" {
 variable "namespace" {
   description = "Name of the namespace these resources are part of"
   type        = string
-  default     = "em-docs-prod"
+  default     = "hmpps-electronic-monitoring-docs-prod"
 }
 
 variable "service_area" {

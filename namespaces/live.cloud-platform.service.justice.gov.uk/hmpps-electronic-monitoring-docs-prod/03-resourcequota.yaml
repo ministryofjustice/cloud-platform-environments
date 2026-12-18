@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ResourceQuota
 metadata:
   name: namespace-quota
-  namespace: em-docs-prod
+  namespace: hmpps-electronic-monitoring-docs-prod
 spec:
   hard:
     pods: "50"
