@@ -9,6 +9,32 @@ resource "aws_cloudfront_response_headers_policy" "frontend_security" {
 
   name = "${var.namespace}-frontend-security"
 
+  remove_headers_config {
+    items {
+      header = "Server"
+    }
+
+    items {
+      header = "x-amz-replication-status"
+    }
+
+    items {
+      header = "x-amz-server-side-encryption"
+    }
+
+    items {
+      header = "x-amz-server-side-encryption-aws-kms-key-id"
+    }
+
+    items {
+      header = "x-amz-server-side-encryption-bucket-key-enabled"
+    }
+
+    items {
+      header = "x-amz-version-id"
+    }
+  }
+
   security_headers_config {
     strict_transport_security {
       access_control_max_age_sec = local.security_hsts_max_age
