@@ -58,3 +58,23 @@ resource "kubernetes_secret" "sqs_secrets" {
     sqs_url = module.hmpps_reference_data_sqs.sqs_id
   }
 }
+
+# Provision a Dead Letter Queue (DLQ) to store messages that
+# repeatedly fail processing in the main SQS queue, allowing
+# investigation and reprocessing of failed messages.
+module "hmpps_reference_data_dlq" {
+  source = <source>
+
+  sqs_name                  = "hmpps-reference-data-dlq"
+  encrypt_sqs_kms           = true
+  message_retention_seconds = 1209600
+
+  # Tags
+  business_unit          = var.business_unit
+  application            = var.application
+  is_production          = var.is_production
+  team_name              = var.team_name
+  namespace              = var.namespace
+  environment_name       = var.environment
+  infrastructure_support = var.infrastructure_support
+}
