@@ -17,6 +17,10 @@ module "hmpps_legal_status_api_rds" {
 
   enable_rds_auto_start_stop = true
 
+  enable_irsa = true
+
+  vpc_security_group_ids = [data.aws_security_group.mp_dps_sg.id]
+
   # Add parameters to enable DPR team to configure replication
   db_parameter = [
     {
@@ -37,6 +41,11 @@ module "hmpps_legal_status_api_rds" {
     {
       name         = "wal_sender_timeout"
       value        = "0"
+      apply_method = "immediate"
+    },
+    {
+      name         = "max_slot_wal_keep_size"
+      value        = "40000"
       apply_method = "immediate"
     }
   ]
@@ -95,6 +104,8 @@ module "read_replica" {
   # Set to true. No backups or snapshots are created for read replica
   skip_final_snapshot        = "true"
   db_backup_retention_period = 0
+
+  vpc_security_group_ids = [data.aws_security_group.mp_dps_sg.id]
 
   db_parameter = [
     {
@@ -172,3 +183,6 @@ resource "kubernetes_config_map" "rds" {
   }
 }
 
+data "aws_security_group" "mp_dps_sg" {
+  name = var.mp_dps_sg_name
+}
