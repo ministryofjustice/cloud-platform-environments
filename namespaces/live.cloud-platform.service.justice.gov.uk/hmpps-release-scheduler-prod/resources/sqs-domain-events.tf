@@ -38,9 +38,13 @@ resource "aws_sns_topic_subscription" "domain_events_subscription" {
   endpoint  = module.domain_events_queue.sqs_arn
   filter_policy = jsonencode({
     eventType = [
+      "prisoner-offender-search.prisoner.received",
       "prisoner-offender-search.prisoner.updated",
+      "prisoner-offender-search.prisoner.released",
       "prison-offender-events.prisoner.merged",
       "prison-offender-events.prisoner.booking.moved",
+      "prison-offender-events.prisoner.sentence.changed",
+      "calculate-release-dates.prisoner.changed"
     ]
   })
 }
