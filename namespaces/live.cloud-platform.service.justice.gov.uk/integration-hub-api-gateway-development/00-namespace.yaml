@@ -3,7 +3,6 @@ kind: Namespace
 metadata:
   name: "integration-hub-api-gateway-development"
   labels:
-    cloud-platform.justice.gov.uk/namespace: "integration-hub-api-gateway-development"
     cloud-platform.justice.gov.uk/is-production: "false"
     cloud-platform.justice.gov.uk/environment-name: "development"
     pod-security.kubernetes.io/enforce: restricted
