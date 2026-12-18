@@ -26,6 +26,17 @@ resource "aws_wafv2_web_acl" "frontend" {
   name  = "${var.namespace}-frontend-waf"
   scope = "CLOUDFRONT"
 
+  data_protection_config {
+    data_protection {
+      action = "SUBSTITUTION"
+
+      field {
+        field_type = "SINGLE_HEADER"
+        field_keys = ["authorization"]
+      }
+    }
+  }
+
   # Shared response body for deliberate access-control blocks (IP allowlist,
   # geo restriction) below. These are given their own fixed 403 response so
   # the CloudFront distribution's 403 -> /index.html custom_error_response
@@ -60,6 +71,52 @@ resource "aws_wafv2_web_acl" "frontend" {
           }
         }
       }
+    }
+  }
+
+  rule {
+    name     = "RateLimitByAuthorization"
+    priority = 0
+
+    action {
+      block {
+        custom_response {
+          response_code = 429
+
+          dynamic "response_header" {
+            for_each = local.waf_block_security_headers
+            content {
+              name  = response_header.key
+              value = response_header.value
+            }
+          }
+        }
+      }
+    }
+
+    statement {
+      rate_based_statement {
+        limit                 = 60
+        evaluation_window_sec = 60
+        aggregate_key_type    = "CUSTOM_KEYS"
+
+        custom_key {
+          header {
+            name = "authorization"
+
+            text_transformation {
+              priority = 0
+              type     = "NONE"
+            }
+          }
+        }
+      }
+    }
+
+    visibility_config {
+      cloudwatch_metrics_enabled = true
+      metric_name                = "${var.namespace}-rate-limit-authorization"
+      sampled_requests_enabled   = false
     }
   }
 
