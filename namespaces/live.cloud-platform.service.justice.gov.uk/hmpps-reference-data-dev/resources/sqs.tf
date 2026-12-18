@@ -35,7 +35,7 @@ data "aws_iam_policy_document" "sqs_queue_policy" {
     condition {
       test     = "ArnEquals"
       variable = "aws:SourceArn"
-      values   = [module.hmpps_reference_data_dev_sns.topic_arn]
+      values   = [module.hmpps_reference_data_sns.topic_arn]
     }
   }
 }
