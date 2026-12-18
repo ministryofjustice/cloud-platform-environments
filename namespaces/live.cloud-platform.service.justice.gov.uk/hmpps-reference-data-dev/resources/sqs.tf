@@ -63,7 +63,7 @@ resource "kubernetes_secret" "sqs_secrets" {
 # repeatedly fail processing in the main SQS queue, allowing
 # investigation and reprocessing of failed messages.
 module "hmpps_reference_data_dlq" {
-  source = <source>
+  source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.3"
 
   sqs_name                  = "hmpps-reference-data-dlq"
   encrypt_sqs_kms           = true
