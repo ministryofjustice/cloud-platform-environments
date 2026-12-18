@@ -28,7 +28,7 @@ module "hmpps_reference_data_sns" {
 resource "aws_sns_topic_subscription" "reference_data_subscription" {
   provider = aws.london
 
-  topic_arn = module.hmpps_reference_data_dev_sns.topic_arn
+  topic_arn = module.hmpps_reference_data_sns.topic_arn
   protocol  = "sqs"
   endpoint  = module.hmpps_reference_data_sqs.sqs_arn
 
