@@ -37,7 +37,7 @@ resource "aws_cloudfront_response_headers_policy" "frontend_security" {
     # Review browser console violations before replacing this with an enforced CSP.
     items {
       header   = "Content-Security-Policy-Report-Only"
-      value    = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+      value    = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'sha256-UgYKZfHkY5QC6ruQA6xNKggdrLsbVah0YWTO2byiApg=' 'sha256-OBTN3RiyCV4Bq7dFqZ5a2pAXjnCcCYeTJMO2I/LYKeo=' 'sha256-NdL40tk3EClypKoM8hJz9hWJ9Cj7+LDAHZChLzi169s='; connect-src 'self' https://cis-pp.apps.live.cloud-platform.service.justice.gov.uk https://o345774.ingest.us.sentry.io; style-src 'self'; style-src-elem 'self' 'sha256-LIRGrE7DI57kPmRm0bzhd4saAx/pCOrzJNYZIklSVyk=' 'sha256-cJUBhQPEW+O7+PAZUHiwm1+OdkmD0bWMUq/knNQGWmk='"
       override = true
     }
   }
