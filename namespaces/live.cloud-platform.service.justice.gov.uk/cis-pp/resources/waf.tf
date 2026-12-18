@@ -79,7 +79,19 @@ resource "aws_wafv2_web_acl" "frontend" {
     priority = 0
 
     action {
-      count {}
+      block {
+        custom_response {
+          response_code = 429
+
+          dynamic "response_header" {
+            for_each = local.waf_block_security_headers
+            content {
+              name  = response_header.key
+              value = response_header.value
+            }
+          }
+        }
+      }
     }
 
     statement {
