@@ -5,7 +5,7 @@ metadata:
   namespace: hmpps-reference-data-dev
 subjects:
   - kind: Group
-    name: "github:hmpps-pds-platform-devs"
+    name: "github:hmpps-pds-platform-reference-data-devs"
     apiGroup: rbac.authorization.k8s.io
   - kind: Group
     name: "github:hmpps-sre"
