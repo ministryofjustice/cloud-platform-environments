@@ -111,9 +111,9 @@ resource "aws_sns_topic_subscription" "prisoner_from_nomis_releaseschedules_subs
   endpoint  = module.prisoner_from_nomis_releaseschedules_queue.sqs_arn
   filter_policy = jsonencode({
     eventType = [
-      "RELEASE_DETAILS-INSERTED",
-      "RELEASE_DETAILS-UPDATED",
-      "RELEASE_DETAILS-DELETED"
+      "OFFENDER_RELEASE_DETAILS-INSERTED",
+      "OFFENDER_RELEASE_DETAILS-UPDATED",
+      "OFFENDER_RELEASE_DETAILS-DELETED"
     ]
   })
 }
