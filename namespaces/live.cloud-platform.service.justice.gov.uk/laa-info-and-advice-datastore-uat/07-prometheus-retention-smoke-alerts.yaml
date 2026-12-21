@@ -15,7 +15,7 @@ spec:
             (max by (namespace, job_name) (
               kube_job_status_failed{
                 namespace="laa-info-and-advice-datastore-uat",
-                job_name=~"mem-1639-retention-retention-smoke-[0-9]+"
+                job_name=~"laa-info-and-advice-datastore-retention-smoke-[0-9]+"
               }
             ) > 0)
             and on (namespace, job_name)
@@ -23,14 +23,14 @@ spec:
               max by (namespace, job_name) (
                 kube_job_created{
                   namespace="laa-info-and-advice-datastore-uat",
-                  job_name=~"mem-1639-retention-retention-smoke-[0-9]+"
+                  job_name=~"laa-info-and-advice-datastore-retention-smoke-[0-9]+"
                 }
               )
               > on (namespace) group_left
               max by (namespace) (
                 kube_cronjob_status_last_successful_time{
                   namespace="laa-info-and-advice-datastore-uat",
-                  cronjob="mem-1639-retention-retention-smoke"
+                  cronjob="laa-info-and-advice-datastore-retention-smoke"
                 }
               )
             )
@@ -43,7 +43,7 @@ spec:
           expr: |
             time() - kube_cronjob_status_last_successful_time{
               namespace="laa-info-and-advice-datastore-uat",
-              cronjob="mem-1639-retention-retention-smoke"
+              cronjob="laa-info-and-advice-datastore-retention-smoke"
             } > 93600
           for: 5m
           labels:
@@ -56,13 +56,13 @@ spec:
             (
               time() - kube_cronjob_created{
                 namespace="laa-info-and-advice-datastore-uat",
-                cronjob="mem-1639-retention-retention-smoke"
+                cronjob="laa-info-and-advice-datastore-retention-smoke"
               } > 180000
             )
             unless on (namespace, cronjob)
             kube_cronjob_status_last_successful_time{
               namespace="laa-info-and-advice-datastore-uat",
-              cronjob="mem-1639-retention-retention-smoke"
+              cronjob="laa-info-and-advice-datastore-retention-smoke"
             }
           for: 5m
           labels:
@@ -70,23 +70,23 @@ spec:
           annotations:
             message: "UAT draft retention smoke check has never succeeded after 50 hours."
         - alert: DatastoreRetentionSmokeCronJobMissing
-          # Removing the trial release should not leave a missing-job alert behind.
+          # Alert if the canonical UAT deployment exists without the smoke CronJob.
           expr: |
             max by (namespace) (
               kube_deployment_created{
                 namespace="laa-info-and-advice-datastore-uat",
-                deployment="mem-1639-retention-laa-info-and-advice-datastore"
+                deployment="laa-info-and-advice-datastore"
               }
             )
             unless on (namespace)
             max by (namespace) (
               kube_cronjob_info{
                 namespace="laa-info-and-advice-datastore-uat",
-                cronjob="mem-1639-retention-retention-smoke"
+                cronjob="laa-info-and-advice-datastore-retention-smoke"
               }
             )
           for: 10m
           labels:
             severity: laa-info-and-advice-datastore-uat
           annotations:
-            message: "The UAT trial deployment exists, but its draft retention smoke CronJob is missing."
+            message: "The UAT deployment exists, but its draft retention smoke CronJob is missing."
