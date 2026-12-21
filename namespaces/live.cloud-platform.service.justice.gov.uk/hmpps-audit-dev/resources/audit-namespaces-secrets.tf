@@ -59,6 +59,7 @@ locals {
     "hmpps-probation-mi-ui-dev",
     "hmpps-probation-mi-ui-test",
     "hmpps-prisoner-monies-dev",
+    "hmpps-public-protection-in-prisons-dev",
     "hmpps-registers-dev",
     "hmpps-restricted-patients-dev",
     "hmpps-subject-access-request-dev",

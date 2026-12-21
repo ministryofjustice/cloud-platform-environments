@@ -166,6 +166,19 @@ resource "aws_cognito_user_pool_client" "fts" {
   generate_secret                      = true
 }
 
+# Replacement for `fts` (credentials rotation, LASB-5184); delete the original once the functional tests use this one.
+resource "aws_cognito_user_pool_client" "fts_v2" {
+  name                                 = var.cognito_user_pool_client_name_fts_v2
+  user_pool_id                         = aws_cognito_user_pool.pool.id
+  explicit_auth_flows                  = ["ALLOW_REFRESH_TOKEN_AUTH"]
+  allowed_oauth_flows                  = ["client_credentials"]
+  allowed_oauth_flows_user_pool_client = true
+  allowed_oauth_scopes                 = aws_cognito_resource_server.resource.scope_identifiers
+  prevent_user_existence_errors        = "ENABLED"
+  supported_identity_providers         = ["COGNITO"]
+  generate_secret                      = true
+}
+
 resource "aws_cognito_user_pool_client" "mlra" {
   name                                 = var.cognito_user_pool_client_name_mlra
   user_pool_id                         = aws_cognito_user_pool.pool.id
@@ -239,6 +252,8 @@ resource "kubernetes_secret" "aws_cognito_user_pool_client" {
     cccd_secret = aws_cognito_user_pool_client.cccd.client_secret
     fts_id     = aws_cognito_user_pool_client.fts.id
     fts_secret = aws_cognito_user_pool_client.fts.client_secret
+    fts_v2_id     = aws_cognito_user_pool_client.fts_v2.id
+    fts_v2_secret = aws_cognito_user_pool_client.fts_v2.client_secret
     mlra_id     = aws_cognito_user_pool_client.mlra.id
     mlra_secret = aws_cognito_user_pool_client.mlra.client_secret
     cas_id     = aws_cognito_user_pool_client.cas.id

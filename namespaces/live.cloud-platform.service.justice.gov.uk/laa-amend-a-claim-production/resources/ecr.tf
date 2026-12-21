@@ -15,6 +15,77 @@ module "ecr" {
   github_repositories = ["laa-amend-a-claim"]
   github_environments = ["production"]
 
+  # Lifecycle policies
+  lifecycle_policy = <<EOF
+    {
+      "rules": [
+        {
+          "rulePriority": 1,
+          "description": "Keep the currently deployed production image",
+          "selection": {
+            "tagStatus": "tagged",
+            "tagPatternList": ["prod-laa-amend-a-claim"],
+            "countType": "imageCountMoreThan",
+            "countNumber": 1
+          },
+          "action": {
+            "type": "expire"
+          }
+        },
+        {
+          "rulePriority": 2,
+          "description": "Keep the currently deployed staging image",
+          "selection": {
+            "tagStatus": "tagged",
+            "tagPatternList": ["stg-laa-amend-a-claim"],
+            "countType": "imageCountMoreThan",
+            "countNumber": 1
+          },
+          "action": {
+            "type": "expire"
+          }
+        },
+        {
+          "rulePriority": 3,
+          "description": "Keep the currently deployed UAT image",
+          "selection": {
+            "tagStatus": "tagged",
+            "tagPatternList": ["uat-laa-amend-a-claim"],
+            "countType": "imageCountMoreThan",
+            "countNumber": 1
+          },
+          "action": {
+            "type": "expire"
+          }
+        },
+        {
+          "rulePriority": 4,
+          "description": "Keep the newest 25 release images for rollbacks",
+          "selection": {
+            "tagStatus": "tagged",
+            "tagPatternList": ["release-*"],
+            "countType": "imageCountMoreThan",
+            "countNumber": 25
+          },
+          "action": {
+            "type": "expire"
+          }
+        },
+        {
+          "rulePriority": 5,
+          "description": "Keep the newest 100 images",
+          "selection": {
+            "tagStatus": "any",
+            "countType": "imageCountMoreThan",
+            "countNumber": 100
+          },
+          "action": {
+            "type": "expire"
+          }
+        }
+      ]
+    }
+    EOF
 
   # Tags
   business_unit          = var.business_unit

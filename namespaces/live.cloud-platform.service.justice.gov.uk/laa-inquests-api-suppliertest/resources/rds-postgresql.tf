@@ -42,7 +42,6 @@ module "rds" {
   # opt_in_xsiam_logging = true
 
   deletion_protection = true
-
 }
 
 # To create a read replica, use the below code and update the values to specify the RDS instance

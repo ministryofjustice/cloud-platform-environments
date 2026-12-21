@@ -34,6 +34,21 @@ module "secrets_manager" {
       description = "API application details from Entra"
       recovery_window_in_days = 7,
       k8s_secret_name         = "entra-api-config-suppliertest"
+    },
+    "rds-config" = {
+      description             = "Secrets related to the RDS for suppliertest",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "rds-config-suppliertest"
+    },
+    "provider-details-api-config" = {
+      description             = "Secrets related to the Provider Details API for suppliertest",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "provider-details-api-config-suppliertest"
+    },
+    "sentry-dsn" = {
+      description             = "Sentry DSN for suppliertest",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "sentry-dsn-suppliertest"
     }
   }
 }
