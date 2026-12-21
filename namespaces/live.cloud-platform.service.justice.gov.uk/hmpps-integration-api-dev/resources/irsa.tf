@@ -34,6 +34,7 @@ module "irsa" {
       integration_api_domain_events_dead_letter_queue = module.integration_api_domain_events_dead_letter_queue.irsa_policy_arn,
       event_topic = module.hmpps-integration-events.irsa_policy_arn,
       event_queues = aws_iam_policy.integration_events_sqs.arn,
+      legacy_event_db = aws_iam_policy.legacy_event_db_policy.arn,
     }
   )
   # Tags
