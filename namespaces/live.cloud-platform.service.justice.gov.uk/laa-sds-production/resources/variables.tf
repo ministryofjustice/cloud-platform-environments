@@ -144,7 +144,7 @@ variable "serviceaccount_rules" {
 # do not add environment prefix this will automatically be added when creating bucket
 variable "bucket_names" {
   type = list(string)
-  default = ["laa-sds-internal", "laa-sds-inquests", "laa-sds-cis"]
+  default = ["laa-sds-internal", "laa-sds-inquests", "laa-sds-cis", "laa-sds-data-claims-certificated-api"]
 }
 
 variable "service_area" {
