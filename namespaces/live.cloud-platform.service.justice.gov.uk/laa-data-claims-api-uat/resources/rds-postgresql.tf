@@ -100,7 +100,22 @@ module "read_replica" {
   #     apply_method = "immediate"
   #   }
   # ]
+
+    db_parameter = [
+    {
+      name         = "rds.logical_replication"
+      value        = "1"
+      apply_method = "pending-reboot"
+    },
+    {
+      name         = "sync_replication_slots"
+      value        = "1"
+      apply_method = "immediate"
+    }
+  ]  
 }
+
+
 
 resource "kubernetes_secret" "rds" {
   metadata {

@@ -14,8 +14,8 @@ module "dps_rds" {
   allow_major_version_upgrade = false
   prepare_for_major_upgrade   = false
   db_instance_class           = "db.t4g.small"
-  db_engine_version           = "15.19"
-  rds_family                  = "postgres15"
+  db_engine_version           = "18.6"
+  rds_family                  = "postgres18"
   db_password_rotated_date    = "23-09-2024"
 
   providers = {

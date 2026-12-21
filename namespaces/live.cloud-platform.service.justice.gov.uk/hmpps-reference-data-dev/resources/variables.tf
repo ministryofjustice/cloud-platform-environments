@@ -77,3 +77,8 @@ variable "github_token" {
   description = "Required by the GitHub Terraform provider"
   default     = ""
 }
+
+variable "eks_cluster_name" {
+  description = "Name of the AWS EKS cluster used for IRSA"
+  type        = string
+}

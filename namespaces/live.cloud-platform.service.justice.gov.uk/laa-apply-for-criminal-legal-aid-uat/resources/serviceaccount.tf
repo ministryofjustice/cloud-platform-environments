@@ -6,6 +6,10 @@ module "serviceaccount" {
 
   github_repositories = [var.repo_name]
 
+  # Creates the KUBE_UAT_* secrets in this GitHub environment instead of at
+  # repository level, so only jobs approved for the environment can read them.
+  github_environments = ["review-uat"]
+
   github_actions_secret_kube_cert      = var.github_actions_secret_kube_cert
   github_actions_secret_kube_token     = var.github_actions_secret_kube_token
   github_actions_secret_kube_cluster   = var.github_actions_secret_kube_cluster

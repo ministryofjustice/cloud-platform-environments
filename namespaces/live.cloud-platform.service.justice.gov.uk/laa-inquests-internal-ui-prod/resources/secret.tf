@@ -38,12 +38,18 @@ module "secrets_manager" {
       description             = "Express session secrets for prod",
       recovery_window_in_days = 7,
       k8s_secret_name         = "session-secret-prod"
-    }
+    },
 
     "slack-webhook" = {
       description             = "Contains the slack webhook url to send notifications",
       recovery_window_in_days = 7,
       k8s_secret_name         = "laa-inquests-internal-ui-slack-webhook"
+    },
+
+    "sentry-dsn" = {
+      description             = "Sentry DSN for prod",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "sentry-dsn-prod"
     }
   }
 }
