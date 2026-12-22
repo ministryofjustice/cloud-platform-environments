@@ -1,5 +1,5 @@
 module "support-additional-needs-api" {
-  source                        = "github.com/ministryofjustice/cloud-platform-terraform-hmpps-template?ref=1.2.1"
+  source                        = "github.com/ministryofjustice/cloud-platform-terraform-hmpps-template?ref=1.3.0"
   force_rotate_token = true
   custom_token_rotation_date = "2026-03-20"
   github_repo                   = "hmpps-support-additional-needs-api"
@@ -7,17 +7,18 @@ module "support-additional-needs-api" {
   github_team                   = var.team_name
   environment                   = var.environment
   is_production                 = var.is_production
-  selected_branch_patterns      = ["main"]
+  selected_branch_patterns      = ["main", "feature/*"]
   application_insights_instance = var.environment
   source_template_repo          = "hmpps-template-kotlin"
   github_token                  = var.github_token
   namespace                     = var.namespace
   kubernetes_cluster            = var.kubernetes_cluster
   github_owner                  = var.github_owner
+  enable_ecr                    = true
 }
 
 module "support-additional-needs-ui" {
-  source                        = "github.com/ministryofjustice/cloud-platform-terraform-hmpps-template?ref=1.2.1"
+  source                        = "github.com/ministryofjustice/cloud-platform-terraform-hmpps-template?ref=1.3.0"
   force_rotate_token = true
   custom_token_rotation_date = "2026-03-20"
   github_repo                   = "hmpps-support-additional-needs-ui"
