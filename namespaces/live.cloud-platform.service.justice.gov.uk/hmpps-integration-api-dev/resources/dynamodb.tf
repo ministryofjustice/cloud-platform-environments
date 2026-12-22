@@ -8,9 +8,8 @@ module "dynamodb-legacy-events" {
   infrastructure_support = var.infrastructure_support
   is_production          = var.is_production
   namespace              = var.namespace
-  hash_key          = "pk"
-  enable_encryption = "true"
-  enable_autoscaler = "true"
+  hash_key               = "pk"
+  ttl_attribute          = "ttl"
 
   attributes = [
     {
