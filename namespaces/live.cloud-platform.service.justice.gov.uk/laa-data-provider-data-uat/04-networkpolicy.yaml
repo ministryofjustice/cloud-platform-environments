@@ -69,6 +69,23 @@ spec:
           - 18.168.172.238/32  # Slack API
           - 18.169.61.189/32   # Slack API
           - 18.169.120.191/32  # Slack API
+          # `nslookup hooks.slack.com`
+          - 13.226.144.42/32   # Slack webhooks
+          - 13.226.144.57/32   # Slack webhooks
+          - 13.226.144.80/32   # Slack webhooks
+          - 13.226.144.118/32  # Slack webhooks
+          - 18.245.187.20/32   # Slack webhooks
+          - 18.245.187.47/32   # Slack webhooks
+          - 18.245.187.70/32   # Slack webhooks
+          - 18.245.187.129/32  # Slack webhooks
+          - 52.84.118.37/32    # Slack webhooks
+          - 52.84.118.40/32    # Slack webhooks
+          - 52.84.118.60/32    # Slack webhooks
+          - 52.84.118.118/32   # Slack webhooks
+          - 99.86.91.8/32      # Slack webhooks
+          - 99.86.91.96/32     # Slack webhooks
+          - 99.86.91.121/32    # Slack webhooks
+          - 99.86.91.123/32    # Slack webhooks
           # https://sentry.io/changelog/ingestion-ip-addresses-are-changing/
           - 34.120.195.249/32  # Sentry ingestion API (old old-us)
           - 34.120.62.213/32   # Sentry ingestion API (old-eu)
