@@ -40,7 +40,7 @@ module "dynamodb-legacy-events" {
       range_key       = "last_updated"
       non_key_attributes = ["pk"]
       projection_type = "ALL"
-    },
+    }
   ]
 }
 
