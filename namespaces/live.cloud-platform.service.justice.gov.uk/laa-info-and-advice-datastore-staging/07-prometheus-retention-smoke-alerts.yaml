@@ -1,0 +1,92 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: datastore-retention-smoke-alerts
+  namespace: laa-info-and-advice-datastore-staging
+  labels:
+    role: alert-rules
+spec:
+  groups:
+    - name: datastore-retention-smoke
+      rules:
+        - alert: DatastoreRetentionSmokeJobFailed
+          # The bootstrap intentionally fails; alert on failures after the last success.
+          expr: |
+            (max by (namespace, job_name) (
+              kube_job_status_failed{
+                namespace="laa-info-and-advice-datastore-staging",
+                job_name=~"laa-info-and-advice-datastore-retention-smoke-[0-9]+"
+              }
+            ) > 0)
+            and on (namespace, job_name)
+            (
+              max by (namespace, job_name) (
+                kube_job_created{
+                  namespace="laa-info-and-advice-datastore-staging",
+                  job_name=~"laa-info-and-advice-datastore-retention-smoke-[0-9]+"
+                }
+              )
+              > on (namespace) group_left
+              max by (namespace) (
+                kube_cronjob_status_last_successful_time{
+                  namespace="laa-info-and-advice-datastore-staging",
+                  cronjob="laa-info-and-advice-datastore-retention-smoke"
+                }
+              )
+            )
+          for: 5m
+          labels:
+            severity: laa-info-and-advice-datastore-staging
+          annotations:
+            message: "Staging draft retention smoke job {{ $labels.job_name }} failed."
+        - alert: DatastoreRetentionSmokeOverdue
+          expr: |
+            time() - kube_cronjob_status_last_successful_time{
+              namespace="laa-info-and-advice-datastore-staging",
+              cronjob="laa-info-and-advice-datastore-retention-smoke"
+            } > 93600
+          for: 5m
+          labels:
+            severity: laa-info-and-advice-datastore-staging
+          annotations:
+            message: "Staging draft retention smoke check has not succeeded for over 26 hours."
+        - alert: DatastoreRetentionSmokeNoSuccess
+          # Allow the initial seed and the following day's first check.
+          expr: |
+            (
+              time() - kube_cronjob_created{
+                namespace="laa-info-and-advice-datastore-staging",
+                cronjob="laa-info-and-advice-datastore-retention-smoke"
+              } > 180000
+            )
+            unless on (namespace, cronjob)
+            kube_cronjob_status_last_successful_time{
+              namespace="laa-info-and-advice-datastore-staging",
+              cronjob="laa-info-and-advice-datastore-retention-smoke"
+            }
+          for: 5m
+          labels:
+            severity: laa-info-and-advice-datastore-staging
+          annotations:
+            message: "Staging draft retention smoke check has never succeeded after 50 hours."
+        - alert: DatastoreRetentionSmokeCronJobMissing
+          # Alert if the canonical staging deployment exists without the smoke CronJob.
+          expr: |
+            max by (namespace) (
+              kube_deployment_created{
+                namespace="laa-info-and-advice-datastore-staging",
+                deployment="laa-info-and-advice-datastore"
+              }
+            )
+            unless on (namespace)
+            max by (namespace) (
+              kube_cronjob_info{
+                namespace="laa-info-and-advice-datastore-staging",
+                cronjob="laa-info-and-advice-datastore-retention-smoke"
+              }
+            )
+          for: 10m
+          labels:
+            severity: laa-info-and-advice-datastore-staging
+          annotations:
+            message: "The staging deployment exists, but its draft retention smoke CronJob is missing."
