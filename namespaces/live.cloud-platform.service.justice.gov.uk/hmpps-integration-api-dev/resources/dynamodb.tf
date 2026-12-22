@@ -31,12 +31,14 @@ module "dynamodb-legacy-events" {
     {
       name            = "offender_event_prison_id_index"
       hash_key        = "prison_id"
+      non_key_attributes = ["prison_id", "last_updated"]
       projection_type = "ALL"
     },
     {
       name            = "offender_event_last_updated_index"
       hash_key        = "prison_id"
       range_key       = "last_updated"
+      non_key_attributes = ["pk"]
       projection_type = "ALL"
     },
   ]
