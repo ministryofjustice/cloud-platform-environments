@@ -18,25 +18,15 @@ resource "aws_acm_certificate" "documents" {
   }
 }
 
-# Blocks until the DNS validation CNAME (see output below) exists in the zone for the domain
+# Waits for the validation records in route53.tf, which only resolve once the zone is delegated
 resource "aws_acm_certificate_validation" "documents" {
-  provider        = aws.us_east_1
-  certificate_arn = aws_acm_certificate.documents.arn
-}
-
-output "documents_acm_validation_records" {
-  description = "DNS records to create to validate the certificate"
-  value = [
-    for o in aws_acm_certificate.documents.domain_validation_options : {
-      name  = o.resource_record_name
-      type  = o.resource_record_type
-      value = o.resource_record_value
-    }
-  ]
+  provider                = aws.us_east_1
+  certificate_arn         = aws_acm_certificate.documents.arn
+  validation_record_fqdns = [for r in aws_route53_record.documents_cert_validation : r.fqdn]
 }
 
 module "documents_cloudfront" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-cloudfront?ref=1.2.0"
+  source = "github.com/ministryofjustice/cloud-platform-terraform-cloudfront?ref=1.6.0"
 
   bucket_id          = module.hmpps_knowledge_base_s3_data_store.bucket_name
   bucket_domain_name = module.hmpps_knowledge_base_s3_data_store.bucket_domain_name
@@ -74,10 +64,4 @@ resource "kubernetes_secret" "documents_cloudfront_signing" {
     key_pair_id = jsondecode(module.documents_cloudfront.cloudfront_public_keys)[0].id
     private_key = tls_private_key.documents_signing.private_key_pem
   }
-}
-
-# Point the custom domain at the distribution (needs the DNS zone owner)
-output "documents_cloudfront_domain_name" {
-  description = "Create a CNAME from the custom domain to this value"
-  value       = module.documents_cloudfront.cloudfront_url
 }
