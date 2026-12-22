@@ -53,14 +53,16 @@ spec:
 
     # ============================================
     # ZERO QUERIES PROCESSED (PROD ONLY)
+    # Disabled to avoid false-positive alerts during
+    # overnight, weekend and other periods of inactivity.
     # ============================================
-    - alert: DPR-Prod-DatahubNoQueriesProcessed
-      expr: |
-        sum(rate(queries_total{namespace="hmpps-datahub-query-metrics-prod"}[1h])) == 0
-      for: 30m
-      labels:
-        severity: dpr-backend-alerts-prod
-      annotations:
-        message: "[PROD] hmpps-datahub-query-metrics has processed zero queries in the last hour. The service may be down, disconnected from Redshift/Athena, or the scraper has stopped."
-        runbook_url: "https://github.com/ministryofjustice/hmpps-datahub-query-metrics"
-        dashboard_url: "https://grafana.live.cloud-platform.service.justice.gov.uk/d/datahub-report-system-performance/datahub-report-system-performance?orgId=1"
+    # - alert: DPR-Prod-DatahubNoQueriesProcessed
+    #   expr: |
+    #     sum(rate(queries_total{namespace="hmpps-datahub-query-metrics-prod"}[1h])) == 0
+    #   for: 30m
+    #   labels:
+    #     severity: dpr-backend-alerts-prod
+    #   annotations:
+    #     message: "[PROD] hmpps-datahub-query-metrics has processed zero queries in the last hour. The service may be down, disconnected from Redshift/Athena, or the scraper has stopped."
+    #     runbook_url: "https://github.com/ministryofjustice/hmpps-datahub-query-metrics"
+    #     dashboard_url: "https://grafana.live.cloud-platform.service.justice.gov.uk/d/datahub-report-system-performance/datahub-report-system-performance?orgId=1"
