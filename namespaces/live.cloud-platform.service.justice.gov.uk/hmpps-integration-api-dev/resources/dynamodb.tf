@@ -40,10 +40,6 @@ module "dynamodb-legacy-events" {
       projection_type = "ALL"
     },
   ]
-
-  providers = {
-    aws = aws.london
-  }
 }
 
 resource "kubernetes_secret" "dynamodb_legacy_event_output" {
