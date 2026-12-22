@@ -54,3 +54,50 @@ spec:
             message: '[PROD] More than 10% of requests return non-gateway server errors.'
             runbook_url: https://github.com/ministryofjustice/sop-derived-organogram/blob/main/deployments/templates/prometheus-rules.yml
             dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/orgchartusg1/moj-org-chart-usage?orgId=1&var-namespace=sop-derived-organogram-prod
+
+    # Daily staff-data load (CronJobs ingest-athena 06:00 UTC, entra-job-title-sync 06:30 UTC).
+    # First-response steps and the reasoning behind each threshold are in the runbook_url file.
+    - name: moj-org-chart-data-load
+      rules:
+        - alert: MojOrgChartDataStale
+          expr: |-
+            time() - max(moj_org_chart_latest_snapshot_timestamp_seconds{namespace="sop-derived-organogram-prod", kind="loaded"}) > 48 * 3600
+              or
+            absent(moj_org_chart_latest_snapshot_timestamp_seconds{namespace="sop-derived-organogram-prod", kind="loaded"})
+          for: 1h
+          labels: {severity: sop-derived-organogram-prod, environment: prod}
+          annotations:
+            message: '[PROD] MoJ Org Chart users are seeing out-of-date staff data: nothing new has loaded for {{ if gt $value 1.0 }}{{ $value | humanizeDuration }}{{ else }}an unknown time (the freshness metric is missing){{ end }}. The daily ingest-athena load is failing, being skipped, or not running.'
+            runbook_url: https://github.com/ministryofjustice/sop-derived-organogram/blob/main/deployments/templates/prometheus-rules.yml
+            dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/orgchartusg1/moj-org-chart-usage?orgId=1&var-namespace=sop-derived-organogram-prod
+
+        - alert: MojOrgChartScheduledJobFailed
+          expr: |-
+            max by (job_name) (kube_job_status_failed{namespace="sop-derived-organogram-prod", job_name=~"(ingest-athena|entra-job-title-sync)-[0-9]+"}) > 0
+              and on (job_name)
+            max by (job_name) (time() - kube_job_status_start_time{namespace="sop-derived-organogram-prod", job_name=~"(ingest-athena|entra-job-title-sync)-[0-9]+"}) < 26 * 3600
+          for: 5m
+          labels: {severity: sop-derived-organogram-prod, environment: prod}
+          annotations:
+            message: '[PROD] Scheduled job {{ $labels.job_name }} failed or was killed at its time limit. {{ if match "^ingest-athena" $labels.job_name }}No new staff data was loaded today; users still see the previous load.{{ else }}Entra job titles were not refreshed today.{{ end }}'
+            runbook_url: https://github.com/ministryofjustice/sop-derived-organogram/blob/main/deployments/templates/prometheus-rules.yml
+            dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/orgchartusg1/moj-org-chart-usage?orgId=1&var-namespace=sop-derived-organogram-prod
+
+        - alert: MojOrgChartScheduledJobNotRunning
+          expr: |-
+            time() - max by (cronjob) (kube_cronjob_status_last_successful_time{namespace="sop-derived-organogram-prod", cronjob=~"ingest-athena|entra-job-title-sync"}) > 26 * 3600
+              unless on (cronjob)
+            max by (cronjob) (
+              label_replace(
+                max by (job_name) (kube_job_status_failed{namespace="sop-derived-organogram-prod", job_name=~"(ingest-athena|entra-job-title-sync)-[0-9]+"}) > 0
+                  and on (job_name)
+                max by (job_name) (time() - kube_job_status_start_time{namespace="sop-derived-organogram-prod", job_name=~"(ingest-athena|entra-job-title-sync)-[0-9]+"}) < 26 * 3600,
+                "cronjob", "$1", "job_name", "(.+)-[0-9]+"
+              )
+            )
+          for: 30m
+          labels: {severity: sop-derived-organogram-prod, environment: prod}
+          annotations:
+            message: '[PROD] Scheduled job {{ $labels.cronjob }} has not completed for {{ $value | humanizeDuration }} and has no recent failed run, so it is not being started. Check whether the CronJob is suspended or missing its start window.'
+            runbook_url: https://github.com/ministryofjustice/sop-derived-organogram/blob/main/deployments/templates/prometheus-rules.yml
+            dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/orgchartusg1/moj-org-chart-usage?orgId=1&var-namespace=sop-derived-organogram-prod
