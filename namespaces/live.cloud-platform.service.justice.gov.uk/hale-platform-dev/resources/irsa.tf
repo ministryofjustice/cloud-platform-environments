@@ -18,6 +18,7 @@ module "irsa" {
     ecr2                   = module.ecr_feed_parser.irsa_policy_arn
     rds                    = module.rds.irsa_policy_arn
     cloudfront             = aws_iam_policy.cloudfront_access_policy.arn
+    s3_version_protection  = aws_iam_policy.s3_version_protection.arn
   }
 
   # Tags
@@ -115,3 +116,46 @@ resource "aws_iam_policy" "cloudfront_access_policy" {
   }
 }
 
+# Protects the bucket's object versions. The S3 module's IRSA policy allows
+# s3:DeleteObjectVersion; the explicit Deny overrides it so this service account
+# can't permanently delete versions (only the bucket's lifecycle rule removes
+# them). Also allows reading the versioning and lifecycle settings, so tools
+# such as WORM can check versioning is on before restoring old versions.
+data "aws_iam_policy_document" "s3_version_protection" {
+  statement {
+    sid    = "DenyPermanentDeletionOfObjectVersions"
+    effect = "Deny"
+    actions = [
+      "s3:DeleteObjectVersion"
+    ]
+    resources = [
+      "${module.s3_bucket.bucket_arn}/*"
+    ]
+  }
+
+  statement {
+    sid    = "ReadVersioningAndLifecycle"
+    effect = "Allow"
+    actions = [
+      "s3:GetBucketVersioning",
+      "s3:GetLifecycleConfiguration"
+    ]
+    resources = [
+      module.s3_bucket.bucket_arn
+    ]
+  }
+}
+
+resource "aws_iam_policy" "s3_version_protection" {
+  name   = "hale-platform-dev-s3-version-protection-policy"
+  policy = data.aws_iam_policy_document.s3_version_protection.json
+
+  tags = {
+    business_unit          = var.business_unit
+    application            = var.application
+    is_production          = var.is_production
+    team_name              = var.team_name
+    environment_name       = var.environment
+    infrastructure_support = var.infrastructure_support
+  }
+}
