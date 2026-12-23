@@ -16,24 +16,6 @@ module "secrets_manager" {
       k8s_secret_name         = "entra-config-dev"
     },
 
-    "auth-client-id" = {
-      description             = "Auth client ID from Entra for dev",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "auth-client-id-dev"
-    },
-
-    "auth-client-secret" = {
-      description             = "Auth client secret from Entra for dev",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "auth-client-secret-dev"
-    },
-
-    "auth-directory-url" = {
-      description             = "Auth directory URL from Entra for dev",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "auth-directory-url-dev"
-    },
-
     "api-entra-config" = {
       description = "Inquests API credentials from Entra for dev",
       recovery_window_in_days = 7,
