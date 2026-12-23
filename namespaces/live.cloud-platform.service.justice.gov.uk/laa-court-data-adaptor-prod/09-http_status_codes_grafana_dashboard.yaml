@@ -345,8 +345,8 @@ data:
             "allValue": null,
             "current": {
               "selected": true,
-              "text": "laa-court-data-adaptor-stage",
-              "value": "laa-court-data-adaptor-stage"
+              "text": "laa-court-data-adaptor-prod",
+              "value": "laa-court-data-adaptor-prod"
             },
             "hide": 0,
             "includeAll": false,
@@ -355,9 +355,14 @@ data:
             "name": "namespace",
             "options": [
               {
-                "selected": true,
-                "text": "laa-court-data-adaptor-stage",
-                "value": "laa-court-data-adaptor-stage"
+                "selected": false,
+                "text": "laa-court-data-adaptor-dev",
+                "value": "laa-court-data-adaptor-dev"
+              },
+              {
+                "selected": false,
+                "text": "laa-court-data-adaptor-test",
+                "value": "laa-court-data-adaptor-test"
               },
               {
                 "selected": false,
@@ -365,12 +370,12 @@ data:
                 "value": "laa-court-data-adaptor-uat"
               },
               {
-                "selected": false,
+                "selected": true,
                 "text": "laa-court-data-adaptor-prod",
                 "value": "laa-court-data-adaptor-prod"
               }
             ],
-            "query": "laa-court-data-adaptor-stage,  laa-court-data-adaptor-uat,  laa-court-data-adaptor-prod",
+            "query": "laa-court-data-adaptor-dev, laa-court-data-adaptor-test, laa-court-data-adaptor-uat, laa-court-data-adaptor-prod",
             "skipUrlSync": false,
             "type": "custom"
           },
