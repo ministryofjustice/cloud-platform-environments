@@ -1,4 +1,4 @@
-resource "aws_route53_zone" "em_docs_route53_zone" {
+resource "aws_route53_zone" "electronic_monitoring_docs_route53_zone" {
   name = var.domain
 
   tags = {
@@ -13,14 +13,14 @@ resource "aws_route53_zone" "em_docs_route53_zone" {
   }
 }
 
-resource "kubernetes_secret" "em_docs_route53_zone_sec" {
+resource "kubernetes_secret" "electronic_monitoring_docs_route53_zone_sec" {
   metadata {
-    name      = "em-docs-route53-zone-output"
+    name      = "electronic-monitoring-docs-route53-zone-output"
     namespace = var.namespace
   }
 
   data = {
-    zone_id     = aws_route53_zone.em_docs_route53_zone.zone_id
-    nameservers = join("\n", aws_route53_zone.em_docs_route53_zone.name_servers)
+    zone_id     = aws_route53_zone.electronic_monitoring_docs_route53_zone.zone_id
+    nameservers = join("\n", aws_route53_zone.electronic_monitoring_docs_route53_zone.name_servers)
   }
 }
