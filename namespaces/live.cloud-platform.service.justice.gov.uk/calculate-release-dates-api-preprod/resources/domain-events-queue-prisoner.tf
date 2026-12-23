@@ -111,6 +111,8 @@ resource "aws_sns_topic_subscription" "calculate_release_dates_prisoner_subscrip
     eventType = [
       "prison-offender-events.prisoner.booking.moved",
       "prison-offender-events.prisoner.merged",
+      "sentence.updated",
+      "sentence.deleted"
     ]
   })
 }
