@@ -16,24 +16,6 @@ module "secrets_manager" {
       k8s_secret_name         = "entra-config-staging"
     },
 
-    "auth-client-id" = {
-      description             = "Auth client ID from Entra for staging",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "auth-client-id-staging"
-    },
-
-    "auth-client-secret" = {
-      description             = "Auth client secret from Entra for staging",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "auth-client-secret-staging"
-    },
-
-    "auth-directory-url" = {
-      description             = "Auth directory URL from Entra for staging",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "auth-directory-url-staging"
-    },
-
     "api-entra-config" = {
       description = "Inquests API credentials from Entra for staging",
       recovery_window_in_days = 7,
