@@ -10,6 +10,11 @@ module "secrets_manager" {
   eks_cluster_name       = var.eks_cluster_name
 
   secrets = {
+    "gov-notify-config" = {
+      description             = "Secrets related to Gov Notify for suppliertest",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "entra-config-suppliertest"
+    },
     "gov-notify-api-key" = {
       description             = "GovNotify API key for suppliertest",
       recovery_window_in_days = 7,
@@ -26,12 +31,12 @@ module "secrets_manager" {
       k8s_secret_name         = "gov-notify-callback-bearer-token-suppliertest"
     },
     "sds-config" = {
-      description             = "Secrets related to Secure Document Storage",
+      description             = "Secrets related to Secure Document Storage for suppliertest",
       recovery_window_in_days = 7,
       k8s_secret_name         = "sds-config-suppliertest"
     },
     "entra-config" = {
-      description = "API application details from Entra"
+      description = "API application details from Entra for suppliertest"
       recovery_window_in_days = 7,
       k8s_secret_name         = "entra-api-config-suppliertest"
     },
