@@ -53,13 +53,15 @@ resource "aws_sns_topic_subscription" "hmpps_manage_and_deliver_domain_events_su
   endpoint  = module.hmpps_mandd_events_queue.sqs_arn
   filter_policy = jsonencode({
     eventType = [
+      "accredited-programmes-manage-and-deliver.referral.details-updated",
+      "accredited-programmes-manage-and-deliver.facilitator.names-updated",
       "interventions.community-referral.created",
       "interventions.community-referral.imported",
+      "probation-case.licence-condition.created",
       "probation-case.merge.completed",
-      "probation-case.unmerge.completed",
-      "accredited-programmes-manage-and-deliver.referral.details-updated",
+      "probation-case.requirement.created",
       "probation-case.sentence.deleted",
-      "accredited-programmes-manage-and-deliver.facilitator.names-updated"
+      "probation-case.unmerge.completed"
     ]
   })
 }
