@@ -33,6 +33,8 @@ module "dynamodb-legacy-events" {
       range_key        = "prison_id"
       non_key_attributes = ["pk","last_updated"]
       projection_type = "ALL"
+      read_capacity   = 5
+      write_capacity  = 5
     },
     {
       name            = "offender_event_last_updated_index"
@@ -40,6 +42,8 @@ module "dynamodb-legacy-events" {
       range_key       = "last_updated"
       non_key_attributes = ["pk"]
       projection_type = "ALL"
+      read_capacity   = 5
+      write_capacity  = 5
     }
   ]
 }
