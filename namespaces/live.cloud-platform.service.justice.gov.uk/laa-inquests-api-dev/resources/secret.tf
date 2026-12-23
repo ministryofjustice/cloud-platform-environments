@@ -15,20 +15,10 @@ module "secrets_manager" {
       recovery_window_in_days = 7,
       k8s_secret_name         = "entra-config-dev"
     },
-    "gov-notify-api-key" = {
-      description             = "GovNotify API key for dev",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "gov-notify-api-key-dev"
-    },
     "gov-notify-template-ids" = {
       description             = "GovNotify email template IDs for dev",
       recovery_window_in_days = 7,
       k8s_secret_name         = "gov-notify-template-ids-dev"
-    },
-    "gov-notify-callback-bearer-token" = {
-      description             = "GovNotify callback bearer token for dev",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "gov-notify-callback-bearer-token-dev"
     },
     "sds-config" = {
       description             = "Secrets related to Secure Document Storage for dev",
