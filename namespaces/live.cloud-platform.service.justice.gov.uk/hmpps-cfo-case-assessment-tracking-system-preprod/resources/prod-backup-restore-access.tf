@@ -1,5 +1,6 @@
 locals {
   prod_backup_bucket_name = "hmpps-cfo-case-assessment-tracking-system-backup-production"
+  prod_backup_bucket_arn  = "arn:aws:s3:::${local.prod_backup_bucket_name}"
   prod_backup_bucket_host = "${local.prod_backup_bucket_name}.s3.eu-west-2.amazonaws.com" # allowed through Envoy in egress-controls.tf
 }
 
@@ -26,7 +27,7 @@ resource "aws_iam_role_policy" "sqlserver_restore_from_prod_s3_iam_role_policy" 
           "s3:ListBucket",
           "s3:GetBucketLocation"
         ],
-        Resource = "arn:aws:s3:::${local.prod_backup_bucket_name}"
+        Resource = local.prod_backup_bucket_arn
       },
       {
         Effect = "Allow",
@@ -34,7 +35,7 @@ resource "aws_iam_role_policy" "sqlserver_restore_from_prod_s3_iam_role_policy" 
           "s3:GetObjectAttributes",
           "s3:GetObject"
         ],
-        Resource = "arn:aws:s3:::${local.prod_backup_bucket_name}/*"
+        Resource = "${local.prod_backup_bucket_arn}/*"
       }
     ]
   })
@@ -56,7 +57,7 @@ resource "aws_iam_policy" "list_prod_backup_bucket" {
       {
         Effect   = "Allow",
         Action   = ["s3:ListBucket"],
-        Resource = "arn:aws:s3:::${local.prod_backup_bucket_name}"
+        Resource = local.prod_backup_bucket_arn
       }
     ]
   })
