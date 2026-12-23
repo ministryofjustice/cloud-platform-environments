@@ -1,12 +1,12 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: electronic-monitoring-docs-cert
+  name: em-docs-cert
   namespace: hmpps-electronic-monitoring-docs-prod
 spec:
-  secretName: electronic-monitoring-docs-cert-secret
+  secretName: em-docs-cert-secret
   issuerRef:
     name: letsencrypt-production
     kind: ClusterIssuer
   dnsNames:
-    - electronic-monitoring-docs.service.justice.gov.uk
+    - em-docs.service.justice.gov.uk
