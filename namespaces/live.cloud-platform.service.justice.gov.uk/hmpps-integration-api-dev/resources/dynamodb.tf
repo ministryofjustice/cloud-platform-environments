@@ -32,7 +32,7 @@ module "dynamodb-legacy-events" {
       hash_key        = "prison_id"
       range_key        = "prison_id"
       non_key_attributes = ["pk","last_updated"]
-      projection_type = "ALL"
+      projection_type = "INCLUDE"
       read_capacity   = 5
       write_capacity  = 5
     },
@@ -41,7 +41,7 @@ module "dynamodb-legacy-events" {
       hash_key        = "prison_id"
       range_key       = "last_updated"
       non_key_attributes = ["pk"]
-      projection_type = "ALL"
+      projection_type = "INCLUDE"
       read_capacity   = 5
       write_capacity  = 5
     }
