@@ -10,6 +10,12 @@ module "secrets_manager" {
   eks_cluster_name       = var.eks_cluster_name
 
   secrets = {
+    "entra-config" = {
+      description             = "External UI credentials from Entra for suppliertest",
+      recovery_window_in_days = 7,
+      k8s_secret_name         = "entra-config-suppliertest"
+    },
+
     "auth-client-id" = {
       description             = "Auth client ID from Entra for suppliertest",
       recovery_window_in_days = 7,
@@ -29,7 +35,7 @@ module "secrets_manager" {
     },
 
     "api-entra-config" = {
-      description = "Inquests API credentials from Entra",
+      description = "Inquests API credentials from Entra for suppliertest",
       recovery_window_in_days = 7,
       k8s_secret_name         = "api-entra-config-suppliertest"
     },
