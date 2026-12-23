@@ -110,9 +110,9 @@ resource "aws_sns_topic_subscription" "prisoner_from_nomis_legalstatus_subscript
   endpoint  = module.prisoner_from_nomis_legalstatus_queue.sqs_arn
   filter_policy = jsonencode({
     eventType = [
-      "OFFENDER_IMPRISON-STATUSES_INSERTED",
-      "OFFENDER_IMPRISON-STATUSES_UPDATED",
-      "OFFENDER_IMPRISON-STATUSES_DELETED",
+      "OFFENDER_IMPRISON_STATUSES-INSERTED",
+      "OFFENDER_IMPRISON_STATUSES-UPDATED",
+      "OFFENDER_IMPRISON_STATUSES-DELETED",
       "BOOKING-DELETED"
     ]
   })
