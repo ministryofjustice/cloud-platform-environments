@@ -53,7 +53,7 @@ variable "infrastructure_support" {
 variable "domain" {
   description = "Custom domain for the service, managed in a Route53 zone in this namespace"
   type        = string
-  default     = "em-docs.service.justice.gov.uk"
+  default     = "electronic-monitoring-docs.service.justice.gov.uk"
 }
 
 variable "is_production" {
