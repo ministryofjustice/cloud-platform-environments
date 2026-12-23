@@ -30,7 +30,7 @@ module "dynamodb-legacy-events" {
     {
       name            = "offender_event_prison_id_index"
       hash_key        = "prison_id"
-      range_key        = "prison_id"
+      range_key       = null
       non_key_attributes = ["pk","last_updated"]
       projection_type = "INCLUDE"
       read_capacity   = 5
