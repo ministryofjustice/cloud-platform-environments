@@ -16,24 +16,6 @@ module "secrets_manager" {
       k8s_secret_name         = "entra-config-suppliertest"
     },
 
-    "auth-client-id" = {
-      description             = "Auth client ID from Entra for suppliertest",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "auth-client-id-suppliertest"
-    },
-
-    "auth-client-secret" = {
-      description             = "Auth client secret from Entra for suppliertest",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "auth-client-secret-suppliertest"
-    },
-
-    "auth-directory-url" = {
-      description             = "Auth directory URL from Entra for suppliertest",
-      recovery_window_in_days = 7,
-      k8s_secret_name         = "auth-directory-url-suppliertest"
-    },
-
     "api-entra-config" = {
       description = "Inquests API credentials from Entra for suppliertest",
       recovery_window_in_days = 7,
