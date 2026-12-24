@@ -13,7 +13,7 @@ module "secrets_manager" {
     "gov-notify-config" = {
       description             = "Secrets related to Gov Notify for PROD",
       recovery_window_in_days = 7,
-      k8s_secret_name         = "entra-config-prod"
+      k8s_secret_name         = "gov-notify-config-prod"
     },
     "gov-notify-template-ids" = {
       description             = "GovNotify email template IDs for PROD",
