@@ -1,0 +1,37 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: datastore-retention-run-alerts
+  namespace: laa-info-and-advice-datastore-uat
+  labels:
+    role: alert-rules
+spec:
+  groups:
+    - name: datastore-retention-runs
+      rules:
+        - alert: DatastoreRetentionTaskNotRun
+          # Each scheduled retention task increments scheduled_task_runs_total on every run
+          # (success or failure). Summing across pods covers redeploys and ShedLock, where only
+          # one pod runs a task. The uptime guard stops the alert firing before any pod has been
+          # up for a full 25h window, such as after the first deploy of the metric.
+          expr: |
+            (
+              sum by (namespace, task) (
+                increase(
+                  scheduled_task_runs_total{namespace="laa-info-and-advice-datastore-uat"}[25h]
+                )
+              ) < 1
+            )
+            and on (namespace)
+            (
+              max by (namespace) (
+                max_over_time(
+                  process_uptime_seconds{namespace="laa-info-and-advice-datastore-uat"}[25h]
+                )
+              ) > 90000
+            )
+          for: 30m
+          labels:
+            severity: laa-info-and-advice-datastore-uat
+          annotations:
+            message: "UAT retention task {{ $labels.task }} has not run in the last 25 hours."
