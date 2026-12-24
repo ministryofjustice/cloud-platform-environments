@@ -14,10 +14,8 @@ module "hmpps_ref_data_typescript" {
   github_token                  = var.github_token
   namespace                     = var.namespace
   kubernetes_cluster            = var.kubernetes_cluster
-  
-  
-  enable_ecr                    = true
 }
+  
 
 
 # Note, redis is a requirement for hmpps-template-typescript application.
