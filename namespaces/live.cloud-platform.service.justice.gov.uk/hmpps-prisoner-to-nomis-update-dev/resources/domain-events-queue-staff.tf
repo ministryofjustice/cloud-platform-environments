@@ -108,8 +108,13 @@ resource "aws_sns_topic_subscription" "hmpps_prisoner_to_nomis_staff_subscriptio
   endpoint  = module.hmpps_prisoner_to_nomis_staff_queue.sqs_arn
   filter_policy = jsonencode({
     eventType = [
+      "prison-users.user.accessible.caseloads.updated",
       "prison-users.user.account.locked",
       "prison-users.user.account.unlocked",
+      "prison-users.user.active.caseload.updated",
+      "prison-users.user.created",
+      "prison-users.user.email.updated",
+      "prison-users.user.logon.date.recorded",
       "prison-users.user.name.updated"
     ]
   })
