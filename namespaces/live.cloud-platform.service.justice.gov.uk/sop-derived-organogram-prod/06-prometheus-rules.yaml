@@ -55,6 +55,47 @@ spec:
             runbook_url: https://github.com/ministryofjustice/sop-derived-organogram/blob/main/deployments/templates/prometheus-rules.yml
             dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/orgchartusg1/moj-org-chart-usage?orgId=1&var-namespace=sop-derived-organogram-prod
 
+    # Database outages, out-of-memory kills and repeated restarts.
+    # First-response steps and the reasoning behind each threshold are in the runbook_url file.
+    - name: moj-org-chart-stability
+      rules:
+        - alert: MojOrgChartDatabaseUnreachable
+          expr: min(moj_org_chart_database_up{namespace="sop-derived-organogram-prod"}) == 0
+          for: 5m
+          labels: {severity: sop-derived-organogram-prod, environment: prod}
+          annotations:
+            message: '[PROD] MoJ Org Chart cannot reach its database from at least one pod. Pages that need data will be failing even though the pods look healthy.'
+            runbook_url: https://github.com/ministryofjustice/sop-derived-organogram/blob/main/deployments/templates/prometheus-rules.yml
+            dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/orgchartusg1/moj-org-chart-usage?orgId=1&var-namespace=sop-derived-organogram-prod
+
+        - alert: MojOrgChartPodOOMKilled
+          expr: |-
+            max by (pod) (kube_pod_container_status_last_terminated_reason{namespace="sop-derived-organogram-prod", pod=~"example-deployment-.*", reason="OOMKilled"}) == 1
+              and on (pod)
+            max by (pod) (changes(kube_pod_container_status_restarts_total{namespace="sop-derived-organogram-prod", pod=~"example-deployment-.*"}[15m])) > 0
+          for: 0m
+          labels: {severity: sop-derived-organogram-prod, environment: prod}
+          annotations:
+            message: '[PROD] Pod {{ $labels.pod }} was killed for running out of memory in the last 15 minutes. Users on that pod lost their request, and it will happen again until the cause is fixed.'
+            runbook_url: https://github.com/ministryofjustice/sop-derived-organogram/blob/main/deployments/templates/prometheus-rules.yml
+            dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/orgchartusg1/moj-org-chart-usage?orgId=1&var-namespace=sop-derived-organogram-prod
+
+        - alert: MojOrgChartPodRestarting
+          expr: |-
+            max by (pod) (changes(kube_pod_container_status_restarts_total{namespace="sop-derived-organogram-prod", pod=~"example-deployment-.*"}[15m])) >= 2
+              unless on (pod)
+            (
+              max by (pod) (kube_pod_container_status_last_terminated_reason{namespace="sop-derived-organogram-prod", pod=~"example-deployment-.*", reason="OOMKilled"}) == 1
+                and on (pod)
+              max by (pod) (changes(kube_pod_container_status_restarts_total{namespace="sop-derived-organogram-prod", pod=~"example-deployment-.*"}[15m])) > 0
+            )
+          for: 0m
+          labels: {severity: sop-derived-organogram-prod, environment: prod}
+          annotations:
+            message: '[PROD] Pod {{ $labels.pod }} has restarted {{ $value }} times in 15 minutes. It is crash-looping or failing its liveness probe.'
+            runbook_url: https://github.com/ministryofjustice/sop-derived-organogram/blob/main/deployments/templates/prometheus-rules.yml
+            dashboard_url: https://grafana.live.cloud-platform.service.justice.gov.uk/d/orgchartusg1/moj-org-chart-usage?orgId=1&var-namespace=sop-derived-organogram-prod
+
     # Daily staff-data load (CronJobs ingest-athena 06:00 UTC, entra-job-title-sync 06:30 UTC).
     # First-response steps and the reasoning behind each threshold are in the runbook_url file.
     - name: moj-org-chart-data-load
