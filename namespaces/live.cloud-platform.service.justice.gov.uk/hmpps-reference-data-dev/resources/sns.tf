@@ -4,11 +4,11 @@
  * releases page of this repository.
  *
  */
-module "hmpps_reference_data_sns" {
+module "reference_data_sns" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-sns-topic?ref=5.1.2"
 
   # Configuration
-  topic_display_name = "hmpps-reference-data-sns"
+  topic_display_name = "reference-data-sns"
 
   # Tags
   business_unit          = var.business_unit
@@ -28,9 +28,9 @@ module "hmpps_reference_data_sns" {
 resource "aws_sns_topic_subscription" "reference_data_subscription" {
   provider = aws.london
 
-  topic_arn = module.hmpps_reference_data_sns.topic_arn
+  topic_arn = module.reference_data_sns.topic_arn
   protocol  = "sqs"
-  endpoint  = module.hmpps_reference_data_sqs.sqs_arn
+  endpoint  = module.reference_data_sqs.sqs_arn
 
   depends_on = [
     aws_sqs_queue_policy.sqs_queue_policy
@@ -39,11 +39,11 @@ resource "aws_sns_topic_subscription" "reference_data_subscription" {
 
 resource "kubernetes_secret" "sns_secrets" {
   metadata {
-    name      = "hmpps-reference-data-sns-topic-secrets"
+    name      = "reference-data-sns-topic-secrets"
     namespace = var.namespace
   }
 
   data = {
-    topic_arn = module.hmpps_reference_data_sns.topic_arn
+    topic_arn = module.reference_data_sns.topic_arn
   }
 }
