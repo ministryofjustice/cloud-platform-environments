@@ -1,12 +1,12 @@
 # Create SQS queue
-module "hmpps_reference_data_sqs" {
+module "reference_data_sqs" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.3"
 
-  sqs_name        = "hmpps-reference-data-sqs"
+  sqs_name        = "reference-data-sqs"
   encrypt_sqs_kms = true
 
   redrive_policy = jsonencode({
-    deadLetterTargetArn = module.hmpps_reference_data_dlq.sqs_arn
+    deadLetterTargetArn = module.reference_data_dlq.sqs_arn
     maxReceiveCount     = 5
   })
 
@@ -25,7 +25,7 @@ data "aws_iam_policy_document" "sqs_queue_policy" {
   statement {
     effect    = "Allow"
     actions   = ["sqs:SendMessage"]
-    resources = [module.hmpps_reference_data_sqs.sqs_arn]
+    resources = [module.reference_data_sqs.sqs_arn]
 
     principals {
       type        = "AWS"
@@ -35,37 +35,37 @@ data "aws_iam_policy_document" "sqs_queue_policy" {
     condition {
       test     = "ArnEquals"
       variable = "aws:SourceArn"
-      values   = [module.hmpps_reference_data_sns.topic_arn]
+      values   = [module.reference_data_sns.topic_arn]
     }
   }
 }
 
 # Attach policy to SQS queue
 resource "aws_sqs_queue_policy" "sqs_queue_policy" {
-  queue_url = module.hmpps_reference_data_sqs.sqs_id
+  queue_url = module.reference_data_sqs.sqs_id
   policy    = data.aws_iam_policy_document.sqs_queue_policy.json
 }
 
 # Create Kubernetes secret
 resource "kubernetes_secret" "sqs_secrets" {
   metadata {
-    name      = "hmpps-reference-data-sqs-secrets"
+    name      = "reference-data-sqs-secrets"
     namespace = var.namespace
   }
 
   data = {
-    sqs_arn = module.hmpps_reference_data_sqs.sqs_arn
-    sqs_url = module.hmpps_reference_data_sqs.sqs_id
+    sqs_arn = module.reference_data_sqs.sqs_arn
+    sqs_url = module.reference_data_sqs.sqs_id
   }
 }
 
 # Provision a Dead Letter Queue (DLQ) to store messages that
 # repeatedly fail processing in the main SQS queue, allowing
 # investigation and reprocessing of failed messages.
-module "hmpps_reference_data_dlq" {
+module "reference_data_dlq" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-sqs?ref=5.1.3"
 
-  sqs_name                  = "hmpps-reference-data-dlq"
+  sqs_name                  = "reference-data-dlq"
   encrypt_sqs_kms           = true
   message_retention_seconds = 1209600
 

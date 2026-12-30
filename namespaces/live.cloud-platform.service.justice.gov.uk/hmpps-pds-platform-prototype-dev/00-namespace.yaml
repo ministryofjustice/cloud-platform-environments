@@ -12,5 +12,5 @@ metadata:
     cloud-platform.justice.gov.uk/application: "hmpps-pds-platform-prototype"
     cloud-platform.justice.gov.uk/owner: "PDS: sam.rahimi@justice.gov.uk"
     cloud-platform.justice.gov.uk/source-code: "https://github.com/ministryofjustice/hmpps-pds-platform-prototype-api"
-    cloud-platform.justice.gov.uk/team-name: "hmpps-pds-platform-devs"
+    cloud-platform.justice.gov.uk/team-name: "hmpps-pds-platform-reference-data-devs"
     cloud-platform.justice.gov.uk/review-after: "2026-12-28"

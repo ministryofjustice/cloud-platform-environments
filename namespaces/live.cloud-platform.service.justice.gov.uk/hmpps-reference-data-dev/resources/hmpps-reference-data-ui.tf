@@ -5,7 +5,7 @@ module "hmpps_ref_data_typescript" {
   custom_token_rotation_date = "2026-03-20"
   github_repo = "hmpps-reference-data-ui"
   application = "hmpps-reference-data-ui"
-  github_team = "hmpps-pds-platform-devs"
+  github_team = "hmpps-pds-platform-reference-data-devs"
   environment = var.environment 
   
   is_production                 = var.is_production
