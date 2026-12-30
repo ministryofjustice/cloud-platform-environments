@@ -107,12 +107,6 @@ resource "aws_sns_topic_subscription" "prisoner_schedules_domain_events_subscrip
       "person.transfer.rescheduled",
       "person.transfer.schedule-comments-changed",
       "person.transfer.scheduled",
-      "person.transfer-movement.comments-changed",
-      "person.transfer-movement.deleted",
-      "person.transfer-movement.occurred-at-changed",
-      "person.transfer-movement.recategorised",
-      "person.transfer-movement.recorded",
-      "person.transfer-movement.relocated",
     ]
   })
 }
