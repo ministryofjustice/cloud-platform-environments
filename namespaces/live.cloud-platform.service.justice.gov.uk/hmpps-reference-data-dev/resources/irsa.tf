@@ -3,7 +3,7 @@ module "irsa" {
 
   # EKS config
   eks_cluster_name     = var.eks_cluster_name
-  service_account_name = "${var.team_name}-${var.environment}"
+  service_account_name = "hmpps-reference-data-api"
 
   # IRSA configuration
   role_policy_arns = {
