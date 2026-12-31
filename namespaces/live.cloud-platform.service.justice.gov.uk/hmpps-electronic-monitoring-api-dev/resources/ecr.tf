@@ -23,6 +23,9 @@ module "ecr" {
   environment_name       = var.environment
   infrastructure_support = var.infrastructure_support
 
+  # Disabled ahead of moving ECR into the hmpps-template module (enable_ecr)
+  deletion_protection = false
+
   # If you want to assign AWS permissions to a k8s pod in your namespace - ie service pod for read only queries,
   # uncomment below:
   # enable_irsa = true
