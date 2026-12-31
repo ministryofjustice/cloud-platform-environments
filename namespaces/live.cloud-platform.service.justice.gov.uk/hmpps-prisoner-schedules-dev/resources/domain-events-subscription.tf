@@ -90,6 +90,23 @@ resource "aws_sns_topic_subscription" "prisoner_schedules_domain_events_subscrip
       "appointments.appointment-instance.deleted",
       "appointments.appointment-instance.cancelled",
       "appointments.appointment-instance.uncancelled",
+      "person.transfer.cancelled",
+      "person.transfer.completed",
+      "person.transfer.deleted",
+      "person.transfer.expired",
+      "person.transfer.in-transit",
+      "person.transfer.logistics-changed",
+      "person.transfer.moved-to-planning",
+      "person.transfer.planned",
+      "person.transfer.planning-comments-changed",
+      "person.transfer.planning-requested-changed",
+      "person.transfer.recategorised",
+      "person.transfer.recorded",
+      "person.transfer.relocated",
+      "person.transfer.reprioritised",
+      "person.transfer.rescheduled",
+      "person.transfer.schedule-comments-changed",
+      "person.transfer.scheduled",
     ]
   })
 }
