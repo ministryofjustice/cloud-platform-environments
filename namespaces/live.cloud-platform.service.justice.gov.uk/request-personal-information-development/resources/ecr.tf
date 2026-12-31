@@ -2,7 +2,8 @@ module "ecr" {
   source = "github.com/ministryofjustice/cloud-platform-terraform-ecr-credentials?ref=8.0.0"
 
   # Repository configuration
-  repo_name = var.namespace
+  repo_name           = var.namespace
+  deletion_protection = false
 
   # OpenID Connect configuration
   oidc_providers      = ["github"]
