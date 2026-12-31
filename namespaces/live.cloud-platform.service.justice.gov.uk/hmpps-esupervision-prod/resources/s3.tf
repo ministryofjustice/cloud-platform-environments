@@ -9,8 +9,29 @@ module "s3_data_bucket" {
   infrastructure_support = var.infrastructure_support
   namespace              = var.namespace
 
-  # Enable versioning to preserve old photos when updated
+  # Photos are never updated in place. Versioning stays on so an accidental delete can be
+  # recovered for a short time, but the lifecycle rule below permanently removes non-current
+  # versions and orphaned delete markers so photos the service deletes are actually deleted.
   versioning = true
+
+  lifecycle_rule = [
+    {
+      id      = "permanently-remove-deleted-photos"
+      enabled = true
+
+      noncurrent_version_expiration = [
+        {
+          days = 1
+        },
+      ]
+
+      expiration = [
+        {
+          expired_object_delete_marker = true
+        },
+      ]
+    },
+  ]
 
   cors_rule =[
     {
