@@ -1,0 +1,31 @@
+# Pre-release schema updates need DNS and PostgreSQL, not the backend's other
+# external integrations. This allowance precedes the order-50 default deny.
+apiVersion: projectcalico.org/v3
+kind: NetworkPolicy
+metadata:
+  name: allow-egress-backend-migrate
+  namespace: onboarding-optimisation-dev
+spec:
+  order: 49.0
+  selector: "app == 'onboarding-optimisation-backend-migrate'"
+  types:
+    - Egress
+  egress:
+    - action: Allow
+      protocol: UDP
+      destination:
+        namespaceSelector: kubernetes.io/metadata.name == "kube-system"
+        selector: k8s-app in {"kube-dns", "coredns"}
+        ports: [53]
+    - action: Allow
+      protocol: TCP
+      destination:
+        namespaceSelector: kubernetes.io/metadata.name == "kube-system"
+        selector: k8s-app in {"kube-dns", "coredns"}
+        ports: [53]
+    - action: Allow
+      protocol: TCP
+      destination:
+        # Existing Cloud Platform VPC range; only PostgreSQL is permitted.
+        nets: [172.20.0.0/16]
+        ports: [5432]
