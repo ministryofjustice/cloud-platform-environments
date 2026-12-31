@@ -5,7 +5,7 @@
  *
  */
 module "rds" {
-  source = "github.com/ministryofjustice/cloud-platform-terraform-rds-instance?ref=9.2.0"
+  source = "github.com/lukeplausin/cloud-platform-terraform-rds-instance?ref=69c8572dcce3f1d4a3105cfe0e997fd7f914f86d" # TEMPORARY: ministryofjustice/cloud-platform-terraform-rds-instance#212; repin to the release tag
 
   # VPC configuration
   vpc_name = var.vpc_name
@@ -25,6 +25,9 @@ module "rds" {
   rds_family        = "postgres16"
   db_instance_class = "db.t4g.small"
   storage_type      = "gp3"
+
+  # IAM database authentication: see rds-iam-auth.tf. Password logins (master user) still work.
+  iam_database_authentication_enabled = true
 
 
   # Tags
@@ -158,5 +161,7 @@ resource "kubernetes_config_map" "rds" {
   data = {
     database_name = module.rds.database_name
     db_identifier = module.rds.db_identifier
+    # The database user the ruby-backend pods log in as with an IAM token (rds-iam-auth.tf).
+    iam_database_username = local.rds_iam_database_username
   }
 }
