@@ -16,6 +16,8 @@ resource "aws_athena_workgroup" "prisoner_audit_queries" {
   }
 }
 
+# Consolidated audit events: one Parquet file per UTC day at <bucket>/prisoner/year=Y/month=M/day=D/.
+# Partition projection works out partitions from the query, so none need adding or repairing.
 resource "aws_glue_catalog_table" "prisoner_audit_event_table" {
   database_name = aws_glue_catalog_database.prisoner_audit_glue_catalog_database.name
   name          = "prisoner_audit_events"
@@ -64,7 +66,7 @@ resource "aws_glue_catalog_table" "prisoner_audit_event_table" {
       type = "string"
     }
 
-    location      = "s3://${module.hmpps_prisoner_audit_s3.bucket_name}/"
+    location      = "s3://${module.hmpps_prisoner_audit_s3.bucket_name}/prisoner/"
     input_format  = "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat"
     output_format = "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat"
     compressed    = true
@@ -90,14 +92,17 @@ resource "aws_glue_catalog_table" "prisoner_audit_event_table" {
     type = "string"
   }
 
-  partition_keys {
-    name = "user"
-    type = "string"
-  }
-
   parameters = {
-    EXTERNAL              = "TRUE"
-    "parquet.compression" = "SNAPPY"
+    EXTERNAL                    = "TRUE"
+    "parquet.compression"       = "SNAPPY"
+    "projection.enabled"        = "true"
+    "projection.year.type"      = "integer"
+    "projection.year.range"     = "2024,9999"
+    "projection.month.type"     = "integer"
+    "projection.month.range"    = "1,12"
+    "projection.day.type"       = "integer"
+    "projection.day.range"      = "1,31"
+    "storage.location.template" = "s3://${module.hmpps_prisoner_audit_s3.bucket_name}/prisoner/year=$${year}/month=$${month}/day=$${day}"
   }
 }
 
